@@ -41,6 +41,10 @@
       "subject": "Charts → When the user creates charts in the web application and views them in the mobile application, the chart layout and formatting are not consistent with the web application."
     },
     {
+      "id": 1418,
+      "subject": "Task Scheduler-->The notification email is received successfully, but the attached PDF/file is not included. Instead, the email displays [object Object] instead of the actual attachment.  "
+    },
+    {
       "id": 1484,
       "subject": "Portal Management-->A newly created user in Portal Management is unable to log in."
     },
