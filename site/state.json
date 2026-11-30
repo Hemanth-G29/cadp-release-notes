@@ -3,7 +3,16 @@
   "latestAnnouncedVersion": 31,
   "lastProcessedMailId": null,
   "lastCutAt": "2026-11-30T08:49:50.109Z",
-  "bugs": [],
+  "bugs": [
+    {
+      "id": 2197,
+      "subject": "Apply-to is mandatory"
+    },
+    {
+      "id": 2203,
+      "subject": "Save and Cancel behavior"
+    }
+  ],
   "overview": {},
   "narrative": {
     "features": [],
