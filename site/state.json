@@ -41,6 +41,10 @@
       "subject": "Charts → When the user creates charts in the web application and views them in the mobile application, the chart layout and formatting are not consistent with the web application."
     },
     {
+      "id": 1278,
+      "subject": "Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message."
+    },
+    {
       "id": 1418,
       "subject": "Task Scheduler-->The notification email is received successfully, but the attached PDF/file is not included. Instead, the email displays [object Object] instead of the actual attachment.  "
     },
@@ -117,10 +121,6 @@
       "subject": "Components → Navbar→ Sticky Navbar option is duplicated in Navbar Properties."
     },
     {
-      "id": 1849,
-      "subject": "Vertical Template-->Vertical Template creation displays only one module instead of all modules from the selected existing workspace."
-    },
-    {
       "id": 1856,
       "subject": "Components → DateTime Picker → Advanced → DateTime Picker → Date Time Format→ Existing DateTime records are displayed in an incorrect format after format changes."
     },
@@ -161,6 +161,14 @@
       "subject": "DMS Lite-->After reopening the app after 2 days, the application becomes unresponsive and the user is unable to proceed further."
     },
     {
+      "id": 1905,
+      "subject": "DMS Lite → After reopening the app  next day, DMS Lite asks for login credentials even though the user did not log out before closing the app the previous day."
+    },
+    {
+      "id": 1910,
+      "subject": "DMS Lite → The Save Draft option is not working in the mobile app, and saved draft data is not displayed in the table list. However, the same draft data is displayed correctly when created from the website."
+    },
+    {
       "id": 1916,
       "subject": "DMS Lite → The Signature Pad component is not functioning properly in the mobile application."
     },
@@ -193,52 +201,16 @@
       "subject": "Samvaadha-->Group-->Group name appears misaligned when the user enters a name exceeding 100 characters."
     },
     {
-      "id": 2101,
-      "subject": "Samvaadha → Direct Messages (DM) → Unable to Send Drawing Attachment"
-    },
-    {
-      "id": 2102,
-      "subject": "Samvaadha → Group Chat → Unable to Send Drawing Attachment"
-    },
-    {
-      "id": 2105,
-      "subject": "Document Hub → Release Notes →when user Click the Select AI option incorrectly opens a dropdown in the Release Version fields."
-    },
-    {
-      "id": 2107,
-      "subject": "Document Hub → Release Note Generator-->shared Release Note Generator link redirects users to the application login screen instead of opening the generated PDF."
-    },
-    {
-      "id": 2108,
-      "subject": "Document Hub-->Release Outline--> The Release Outline section does not provide scrolling, preventing users from viewing the last topic."
-    },
-    {
       "id": 2111,
       "subject": "Document Hub → Release Note Generator-->When a user with a different role attempts to approve a release note, the application displays a blank screen with a \"Something went wrong\" message instead of providing proper validation."
-    },
-    {
-      "id": 2115,
-      "subject": "Samvaadha → Message Delete → Bold Message Cannot Be Deleted"
-    },
-    {
-      "id": 2116,
-      "subject": "Samvaadha → Message Formatting → Italic Message Cannot Be Deleted"
     },
     {
       "id": 2117,
       "subject": "Samvaadha → DM → Highlight Text Color Not Retained After Sending Message"
     },
     {
-      "id": 2118,
-      "subject": "Samvaadha → Message Formatting → Underlined Message Cannot Be Deleted"
-    },
-    {
       "id": 2119,
       "subject": "Samvaadha → Group Chat → Highlight Text Color Not Retained After Sending Message"
-    },
-    {
-      "id": 2120,
-      "subject": "Samvaadha → Message Formatting → Strikethrough Message Cannot Be Deleted"
     },
     {
       "id": 2121,
@@ -257,10 +229,6 @@
       "subject": "Samvaadha → Direct Messages (DM) → Archived Chat Cannot Be Found After Exiting Chat Screen"
     },
     {
-      "id": 2126,
-      "subject": "Samvaadha → Group Settings → Unable to Edit or Change Group Name"
-    },
-    {
       "id": 2128,
       "subject": "Samvaadha → Group Settings → Unable to Add or Remove Group Members"
     },
@@ -271,14 +239,6 @@
     {
       "id": 2131,
       "subject": "Document Hub → Release Note Generator -->Previously created draft release notes are displayed when the user selects a Major version."
-    },
-    {
-      "id": 2133,
-      "subject": "Samvaadha → Direct Messages (DM) → Edited Message Content Not Updated When Using Formatting Options"
-    },
-    {
-      "id": 2134,
-      "subject": "Samvaadha → Group Chat → Edited Message Content Not Updated When Using Formatting Options"
     },
     {
       "id": 2137,
