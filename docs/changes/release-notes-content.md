@@ -134,3 +134,14 @@
 - **Files:**
   - .claude/skills/qa-release-notes/SKILL.md (new)
   - .claude/skills/qa-release-notes/architecture.md (new)
+
+## 2026-11-30 — Build 31 curated for QA; curated builds stay as curated
+- **Author:** hemanth.a
+- **What:** Build 31's notes are rewritten for QA: 142 tagged changelog entries merged into 18 features, 19 enhancements, 24 test items, 14 API rows and 7 configuration rows, with Impact / Benefit written from the QA and end-user side and no code, file names or internal names. Known Issues add AI creation and AI FAQ (Ask), OCR extraction and the workflow OCR Extract node. The baseline What to Test drops the AI creation / Ask FAQ and OCR component steps while those are known issues. A narrative marked `curated` is now rendered and frozen exactly as curated, with no tagged entries appended on later runs.
+- **Why:** The automatic draft copied developers' What / Why text (file paths, internal keys, "Formula gate" approvals) into a document meant for QA, and its sticky sections had missed 23 features, 25 enhancements and 16 test items added after the first run.
+- **QA-Release-Note:** none
+- **Files:**
+  - site/state.json
+  - src/service.js
+  - templates/what-to-test.html
+  - test/unit.test.js

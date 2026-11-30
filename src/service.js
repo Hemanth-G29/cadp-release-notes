@@ -55,6 +55,13 @@ async function tickReconcile(store) {
  */
 function buildNarrative(state) {
   const approved = state.narrative || {};
+  // A hand-curated build (narrative.curated) is shown exactly as curated: no tagged entries are appended.
+  if (approved.curated) {
+    const s = k => approved[k] || [];
+    const sections = { features: s('features'), enhancements: s('enhancements'), whatToTest: s('whatToTest'),
+      knownIssues: s('knownIssues'), apiChanges: s('apiChanges'), configChanges: s('configChanges') };
+    return { ...sections, persisted: { ...sections, curated: true }, counts: { scanned: 0, tagged: 0, curated: true } };
+  }
   let agg = null;
   if (narrativeCfg.changelogRoot) {
     try { agg = aggregate({ root: narrativeCfg.changelogRoot, sinceIso: state.lastCutAt || '' }); }
@@ -96,4 +103,4 @@ async function latestVersion(store) {
   return Math.max(state.liveVersion, ...(versions.length ? versions : [state.liveVersion]));
 }
 
-module.exports = { tickReconcile, getVersionHtml, latestVersion, displayDate };
+module.exports = { tickReconcile, getVersionHtml, latestVersion, displayDate, buildNarrative };

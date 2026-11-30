@@ -334,339 +334,271 @@
     "features": [
       {
         "id": "",
-        "name": "Charts can show only their top N categories, filter on category totals, and use formula filters",
-        "description": "two new optional keys on each `req[]` entry of the batch evaluate-table call (Smart Filters C5 / C6),; plus a fix to the result cache:; **`seriesLimits`** (grouped entries only): `{ by: <widgetId>, topN?: 1–1000, order?: top | bottom,; totalFilter?: { operator: gt | gte | lt | lte | eq | neq | between, value, value2? } }`. After every series of; the entry is worked out (`evaluateFeatureBatch`, so the database, push-down and in-memory paths all agree), the; categories are ranked by the `by` series, those failing the totals test are dropped, the top / bottom N are; kept, and the same categories are kept in every series of the entry. A category with no value (null) never; passes a totals test and ranks last. New module `engine/filters/seriesLimits.js` (pure; validation and rule).; **`formulaFilters`**: up to 5 `{ expression }` (≤ 2000 characters, Formula Builder syntax, e.g.; `{Amount} * {Qty} > 1000`). Only records for which every formula is true are counted. They are worked out; per record by the shared projection core (`keepRowsMatchingFormulas`, after the field filters and date range),; so with formula filters the entry skips the database paths (DB aggregation, chart push-down) and uses the; in-memory path, for grouped charts and KPI / single values. A field the feature does not have gives an error; cell naming it; a record whose formula cannot be worked out is left out. Scatter and table callers ignore them.; **Cache:** both keys are part of the evaluate-table-batch result cache key. **Fix:** a cached answer kept its; `requestKey` (it was dropped, so in a pooled request that mixed cached and fresh charts the cached ones came back; empty: a 2026-11-17 `requestKey` regression).; `validateBatchReq` checks both keys (`seriesLimits` needs a `groupBy` and a `by` naming one of the entry's; formula columns).",
-        "impact": "Smart Filters plan, Phase C (C5 parameters / Top N / totals filters, C6 formula filters). Formula gate:; \"Yes, proceed\"."
+        "name": "Dashboards: Smart Filters bar and a one-row header",
+        "description": "The dashboard header is now a single row: back arrow, dashboard title (a dropdown to switch dashboards when the user has more than one), \"Search any value\", Date, Filters, Refresh, Views and Export. The old tab row is gone, and the full filter list opens in a side panel. A new filter bar pins the main filters (the rest under More). Each filter's value list shows how many records each value has, can be searched, supports Include / Exclude, and narrows when a parent filter changes (cascading). Active filters show as chips; Undo steps back through recent changes; \"Impact\" shows which widgets each filter affects. In the dashboard builder, a new \"Dashboard filters\" screen defines each filter: name, control, placement (bar or More), the widgets it applies to, the field it uses in each data source, a default date and how blanks are treated.",
+        "impact": "Viewers get more room for data and can see record counts before picking a value, so they find what they need faster and with fewer empty results. Builders decide exactly which filters appear and which widgets they affect. Dashboards without filter definitions keep showing the same filters as before."
       },
       {
         "id": "",
-        "name": "Open Module / Open Feature shortcuts can be limited to one page",
-        "description": "An Open Module / Open Feature shortcut now has a Page setting: All pages (default — the key must be unique everywhere) or one page (Workspaces list, Modules list, Features list, Records list, Record form, Feature builder). A page-limited key works only on that page, so the same key may be used by another action on a different page. Keys of one workspace still never clash with another workspace's Open keys. Import / export carry the page (`MODULES`, `FEATURES`, …).",
-        "impact": "User request (Key Mapping › Workspace tab Page column)."
+        "name": "Dashboards: saved views, share links, filter rules and filter templates",
+        "description": "A Views menu on the filter bar saves the current filters as a view, either personal or shared with everyone on the dashboard. Users can open, rename, update, share / unshare and delete their own views, and mark one (★) as the view the dashboard opens on. \"Copy link\" shares a view; a personal view's link is disabled. \"Remember my last filters\" keeps the last selection in this browser. In the builder, each filter can be Required, Locked, Always applied (hidden), or changeable only by chosen roles; filters can be synced across dashboards of the workspace by a shared name; and a filter setup can be saved as a template and added to other dashboards.",
+        "impact": "Users stop rebuilding the same filter combinations every visit and can send colleagues the exact view they are looking at. Builders can enforce filters that viewers must not change. Record access is unchanged: data access rules still decide which records each user can see."
       },
       {
         "id": "",
-        "name": "New workspaces get the System notifications kit from the notification service",
-        "description": "Workspace creation (`POST /workspaces`, `POST /workspaces/workspace-user`, and the default; workspace at tenant sign-up) now runs `setUpWorkspaceNotifications`: first the copy from the tenant's; default workspace (as before), then `provisionSystemNotifications`, which calls the notification; service's `POST /system-defaults/provision` with a signed service token; (scope `master.workspace-defaults`). That installs one published email template and one event task per; platform event (user created, admin password reset, manual and automatic unlock, the four portal login; events). Master then records the event subscription of each task the kit created. Both steps are; required: a failure rolls the workspace back. The copy now skips kit items in the default workspace; (`excludeSystemItems`), since the new workspace gets its own; workspace clone and template import still; copy everything. Because the copy runs first, a task the default workspace had for the same event; leaves the kit's task switched off. The response carries `systemNotifications` (`kitVersion`, per-item; outcome) next to `notificationSeed`. This replaces the master-side seed added earlier today; (`src/utils/defaultSchedulerTasks.js`, the `seededSchedulerEvents` workspace field and; `DEFAULT_USER_CREATE_EMAIL_TEMPLATE` are removed; none of it was released). Service-token minting moved; to `src/service/communicators/serviceToken.js`, shared by the template and notification clients.",
-        "impact": "The default-workspace seed relied on whatever an admin had built there. A new tenant's default; workspace starts empty, the copy only reads the current environment, and master was writing the; notification service's collections directly. The notification service now owns the defaults."
+        "name": "Charts: \"Show only\" top / bottom N, totals filters, parameters and formula filters",
+        "description": "Bar, horizontal bar, line, area, pie, donut and funnel charts get a \"Show only\" setting: the top or bottom N categories, and / or only categories whose total is above, below, equal to or between chosen values. The chart's filter badge shows it (e.g. \"Top 10\", \"Totals ≥ 1,000\"). A new Parameters tab in Dashboard filters adds viewer choices: a measure switch (which series to show) and a Top N choice (5 / 10 / 20 / All). Formula filters let a builder count only records that meet a formula (e.g. Amount × Qty above 1,000), shown to viewers as an On / Off switch or always applied.",
+        "impact": "Charts with hundreds of categories become readable, and viewers can switch the measure or the number of categories themselves without a builder. Grouped charts load faster because only the shown categories are returned."
       },
       {
         "id": "",
-        "name": "`datepicker`: \"Rolling window\" Date Limit Mode",
-        "description": "In the `datepicker` document's \"Datepicker\" section, `datepicker.mode` gains the option; `'rolling'`, and five keys follow it (shown only in that mode): `datepicker.rollingAnchor` (`today` / `date`,; default `today`), `datepicker.rollingAnchorDate` (date, used when the anchor is `date`),; `datepicker.rollingBefore` and `datepicker.rollingAfter` (whole numbers, blank = no limit on that side) and; `datepicker.rollingUnit` (`days` / `weeks` / `months`, default `days`).",
-        "impact": "Lets a Date Picker accept only a window that moves with today, e.g. only the last 30 days; (before 30, after 0), or N before and N after today or a fixed date. The anchor day is always inside the; window. The frontend panel, runtime field and save pipeline read the same keys; (`cadp_frontend_reactjs/src/utils/dateRollingWindow.ts`), so saving works before the re-seed."
+        "name": "Dashboards: Ask AI for filters, and \"Why is it empty?\"",
+        "description": "When a builder turns on Ask AI in Dashboard filters (choosing one of the workspace's AI connections and a model), viewers get an \"Ask AI\" box on the filter bar: they type a request in words (e.g. \"North and South this financial year, orders over 1 lakh\") and see the proposed filters as \"Apply these?\", including anything that could not be matched. Nothing changes until they click Apply, and Undo reverses it. A widget that shows no data offers \"Why is it empty? Check each filter\", which shows how many records each filter removes, with a Remove option.",
+        "impact": "Viewers can set complex filters without knowing every filter name, and can find out in one click which filter is hiding all the data. Locked and hidden filters are never changed by AI."
       },
       {
         "id": "",
-        "name": "`timepicker`: \"Default Time\" (fixed time, or now ± offset)",
-        "description": "The `timepicker` document's \"Timepicker\" section gains six keys, reusing the Default Date names:; `timepicker.defaultDateType` (`none` / `static` / `dynamic`, default `none`), `timepicker.defaultDateValue`; (time, for `static`), `timepicker.defaultDateTarget` (`current_date` = Current Time, for `dynamic`),; `timepicker.defaultDateOffsetEnabled` (checkbox), `timepicker.defaultDateOffsetValue` (whole number, negative; goes back) and `timepicker.defaultDateOffsetUnit` (`minutes` / `hours`, default `minutes`).",
-        "impact": "Lets a Time Picker open pre-filled with the current time ± an offset, like the Date Picker's; Default Date. The default is exact (not rounded to the Step). It is always kept inside Min/Max Time, and an; offset past midnight stops at the end of the day instead of wrapping. When a Default Time is set, the minute; list counts in Steps from it (11:47, step 15 → 11:47, 12:02, 12:17 …). The frontend reads these keys in; `cadp_frontend_reactjs/src/utils/defaultTimeResolver.ts`, and saving works before the re-seed."
+        "name": "Dashboards: show a dashboard inside another website (embedding)",
+        "description": "An \"Embed\" button beside \"Dashboard filters\" in the dashboard builder lets workspace administrators create embed keys: a name, the role whose data the dashboard shows, and the websites allowed to show it. The key is shown once to copy, and keys can be revoked. The allowed website exchanges the key for a 1-hour token, shows the dashboard in a frame, and renews the token hourly. Only published, active dashboards can be embedded, and only their read-only views work there.",
+        "impact": "A dashboard can be shown on a partner or intranet website without users signing in to the platform. Access is limited to one role's data, to the listed websites and to viewing; revoking the key stops it."
       },
       {
         "id": "",
-        "name": "Show a dashboard inside another website (embed keys and 1-hour embed tokens)",
-        "description": "Smart Filters D4.; **Embed keys** (workspace admins only, `x-is-administrator` from the gateway): `GET` / `POST /dashboard/:dashboardId/embed-keys`,; `DELETE /dashboard/:dashboardId/embed-keys/:keyId` (revoke). A key names one role (it must be one the dashboard is; bound to) and 1–10 websites (`https://host[:port]`, no path); at most 20 active per dashboard. The secret is; returned once inside the credential `cadpembed.<workspace, environment, key id>.<secret>`; only a salted scrypt hash; is stored (`dashboard_embed_keys`), never listed.; **Token exchange** (public, no sign-in): `POST /embed/token {key}` → `{token, expiresAt, dashboardId, workspaceId}`.; Checks the secret (timing-safe), that the key is not revoked and the dashboard is published and active, then signs an; HS256 token with `EMBED_TOKEN_SECRET` (1 hour) carrying tenant, workspace, environment, dashboard, role, key, the; features the published dashboard reads, and the allowed websites. 30 exchanges per key per 10 minutes per server; (429). `EMBED_TOKEN_SECRET` unset (or under 32 characters) = 503, embedding off.; The RBAC gateway checks these tokens and lets them make only the dashboard's read calls (gateway docs/changes/auth.md).",
-        "impact": "Smart Filters plan, Phase D (D4). User decisions: admins make keys; a key carries one role; tokens last 1 hour; and the host renews them."
+        "name": "Dashboards: Refresh reloads every widget, with auto-refresh",
+        "description": "Refresh now reloads tables, pivots, grouped reports and lists as well as charts and KPI cards, keeping each table's page, sort and search. The refresh icon keeps spinning until every widget has finished loading, and its tooltip shows when it last updated. The Edit Dashboard Template window has new Refresh settings: auto-refresh (Off, 1, 5, 15 or 30 minutes), whether viewers may change it, pausing while the browser tab is hidden, and showing or hiding the Refresh button.",
+        "impact": "Viewers always see current numbers after Refresh, and dashboards on wall screens can stay up to date on their own."
       },
       {
         "id": "",
-        "name": "Ask AI on dashboards: describe the filters you want in words",
-        "description": "`POST /ai/dashboard-filters` (Smart Filters D1). The body is the viewer's request (≤ 500 characters),; today's date, the dashboard's AI connection (`integrationId`, optional `model`) and a catalogue of what the; dashboard offers: ≤ 40 filters (key, name, type, ≤ 50 values each), date presets and parameters.; The service builds a fixed prompt (the request is fenced and marked as data), sends it through the workspace's; AI connection (new exported `completePrompt` in ai.service.js: LLM Integration via its gateway, OpenAI / Gemini; via `generateText`), reads the first JSON object in the answer, and keeps only filters, values, date presets; and parameter options the catalogue lists (case-insensitive match to the listed spelling). Everything dropped is; returned in `skipped`. Nothing is applied: the viewer confirms in the browser.; At most 20 requests per person per 5 minutes on each server (429), since each is a paid AI call.; `save-json` also bounds `canvasData.filterAssistant` (`enabled`, `integrationId`, `model`), the builder's Ask AI; setting.",
-        "impact": "Smart Filters plan, Phase D (D1). AI gate: \"proceed\"."
+        "name": "Charts: the category can be a formula",
+        "description": "On line, bar, horizontal bar, area, pie, donut, funnel, radar and treemap charts, Chart Properties has a Category Source Type: Field or Formula. With Formula, the categories come from a formula (for example the year of the invoice date, or \"High\" / \"Low\" depending on a value), with suggestions, a check and a preview of the categories and their record counts. Report-template charts support it too.",
+        "impact": "Builders can group charts by derived values (years, quarters, bands, combined fields) without adding extra fields to the form."
       },
       {
         "id": "",
-        "name": "Saved filter views, opening view, and filter templates for dashboards",
-        "description": "New endpoints under `/dashboard` for Smart Filters Phase C, stored in a new `dashboard_filter_views`; collection (one per workspace database):; `GET /:dashboardId/filter-views` (paged, `page` / `limit` ≤ 100): the caller's own views plus every view shared; on that dashboard, and the caller's opening view (`defaultViewId`).; `POST /:dashboardId/filter-views`: save a view `{ name, visibility: personal|shared, payload, makeDefault }`.; The payload is the page's filter selection (`filterState.groups` ≤ 200, date preset, \"Apply to\" field, financial; period), at most 100 KB. At most 50 views per person per dashboard.; `GET` / `PUT` / `DELETE /:dashboardId/filter-views/:viewId`: open (own or shared only, else 404), rename / share /; update, delete (owner only, else 403; soft delete, and anyone who opened on it goes back to the starting filters).; `PUT /:dashboardId/filter-views/default` `{ viewId | null }`: the view this person opens the dashboard on.; `GET` / `POST /filter-templates`, `DELETE /filter-templates/:templateId`: filter lists a builder can add to; another dashboard of the workspace (owner-only delete, at most 200).; `save-json` also bounds the new filter definition keys: `defaultValues` (≤ 50), `defaultMode` in / out,; `behavior` normal / required / locked / hidden, `editableByRoles` (≤ 100), `syncKey` (≤ 80).; `save-json` also bounds `canvasData.dashboardParameters` (Smart Filters C5 / C6): at most 20, each with an `id`,; a `name`, a `kind` of measure / topN / formula, ≤ 30 `options`, and for a formula filter an `expression`; (≤ 2000) and its `sourceId`.; A view holds filter choices only, never data: each viewer's widgets still go through that viewer's own access.",
-        "impact": "Smart Filters plan, Phase C (save, share, secure). User: \"Yes, start Phase C\"."
+        "name": "Charts, pivots, KPIs and report tables: Created At, Created By and Submitted At",
+        "description": "Field pickers for widgets built on a feature's records now also list Created At, Created By and Submitted At. They can be used as chart categories (grouped by day, month, etc.), values, pivot rows / columns, KPI conditions and report table columns. Created By shows the creator's name.",
+        "impact": "Dashboards and reports can show who created records and when (e.g. records per user, submissions per month) without adding these as form fields."
       },
       {
         "id": "",
-        "name": "Every new workspace gets the System notifications kit",
-        "description": "New service-to-service endpoint `POST /system-defaults/provision` installs the System; notifications kit in the caller's workspace: for each platform event RBAC publishes, one published; email template and one enabled event task that emails the event's `email` with it. Kit v1 covers; `on.user.create`, `on.user.password.reset.admin`, `onUserManualUnlock`, `onUserAutoUnlock`,; `on.portal.user.create`, `on.portal.user.signup`, `on.portal.user.forgot.password` and; `on.portal.user.password.reset` (templates named \"System: …\"). The master service calls it for every; new workspace, including the default workspace at tenant sign-up. Behaviour:; Idempotent: each item is identified by a `systemKey`; an installed item is left as it is.; A template a user deleted is not reinstalled (and gets no task).; A template name already used by the workspace's own template is reported (`name-taken`) and that; item is skipped instead of failing.; When the workspace already has its own enabled task for an event, the kit task is installed; switched off, so people get one email, not two.; Items are written at the workspace's root version (1.0.0) so every later version sees them.; Browser tokens get 403; only `x-service-auth` calls are accepted.; The response lists each item's outcome (`items`) and the tasks it created (`createdTasks`); master; records their event subscriptions.",
-        "impact": "New workspaces only got notifications that someone had built in the tenant's default; workspace; a new tenant's default workspace starts empty, so user and portal emails were missing."
+        "name": "Formulas: workspace and tenant variables",
+        "description": "Variables created in the Expression Builder's Variables tab can now be used in formulas, for example a workspace tax rate multiplied by an amount, in both table column formulas and form fields.",
+        "impact": "Formulas that use workspace or tenant variables now return the stored value instead of a blank, so one value can be changed in one place for every formula that uses it."
       },
       {
         "id": "",
-        "name": "A chart's category can be a formula",
-        "description": "on line, bar, horizontal bar, area, pie, donut, funnel, radar and flat treemap charts that read a feature,; the category (X-axis, slice, stage, treemap label) can be a formula instead of a field - `YEAR({Invoice Date})`,; `IF({Base Value} > 100000, \"High\", \"Low\")`, `CONCAT({Region}, \" - \", {Segment})`. In Chart Properties, under the; category field, **Category Source Type** = Field / Formula; Formula shows a category formula box (suggestions,; check, preview of the categories and their record counts), and the value box's preview then groups by it.; The server groups by the formula (evaluate-table `groupBy: [{ formula, key }]`), so a formula category needs the; chart's grouped formula path: the value is a formula with a total (every value formula, Series 2 / 3+ too), no; colour formula, at most one category field, a flat treemap. Otherwise the panel says which of these is missing; and the chart keeps grouping by its category field.; At runtime the grouped rows carry the formula's categories under the chart's own category field name, so the; rest of the chart reads them unchanged; the axis / legend / series name is the X-axis label when set, else the; formula text.; The category field stays saved as the fallback: the report-template chart widget (ChartWidget), which does not; read category formulas yet, still draws by it.; Saved as `categoryFormulaConfig` (same shape as the other chart formulas) in the chart settings and the saved; field mapping; reloads in the builder.",
-        "impact": "Formula Builder plan, Phase 2 step 5b."
+        "name": "Offers: shopper, location-group and cart-level offers, and usage limits",
+        "description": "Offers are now configured in their own Offer section of Transaction Settings, with guided editors for the reward type and status meanings. Offers can target a customer, customer group or location group, worked out from the signed-in shopper and their chosen location. Cart-level offers (minimum spend, minimum cart items, amount slabs) apply once per cart alongside line offers. \"Max per order\" is enforced, and \"Max per customer\" and \"Budget cap\" count past orders. Category, Brand, Collection and Supplier offers also match products that store the master's code.",
+        "impact": "Shoppers see the offers meant for them and their location; cart offers and usage limits now behave as configured. Offers apply only as set up in Transaction Settings, with no automatic guessing, so behaviour is the same in every workspace."
       },
       {
         "id": "",
-        "name": "Smart Filters D4: show a dashboard inside another website",
-        "description": "**Embed keys (builder).** An \"Embed\" button beside \"Dashboard filters\" in the dashboard builder. Workspace admins make a; key (name, the role whose data it shows, the websites allowed to show it), copy it once, and revoke keys; the screen; shows the four steps for the website (server exchange, iframe, hourly renewal, optional filters). Others are told only; admins can manage keys.; **Embed page.** `/embed/dashboard#token=<embed token>` (outside the signed-in area; skips the session refresh). It; shows only when the token is a valid, unexpired embed token and the page is framed by one of its websites; the token is; then removed from the address and sent on every request (`setEmbedToken` in services/api: no store token, no body; encryption, a 401 raises `cadp:embed:expired` instead of the login redirect). It renders the runtime dashboard page with; `embed`: the token's workspace, dashboard and role; no Modules link, dashboard tabs, export, saved views or Ask AI; no; role list fetch; a 403 / 404 shows \"This dashboard is not available here\" instead of navigating.; **Talking to the website** (`useEmbedBridge`, postMessage, only to and from the allowed website): out `ready`,; `filtersChanged` (bar filters and date), `chartClicked`, `tokenExpiring` (5 minutes before), `tokenExpired`, `error`; in; `setFilters` (by filter name: values with in / out, or a min / max; a date preset or from / to; `clear`) and `setToken`; (accepted only for the same workspace, dashboard and role). Locked, hidden and role-limited filters cannot be set; the; website is told which filters were not applied.",
-        "impact": "Smart Filters plan, Phase D (D4). User: \"Yes, build D4\"."
+        "name": "Backup and Restore: own role permissions, workspace limits, optional safety backup",
+        "description": "Role Management shows Backup and Restore as their own rows under Data Management, and the Backup and Restore pages follow them; the Data Management landing hides cards the role cannot open. Workspace Settings → Security → Disaster Recovery & Resilience has three new settings: backups to keep (default 7), restores allowed per access token (0 = no limit) and wrong-token attempts before lock (default 5). The restore wizard asks \"Take a safety backup first?\" (Yes by default; No asks for an explicit confirmation instead of the safety token) and has an optional Application name when replacing a workspace or restoring as a new one; the header shows the new name straight away.",
+        "impact": "Admins can grant backup and restore separately, set retention and security limits per workspace, and restore faster when a safety backup is not needed."
       },
       {
         "id": "",
-        "name": "Smart Filters Phase D (D1, D2): Ask AI for filters, and \"why is it empty?\"",
-        "description": "**Ask AI (D1).** The builder's Dashboard filters screen has an Ask AI tab: turn it on and pick one of the; workspace's AI connections and a model (saved as `canvasData.filterAssistant`). Viewers then get an \"Ask AI\" box on; the filter bar: they type a request (\"North and South this financial year, orders over 1 lakh\"); the page sends; the request with the filters they may change (locked / hidden ones left out), up to 50 values for up to 10 text; filters, the date presets and the parameters (not formula filters); the server returns a checked proposal, which; is shown as \"Apply these?\" with anything left out. Nothing changes until Apply; Apply goes through Undo like any; bar change, and a proposed date uses the date menu's own preset handling (or a from / to range). The box says the; request and filter names / values go to the workspace's AI connection.; **\"Why is it empty?\" (D2).** Every widget's filter badge gets \"Why is it empty? Check each filter\": it counts the; widget's records under the page's filters and without each one in turn (the date range and each filter group, up to; 6), with the same per-widget scope and per-source fields the widget uses, one record per request. The list shows; \"Without Region: 1,204 records\" with Remove (filters the viewer cannot change say \"locked\"), or that no single; filter explains it. Feature sources only (not database / API widgets).",
-        "impact": ""
+        "name": "Date Picker: rolling date window, 45 formats and month / year-only pickers",
+        "description": "A Date Picker's Date Limit Mode gains \"Rolling window\": only dates within N days / weeks / months before and / or after today (or a fixed date) can be picked, e.g. only the last 30 days. Date Format grows from 8 to 45 formats (slash, dot, no separator, month names, ordinal and weekday), including month-only and year-only pickers, with a preview of the selected format.",
+        "impact": "Forms can restrict entries to a moving window without manual updates, and show dates in the format each region expects."
       },
       {
         "id": "",
-        "name": "Smart Filters Phase C (C5, C6): Top N and totals filters, parameters (measure switch, Top N choice), formula filters",
-        "description": "**\"Show only\" on a chart (C5).** Bar, horizontal bar, line, area, pie, donut and funnel charts get a \"Show only\"; setting in the builder: the top or bottom N categories, and / or only categories whose total is greater than /; at least / less than / at most / equal to / not equal to / between values. Ranked by the chart's first value as; the chart adds it up (sum, count, average…). Grouped formula charts ask the server to do it (`seriesLimits`, one; category field), so a chart with thousands of categories receives only the ones it shows; every chart also; applies the same rule itself (`components/charts/chartCategoryLimits.ts`), so raw-record charts behave the same.; The chart's filter badge lists \"Top 10\", \"Totals ≥ 1,000\".; **Parameters (C5).** A new Parameters tab in the builder's Dashboard filters screen:; **Measure switch:** series names to switch between (as in the chart legend); the charts it reaches show only the; picked series (a chart with no series of that name is left as it is).; **Top N choice:** e.g. 5 / 10 / 20 / All; overrides the \"Show only\" number of the charts it reaches.; Each reaches every widget or ticked widgets. On the filter bar they show as one-pick lists.; **Formula filters (C6).** Also in the Parameters tab: a name, the data source it is written for, and a formula in; Formula Builder syntax (e.g. `{Amount} * {Qty} > 1000`, field buttons insert `{Field}`; unknown fields block; Apply). Shown as an On / Off switch on the bar (Off or On at start), or \"Always applied, not shown\" (a dataset; filter). When On, that source's formula charts (grouped and single value) and KPI cards count only the records; that make it true, worked out record by record on the server. Other widgets of that source list it as \"not; applied\" in their filter badge.; **Storage.** Parameters are saved with each dashboard version (`canvasData.dashboardParameters`, beside; `filterDefinitions`, through the same builder draft and Save). The viewer's picks live in the page's filter state; (`parameters`), so tab memory, saved views, links and \"Remember my last filters\" carry them; they travel to; widgets beside the record filters (`context.parameters` / `parameterValues`), never inside them, so a pick never; changes another widget's records.",
-        "impact": ""
+        "name": "Time and Date-Time Pickers: default time, 12-hour and regional formats",
+        "description": "A Time Picker can open pre-filled with a fixed time or the current time plus or minus an offset (minutes or hours), always kept within its Min / Max Time. Time Format grows from 2 to 15 formats, including 12-hour with AM / PM. The Date-Time Picker's format is now chosen as any date format plus any time format, with a preview.",
+        "impact": "Users fill time fields faster, and forms can show 12-hour or regional time styles."
       },
       {
         "id": "",
-        "name": "Smart Filters Phase C (C1–C4): saved views, share links, locked / hidden / required filters, synced filters, templates",
-        "description": "**Saved views (C1).** A Views menu at the end of the filter bar: save the current filters as a view, only for you; or shared with everyone on the dashboard; open, rename, update with the current filters, share / unshare, delete; (your own views); ★ picks the view the dashboard opens on for you. A view holds the whole selection (bar values,; Filters panel sets, date preset, Apply to, financial period). Conditions on fields the dashboard no longer has are; skipped with a message. Stored by the dashboard service (`dashboardFilterViewsApi`).; **Share links.** \"Copy link\" gives `/dashboard/runtime?workspaceId=…&dashboardId=…&view=<id>`: the view's id only,; never filter values. A personal view's link is disabled (it only opens for its owner); a link to a view that is; not shared with the reader says so.; **What a dashboard opens on:** a share link's view, else the tab's own filters (as before), else \"Remember my last; filters\" (a tick box in the menu; kept in this browser per person and dashboard, forgotten when unticked), else your; opening view, else the builder's starting values. \"Back to the dashboard's starting filters\" resets.; **Locked, hidden, required and role-limited filters (C2) and dataset filters (C3).** A builder filter can now have; starting values (keep or leave out) and a behaviour: Required (always keeps a value; no ×, Clear puts it back),; Locked (lock icon, can't be opened), Always applied (hidden: not on the bar; applied to its widgets, i.e. a dataset; filter), and \"Who can change it\" (roles; others see it locked). The page enforces these whatever a restore, view,; link, sync, Clear all or Clear bar filters does (`withEnforcedValues`, one effect). Saved views and remembered; filters leave enforced filters out. Value lists already follow each viewer's record scope (own / group); which; records a viewer may see stays with Data Access rules on the server: these settings shape the page only.; **Synced filters (C4).** A filter's \"Sync name\": dashboards of the workspace whose filters share it carry the; viewer's pick (and its clearing) from one to the next, in this browser.; **Filter templates (C4).** The builder's Dashboard filters screen has a Templates panel: save the list for the; workspace, or add a saved one. Fields travel by label and are mapped again by label (cascading kept; filters with no; matching field are named and left out).",
-        "impact": ""
+        "name": "Key Mapping: page-limited shortcuts, own role permission and an import sample sheet",
+        "description": "An Open Module / Open Feature shortcut now has a Page setting: All pages (default) or a single page (e.g. Records list only); a page-limited key can be reused by another action on a different page. Role Management has a separate Key Mapping permission (View / Edit) under Workspace Settings. The Key Mapping Import dialog has a \"Download sample sheet\" button with the right columns and an example row.",
+        "impact": "More keys are available without clashes; admins can give Key Mapping access without full Workspace Settings access; preparing an import file is easier."
       },
       {
         "id": "",
-        "name": "Smart Filters Phase B: the new filter bar (pinned filters, value lists with counts, search, cascading, chips, Undo, Impact, reports)",
-        "description": "the runtime dashboard's value-chips row is replaced by the Smart Filters bar; (`src/features/dashboardFilters/bar/`, rendered by DashboardRuntimePage where DashboardFilterChips was):; **Pinned filters + More.** With builder definitions, their placement and control decide. Without, the first five; text fields are pinned, ID-like and number fields go under More, and dates stay with the Date control.; **Value lists (B1).** Values come with counts and a server-side search (escaped since Phase 0), up to 50 at a time.; The counts follow every other filter, because the list is requested with the page's filters for that source,; minus this filter's own selection (`excludeSelf`). Include / Exclude, Select shown, Clear, and type-in for; sources without a value list. Picked values with no rows now stay listed as \"no rows now\". Each tick applies at; once. Number filters get a min / max popover (both ends included).; **Cascading (B3).** A definition can be narrowed by a parent (`parentId`, a new \"Narrow its list by\" setting in the; builder, with loop checks in validation). The child's list follows the parent automatically. When the parent; changes, picked child values that no longer exist are removed, with a message saying which.; **Search any value (B5).** One box searches up to 8 text filters' values (5 each); Enter or a click adds the value.; **Chips, Undo, Clear (B4).** Active bar filters show as chips with ×; Undo steps back up to 30 bar changes;; \"Clear bar filters\" removes only the bar's filters (the page's Clear all still clears everything).; **Impact (B7).** The Impact button opens a table of every widget against every active filter, with ✓ or — and; the reason (the same report as the widget badges).; **Storage.** Selections are the same `chips:<key>` groups the old chips wrote (values OR'd as `equals`, Exclude =; `notEquals` AND'd, ranges `greaterThanOrEqual` / `lessThanOrEqual`). Saved tab state and every widget work; unchanged, and the Filters panel still ignores them.; Unlike the old chips, the bar also works on mixed dashboards (values from each filter's `valuesFrom` source).",
-        "impact": "Smart Filters plan, Phase B. User: \"Yes, start Phase B\"."
+        "name": "Print templates: page numbers",
+        "description": "Page Setup in the print template editor has a new Numbers section: switch on \"Show page numbers\" and choose the wording (\"Page 1 of 3\", \"Page 1\", \"1 / 3\", \"1\" or custom), position (top or bottom; left, centre or right), distance from the edge, text size, and whether to skip the first page.",
+        "impact": "Multi-page printouts such as purchase orders show page numbers on every page."
       },
       {
         "id": "",
-        "name": "Smart Filters Phase A (A1, A2, A3, A5): filter definitions, builder \"Dashboard filters\" screen, mapped fields, default date",
-        "description": "**A1 Filter definitions** (`src/features/dashboardFilters/`). Each filter has a stable ID, name, data type, control,; placement (bar / More), scope (every widget / chosen widgets), the field it uses in each data source (a dotted key; reaches a linked record's field), an optional default date preset, and a blanks rule. They are saved inside each; dashboard version's canvas JSON as `filterDefinitions`, so they are versioned and published with the dashboard.; `readFilterDefinitions` reads saved definitions defensively.; `buildAutoFilterDefinitions` gives exactly today's list for a dashboard with none: every field for one; source; every shared label for several. It keeps today's keys, so saved filter states still match.; `validateFilterDefinitions` treats a type mismatch, an unknown field or no mapping as an error, and an unmapped; source as a warning.; The builder rebuilds the canvas JSON from its components, which don't carry definitions. So; `withDashboardFilterDefinitions` (draftStore.ts) adds the builder's draft, or reads the newest saved version's; list, before every dashboard save (TopToolbar `persistDashboardJsonSnapshot`). A save never drops them.; **A2 Mapped fields at runtime** (DashboardRuntimePage). When the dashboard version has definitions:; A mixed dashboard renames filters per source with the builder's mappings (`runtimeFieldsFromDefinitions`); instead of matching labels. Different field names and linked fields therefore work, and a type mismatch counts; as not mapped.; A single-source dashboard shows the builder's list, names and order, keyed by its real field keys, so requests; and saved states are unchanged.; No definitions: the same as before.; `loadFeatureFilterFields` / `loadSourceFilterFields` moved to `features/dashboardFilters/sourceFields.ts` and are; shared with the builder screen.; **A3 Builder screen** (\"Dashboard filters\" button in the builder toolbar, dashboard flow only; DashboardFiltersModal).; Start from the automatic list, or add a filter from a field picker of every source's fields by label.; Rename and reorder filters; choose control, placement and default date.; Map a field per data source, with linked fields marked and a type check, plus \"Map the rest by field name\".; Choose which widgets a filter reaches, each widget shown with ✓ or the reason it isn't reached.; Validate; Apply is blocked while errors remain. \"Back to automatic\" clears the list.; Applied definitions are saved with the dashboard's Save and go live on Publish.; **A5 Default date**: a date definition's `defaultDatePreset` (a Periodic Masters preset, kept by name) is; applied when the dashboard opens with nothing saved in the tab. It is worked out on every open by the Phase 0; preset effect, so \"This FY\" rolls over.",
-        "impact": "Smart Filters plan, Phase A. User: \"Engine first, as planned\", \"IMPLEMENT ALL STEP BY STEP (A1–A7)\"."
+        "name": "New workspaces: standard System notifications",
+        "description": "Every new workspace now gets a standard set of System notifications: a published email template and an enabled task for each platform user event (new user account, admin password reset, account unlock, portal user created and similar). From the tenant's default workspace it copies only the delivery settings (email, SMS, in-app, push and WhatsApp configurations), no longer its templates or tasks.",
+        "impact": "New users in a new workspace receive their account and password emails straight away, and test or draft templates from the default workspace no longer spread to new workspaces."
       },
       {
         "id": "",
-        "name": "Application name when restoring; header follows a restore",
-        "description": "The restore wizard's Mode step has an optional **Application name** field for \"Replace this workspace\" and \"Restore as a new workspace\". It's hidden for platform restores; blank keeps the name.; After a replace completes, the Restore page reloads the current workspace (`fetchWorkspaceByIdAsync`), so the header shows the restored or new application name at once.; The platform check now labels `apieventmappings` as \"API event mappings (tenant-wide)\".",
-        "impact": "UAT request; in the browser run the header kept the old name until the workspace was reloaded."
+        "name": "WhatsApp (Twilio): test with approved templates",
+        "description": "For Twilio WhatsApp configurations, \"Send Test WhatsApp Message\" lists the templates approved in the Twilio account. Picking one shows a field for each placeholder, pre-filled with sample values, and sends the test as that template.",
+        "impact": "Tests to new customers no longer fail with Twilio's \"content template required\" error, so a Twilio setup can be verified from the platform."
       },
       {
         "id": "",
-        "name": "Backup and Restore pages follow their own role-screen rows",
-        "description": "A control on the Backup or Restore page now shows only when both the backup service's rule (workspace Administrator or tenant owner) and the role screen allow it.; Each page opens with its own row's View.; Working with backups (create, download, cancel, unlock, import, delete, settings) needs the Backup row, even from the Restore page.; Restoring needs Restore → Create.; While permissions are still loading, the row check allows; the server decides either way.",
-        "impact": "Backup and Restore are now separate rows under Data Management on the role screen (rbac menuData.json)."
-      },
-      {
-        "id": "",
-        "name": "Choose whether to take a safety backup",
-        "description": "After \"What changes\", the restore wizard asks **Take a safety backup first?**: **Yes (recommended)**, selected by default, or **No**. With No:; the Safety backup step is skipped and the button reads \"Continue without safety backup\";; Confirm warns that the restore can't be undone and asks for \"I understand this restore can't be undone\" instead of the safety token.; `startRestore` sends `skipSafetyBackup` in that case.",
-        "impact": "Users asked to be able to restore without waiting for a safety backup."
-      },
-      {
-        "id": "",
-        "name": "Key Mapping › Workspace: Page column for Open Module / Open Feature shortcuts",
-        "description": "The selected module / feature's shortcut now has a **Page** column: All pages (default) or one page (\"Modules list only\", \"Records list only\", …). A page-limited key only works on that page and may share its key with an action on another page; All pages must be unique everywhere. The duplicate-key check while typing follows the same rule.",
-        "impact": "User request."
-      },
-      {
-        "id": "",
-        "name": "Payment event: bag-line totals and picked lookups as values",
-        "description": "The payment-success event (`paymentEventExtraValues`) carries two new value sets:; `__cartLineTotals_<line field>`: the sum of each numeric bag-line column over `__cartLines` (`lineTotalsEventValues`), rounded to 2 decimals; a column that is text on any line is left out. The workflow value picker (`useTriggerEventValues`) lists them as \"Bag lines total · <field>\".; `__picked_<field id>` and `__picked_<label>`: a record picked in one of the page's lookup fields, as text — its values joined with \", \", several picks with \"; \" (`pickedLookupEventValues`), e.g. the delivery address.",
-        "impact": "CK's payment workflow writes Order To Billing: its Total Qty / Net / Tax are sums a workflow cannot work out from a list, and a mapping built from several address tokens was dropped whole when one part was blank."
-      },
-      {
-        "id": "",
-        "name": "Portal shopper choices keep their fields by id",
-        "description": "a portal choice (Portal → Shopper Context) saves `valueFieldId`, `displayFieldId`, `showFieldIds` next to the field names. Its field pickers list the record's own fields and each table's columns separately (\"Shipping Addresses › State\", saved name \"Shipping Addresses.State\"), so a column no longer merges with a record field of the same name.; `choiceFieldIds.ts` (new): field options = the record's own fields (`fetchFields ownOnly`) plus each table's columns from the line-table list (`lineTables`, then `lineTable: <id>` → \"<Table>.<Column>\", the key a chosen row carries); the plain list does not always say which table a column belongs to; `resolveChoiceFieldNames` turns ids into today's names; `choiceFieldIdsByName` / `choiceFieldNameById`.; Store: `configureShopperContext` refreshes the keys' names from their ids after the portal loads; `readShopperChoice(key, field, fieldId)` reads by id when given.; Tax seller/buyer state (`{ from: 'shopper-choice', key, field, fieldId }`) and its picker save and read the id.; Payment event: each kept field is also sent as `__shopper_<key>_<field id>`; the workflow value list offers that token (labelled with today's name).; Keys saved by name only keep working as before.",
-        "impact": "choices stored field names; renaming a field or table broke tax state, delivery address and \"Deliver to\" silently, and table columns could not be picked at all."
+        "name": "Payment success event: bag-line totals and picked values for workflows",
+        "description": "The payment-success event now offers, in the workflow value picker, the total of each numeric bag-line column (listed as \"Bag lines total · <field>\") and the values of records picked in lookups.",
+        "impact": "Workflows that create billing records after payment can fill totals such as quantity, net and tax directly, without extra steps."
       }
     ],
     "enhancements": [
       {
         "id": "",
-        "module": "backup-export",
-        "description": "A workspace's version history (`workspace_versions`), change log (`workspace_modifications`) and access control (`WorkspaceAccessControls`) live in the tenant root database, and its stage configuration (`stageconfigurations`) in master's shared database. None of them were in any backup. `GET /internal/backup-export/workspace` now exports them for the workspace, and `POST …/workspace/import` writes them back there (REPLACE clears the workspace's first; otherwise it only adds). An empty version history or access control is treated as \"not captured\" and leaves the live one alone. Before this change, import wrote `workspace_versions` into the workspace's own database instead of the root database. Undoing a restore-as-new now also removes its version history and change log, and its first-version check reads the root database.",
-        "benefit": "The framework document's workspace scope (version history, settings, permissions) wasn't fully covered."
+        "module": "Charts",
+        "description": "Category formula box: Category Source Type moved to the top; switching back to Field keeps the formula for later; a full formula editor; a warning when a formula produces too many categories, with an option to group values into bands. Chart value formulas (Y value, Series 2 and later) are typed straight into Chart Properties with suggestions, a check as you type and a preview.",
+        "benefit": "Building formula charts is quicker, with fewer mistakes and no accidental loss of a formula."
       },
       {
         "id": "",
-        "module": "workspaces",
-        "description": "When a workspace is created (`POST /workspaces` and `POST /workspaces/workspace-user`), the; notification seed from the tenant's default workspace now also copies its Task Scheduler; *API-event tasks** (`triggerType: 'event'`, `eventConfig.eventType: 'api-event'`, e.g.; `on.user.create`, `on.user.password.reset.admin`, unlock and portal login events) with:; their `scheduler_actions`, the custom `scheduler_task_groups` they belong to (default groups are; seeded by the notification service), and an `events` task-subscription entry per event. Task and; action ids are kept, so the copied email/SMS steps point at the templates and delivery profiles; copied in the same step. `workspaceId`, `env` and the workspace version (1.0.0) are rewritten;; each task's enabled flag is copied as it is. Schedule and SLA tasks, triggers and run history are; not copied. A failure in this step rolls the new workspace back, like a template-copy failure.; The seed result now includes `notificationSeed.schedulerSummary` (count per collection).; `buildEventLookupQuery` moved to `src/utils/eventLookupQuery.js` and is shared with the; task-subscription route.",
-        "benefit": "A new workspace got the email templates but no task, so RBAC's `on.user.create` event; found nothing in the new workspace and the new-user (password) email was never sent."
+        "module": "Charts",
+        "description": "Plain colours by default (colour-blind patterns are now an option under Texture); short axis numbers (L, Cr); quarter, month and week categories shown as Q1–Q4, Jan–Dec, W1–W53; fixes to pie centre text, treemap values, scatter dots, histogram bins, Pareto and Sankey charts; formula series named by field labels.",
+        "benefit": "Charts are cleaner and easier to read, with meaningful labels instead of bare numbers."
       },
       {
         "id": "",
-        "module": "workspaces",
-        "description": "Before a workspace's notification assets are copied, the tenant's default workspace; (the source) is given the default api-event tasks if it doesn't have them. Today that is one task:; *New user account email** on `on.user.create`, an EMAIL step to the event's `email` with a; built-in subject and body (name, email, and the temporary password when the event carries one,; rendered by the email worker's Handlebars). Set `DEFAULT_USER_CREATE_EMAIL_TEMPLATE` to the name of; a published email template in the default workspace to send that template instead. The email goes; out through the workspace's default delivery profile. The event subscription entry is created as well. This also runs when the; default workspace itself is created (tenant sign-up). Each event is seeded once per default; workspace and env (`seededSchedulerEvents` on the workspace record, stored as `<env>:<eventName>`): if the workspace already has a task for; the event it is left alone, and a task an admin deletes later is not recreated. Seeding the source is; best effort: a failure is logged and reported in `notificationSeed.defaultTasks.error`, and the new; workspace copies whatever tasks exist. The create response reports what was seeded in; `notificationSeed.defaultTasks`.",
-        "benefit": "The default workspace had the email templates but no Task Scheduler task, so the task copy; added earlier today had nothing to copy and `on.user.create` still sent no email in new workspaces."
+        "module": "Dashboards",
+        "description": "Gauges and KPI cards whose total has a condition on a lookup or dropdown are now calculated by the database.",
+        "benefit": "Same results, returned faster on features with many records."
       },
       {
         "id": "",
-        "module": "workspaces",
-        "description": "A new workspace now copies only the notification **provider configs** from the tenant's; default workspace (delivery profiles and SMS, in-app, push and WhatsApp configs), so it can send; straight away. Its templates and tasks come only from the System notifications kit. Templates,; template versions and api-event tasks the admin built in the default workspace are no longer copied.; `notificationSeed.summary` therefore lists only the config collections, and `schedulerSummary` is gone.; Workspace clone and template import are unchanged: they still copy templates from their source; workspace. Removed as unused: `cloneSchedulerEventTasksFast` and the `excludeSystemItems` option (both; added earlier today, never released). New export `NOTIFICATION_CONFIG_COLLECTION_NAMES`.",
-        "benefit": "Drafts and test templates in the default workspace were spreading to every new workspace;; every workspace should start from the same standard set."
+        "module": "Password Policy",
+        "description": "Rules switched off in Workspace Settings are now really off, and failed rules show plain messages (e.g. \"Password must not contain your username or any part of it\"). The username rule blocks any part of the name of 3 or more letters (for an email username, the part before @); the organisation-name rule blocks parts of the organisation name (ignoring words such as Pvt and Ltd); the common-password rule catches common words anywhere, including look-alike spellings. The Change Password screen (also used for the first-login change) lists every workspace rule and turns each green or red as the user types; Save stays disabled until all are met.",
+        "benefit": "Users see exactly why a password is refused before saving, and weak passwords containing names or common words are blocked."
       },
       {
         "id": "",
-        "module": "auth",
-        "description": "Password checks at registration, change password and reset now skip any `require*` or; `block*` rule set to `false` (for example `blockUsernameInPassword = false`). Failed rules return; plain messages such as \"Password must not contain your username\" instead of; \"blockUsernameInPassword validation failed\". When a workspace has no common-password rule at all,; common passwords are still blocked by default; a workspace that sets `blockCommonPasswords = false`; now turns that check off.",
-        "benefit": "Both validators ignored the rule's value, so switching a rule off in Workspace Settings had; no effect, and users saw internal policy names as error messages."
+        "module": "Role Management",
+        "description": "Backup, Restore and Chat (Samvadha) use one on/off switch each instead of View / Create / Edit / Delete boxes; a role saved earlier with only some actions shows the switch half-on. Turning Chat off also stops live chat messaging. Portal users and website visitors cannot use Chat or Backup & Restore.",
+        "benefit": "Simpler role setup, and switching Chat off for a role now blocks chat completely."
       },
       {
         "id": "",
-        "module": "auth",
-        "description": "`blockUsernameInPassword` now rejects a password containing any part of the username that; is 3+ characters long (e.g. username \"John D\" blocks `John@123456`). For an email username only; the part before `@` is used. The error now reads \"Password must not contain your username or any part of it\".",
-        "benefit": "The rule compared the whole username, and passwords cannot contain spaces, so any username; with a space (the admin-entered Name, e.g. \"John D\") could never trigger it."
+        "module": "User Management",
+        "description": "Phone numbers are checked against the selected country's number of digits (e.g. India 10, Singapore 8, UAE 9) when creating a user, editing a profile and in bulk user import. The field stops accepting extra digits, the hint shows the allowed length, and pasting a number with its country code keeps only the local number.",
+        "benefit": "Valid numbers from other countries are accepted, and wrong-length numbers are caught while typing."
       },
       {
         "id": "",
-        "module": "auth",
-        "description": "`blockTenantNameInPassword` now rejects any 3+ character part of the organization name,; ignoring legal-form words (pvt, ltd, private, limited, llp, inc, corp, company, …), so; \"Cavin Kare Pvt Ltd\" blocks `Cavin@2026`. `blockCommonPasswords` now also rejects passwords that; contain a common word anywhere (password, welcome, admin, qwerty, letmein, …), including leetspeak; such as `P@ssw0rd`, so `Password@123` is rejected. Both validators now share one implementation.",
-        "benefit": "An organization name with a space could never match (passwords have no spaces), and the; common-password rule only matched a dozen exact passwords, so `Password@123` passed."
+        "module": "Templates Library (Notifications)",
+        "description": "The Email tab now reaches every template: pages of 20 with Load more and \"Showing X of Y\", search across all templates (name, description, tags), and Created Date sorting by creation date. SMS, WhatsApp, In-App and Push tabs get the same paging, search and sorting. Lists load less data per request.",
+        "benefit": "Older templates can be found again, and the library opens faster."
       },
       {
         "id": "",
-        "module": "template-library",
-        "description": "Notification templates (email, SMS, in-app, push, WhatsApp) can now use `{{app_url}}`, which renders the tenant's public application address at send time — e.g. `https://vennillatemplate.cavininfotech.com`, `https://cadp.cavininfotech.com`, `https://cadp.ckedge.in`. Useful for \"log in here …\" links that must point at the sender's own tenant rather than a hard-coded host.; Resolved on every channel's send path (template and direct content) and on the template preview/test endpoints:; **Email:** `POST /email-templates/:id/preview`, `POST /email-templates/:id/test`, `renderTemplate`; **SMS:** `POST /sms-templates/:templateId/preview`; **Push:** `POST /push-templates/:templateId/preview`; **In-App:** `POST /inapp-templates/:templateId/preview`",
-        "benefit": "Teams were pasting literal hostnames into templates, so a template copied between environments mailed the wrong domain. QA-relevant."
+        "module": "Notification Templates",
+        "description": "New variables in the General tab: {{app_url}} (the tenant's own application address) and {{current_date}}, {{current_time}}, {{current_day}}, {{current_month}}, {{current_year}}, {{current_date_iso}}, filled in when the message is sent, in the channel's time zone.",
+        "benefit": "Login links point to the right tenant in every environment, and messages can show today's date and time without custom variables."
       },
       {
         "id": "",
-        "module": "template-library",
-        "description": "Notification templates (email, SMS, in-app, push, WhatsApp) can now use `{{current_date}}`, `{{current_time}}`, `{{current_day}}`, `{{current_month}}` and `{{current_year}}`, plus `{{current_date_iso}}` for a sortable form. They are filled in when the message is rendered, in the channel's or task's timezone (default Asia/Kolkata), so the recipient sees the day and clock the message was actually sent — including on a job that retries after midnight. Examples: `{{current_date}}` → `18-Nov-2026`, `{{current_time}}` → `08:25 PM`, `{{current_day}}` → `Wednesday`, `{{current_month}}` → `November`, `{{current_year}}` → `2026`.; Apply to all five channels, on both the template path and the direct-content path, and to the template preview/test endpoints:; **Email:** `POST /email-templates/:id/preview`, `POST /email-templates/:id/test`, `renderTemplate`; **SMS:** `POST /sms-templates/:templateId/preview`; **Push:** `POST /push-templates/:templateId/preview`; **In-App:** `POST /inapp-templates/:templateId/preview` (its sample context no longer carries its own, differently formatted `current_date`/`current_time`)",
-        "benefit": "Templates could only show a date that came from a record or a scheduler value. Teams were adding throwaway custom variables to print \"today\", which nothing resolved. QA-relevant."
+        "module": "WhatsApp (Twilio)",
+        "description": "A failed test or send now shows Twilio's actual error code and message instead of \"Request failed with status code 400\".",
+        "benefit": "Admins can see and fix the real cause of a WhatsApp failure."
       },
       {
         "id": "",
-        "module": "template-library",
-        "description": "`GET /email-templates` now accepts `sortBy` (`createdAt` | `updatedAt` | `name`, default `createdAt`) and `view=summary`, which returns only the fields list cards need (id, name, description, category, tags, status, dates, variable names/labels) as lean documents, without the HTML and builder design content. `pagination.total` now respects the `search` filter. Search also matches `tags`, where module and feature labels are stored. `page` and `limit` are validated: `page` ≥ 1, `limit` between 1 and 100, default 20.",
-        "benefit": "The Templates Library Email tab showed only the first 20 templates, and its search couldn't reach older templates. Each list call also downloaded every template's full HTML and design payload. Before this change, the count ignored `search`, and `limit=0` returned every template with no limit."
+        "module": "Key Mapping",
+        "description": "Shortcuts now has three tabs: All Actions, Platform Level (sections General, Workspace, Module, Feature) and Component Level. A new Workspace tab shows a module → feature tree to set Open Module / Open Feature keys, with a conflict dialog and Override. Builder feature settings get an \"Open Feature Shortcut\" card; the Keyboard Shortcuts help (Ctrl+/) gets a Workspace tab and shows \"Inherited from / Overridden by\". Import / Export work from each sub-tab. \"Add Shortcut\" is removed from the ⋮ menu for now.",
+        "benefit": "All non-component shortcuts are managed in one place, and it is clear where each key comes from."
       },
       {
         "id": "",
-        "module": "template-library",
-        "description": "The SMS, WhatsApp, In-App and Push list endpoints now take the same `page`, `limit`, `sortBy` and `view=summary` params as email, and search name, description and tags.; **SMS, WhatsApp and Push** return `{ data, pagination }` only when `page` or `limit` is sent. Without them they still return every template as a plain array, sorted by last modified.; **In-App** keeps its existing default of pages of 20. It also now applies `search`, which it previously ignored.; The paging, sort, summary-projection and search rules for all five channels live in a new shared helper, `utils/template-list.utils.js`. Email was moved onto it, with no change in behaviour.",
-        "benefit": "In-App had the same 20-template cutoff as email. SMS, WhatsApp and Push returned unbounded result sets containing every template's full content. The repo standards require pagination on list endpoints."
+        "module": "Backup and Restore",
+        "description": "Workspace backups now also include version history, change log, access control, stage setup, API event mappings and template library entries. Create Backup no longer asks for a target: a platform admin's backup covers workspace and platform together, a workspace admin's covers the workspace, and a line states which. View Keys and the Restore pages are redesigned (masked token with show / hide, Copy and Download).",
+        "benefit": "Restores bring back more of the workspace, and backing up takes fewer decisions."
       },
       {
         "id": "",
-        "module": "change-password-policies",
-        "description": "The Change Password screen (also used for the forced first-login password change) now; lists these workspace rules: \"Must not be a commonly used password\", \"Must not contain your username\",; \"Must not contain your organization name\", \"Must not match any of your last N passwords\" and the; minimum password strength score. The strength score is checked as the user types; the other four; are shown as notes ([i]) because only the server can check them. Require/block rules that are; set to `false` in Workspace Settings are no longer listed.",
-        "benefit": "Users could meet every rule on screen and still have the password rejected on save by; `blockCommonPasswords`, `blockUsernameInPassword`, `blockTenantNameInPassword`,; `passwordStrengthScoreMin` or `passwordHistoryCount`, which the screen never showed."
+        "module": "Data Import",
+        "description": "Toggle-switch columns accept the toggle's On / Off Label (e.g. Active / Inactive) as well as its value, and the sample template lists the labels.",
+        "benefit": "Imports of toggle fields no longer fail on the labels users actually see."
       },
       {
         "id": "",
-        "module": "change-password-policies",
-        "description": "On the Change Password screen, \"Must not be a commonly used password\", \"Must not contain; your username\" and \"Must not contain your organization name\" now turn green or red as the user types,; like the other rules, and block Save until met. The username and organization name come from the new; `GET /rbac/profile/password-context` endpoint. If that call fails, those two rules fall back to a; gray [i] note checked only by the server. \"Must not match any of your last N passwords\" stays a; note, because previous passwords are only stored on the server.",
-        "benefit": "Users asked for these rules to show pass/fail like the rest instead of a gray note."
+        "module": "Builder Tool",
+        "description": "A toggle with its label above shows the label on its own line; the Default Value is a dropdown of the toggle's On / Off Labels; the canvas shows the correct default state.",
+        "benefit": "Toggles look right on the canvas and their default cannot be mistyped."
       },
       {
         "id": "",
-        "module": "change-password-policies",
-        "description": "\"Must not contain your username or any part of it\" now turns red when the password contains; any 3+ character part of the username (e.g. \"John D\" → `John@123456` is red), matching the server.",
-        "benefit": "Usernames with a space could never match a password, so the rule never triggered."
+        "module": "Credential Manager",
+        "description": "\"Create users in\" is now one choice: Workspace, Portal or Both, with one hint line.",
+        "benefit": "The setting is easier to read and set."
       },
       {
         "id": "",
-        "module": "change-password-policies",
-        "description": "The checklist's organization-name rule now turns red for any 3+ character part of the; organization name (legal-form words like \"pvt\" / \"ltd\" ignored), and the common-password rule turns; red for passwords containing words like \"password\", \"welcome\" or \"admin\" (e.g. `Password@123`).; The checks live in a new shared util that mirrors the rbac backend.",
-        "benefit": "Keep the live checklist identical to the server's rules."
+        "module": "Dropdowns and Lookups",
+        "description": "The \"Others...\" choice on feature-sourced dropdowns appears only when \"Include Others option\" is on. Dropdowns narrowed by related-dropdown filters, advanced filters, table lines or \"only my records\" now search and scroll through every matching record, not just the first 100.",
+        "benefit": "Users can pick any matching record, and builders can stop free-text \"Others\" entries."
       },
       {
         "id": "",
-        "module": "chart-formula-box",
-        "description": "**Switching to Field keeps the formula.** Category Source Type → Field changes only the mode; the formula; stays saved (every chart reader ignores it while Field is picked - `hasChartAxisFormula` needs mode; `formula`) and comes back with Formula. A green \"Formula kept: … · Clear it\" note shows under the field; picker. The same for the Value and Series 2 switches - their formula is parked in `yAxisFormulaKept` /; `y1AxisFormulaKept`, which no chart reads, because some report readers (chartOptionBuilder,; chartConfigHydration, ReportBuilderPage) treat any formula text as active whatever its mode; the parked; copy lasts until the chart is saved (the serializer does not keep it). Series 3+ keep their formula in; place (every reader checks `sourceType` first).; **\"Open full editor\" on the category box**, like the value boxes: the Expression Builder opens with the; box's text and Save puts the formula back in the category. It refuses totals through its existing; `localValidator` option (\"A category is worked out per record, so totals such as SUM_OF_RECORDS cannot be; used here.\") - the builder itself is unchanged.; **Too many categories:** above 50 the category box shows an amber \"N categories is too many to read on a; chart.\" For number categories a **Group into bands** button writes a `CASE` formula in round steps; (1 / 2 / 5 × a power of ten, about 5 bands) worked out from the smallest and largest category; for text or; date categories it suggests a coarser field or YEAR / QUARTER / MONTH. Only a warning - saving still works.; Labels use a plain hyphen (\"1,000 - 1,999\"): the editor outlines look-alike dashes.",
-        "benefit": "user review of the X-Axis Field / Formula switch (`{Rate}` → 1,642 categories), prototype agreed; first; choices: warn above 50, round steps, Value and Series 2 too, no automatic opening of the builder."
+        "module": "Transaction Settings",
+        "description": "Pricing Source Priority and Fallback Pricing Source can be chosen only once a pricing source (Item Master, Rate Card or Price Revision) is fully set up; until then they are hidden or greyed out with a hint saying what is missing. Offer usage counts read each order's lines with the order's customer, status and date.",
+        "benefit": "Items no longer come back unpriced because a pricing source was picked before it was set up."
       },
       {
         "id": "",
-        "module": "chart-formula-box",
-        "description": "in Chart Properties the category control (X-axis, pie / donut Category Field, funnel Stage Field,; treemap Label Field) now reads top to bottom like the value control:; **Category Source Type** first. **Field** shows the field picker as before. **Formula** shows the category formula; box *instead of* the picker - before, the picker sat above the box and its list, which opens as soon as the search; gets focus, dropped over the formula and its preview.; In Formula mode the picked field stays as the fallback (used where a formula category is not, e.g. a report with; filters), shown as one line - \"Fallback field (reports with filters): Brand · Change\"; Change opens the picker; under the box, Done closes it.; When the formula cannot be used yet, the reason shows above the field the chart groups by meanwhile.",
-        "benefit": "user feedback on the X-field list covering the category formula (2026-11-17), prototype agreed first."
+        "module": "Portal",
+        "description": "Shopper choices (Portal → Shopper Context) keep working when a field or table is renamed, and table columns can be picked separately from record fields.",
+        "benefit": "Tax state, delivery address and \"Deliver to\" no longer break silently after a rename."
       },
       {
         "id": "",
-        "module": "chart-formula-box",
-        "description": "a report chart (ChartWidget) whose category is a formula now groups by it, like the dashboard chart:; the server groups by the formula and the rows carry it under the chart's category field name; the category is; shown under the X-axis label, else the formula text (display names only - the aliases used to fetch data are; unchanged).; Only on the report chart's server-grouping path: **no report or chart filter active**, a line / bar / horizontal; bar / area / pie / donut / funnel chart, every value a formula with a total. Otherwise it groups by the category; field as before and shows a short grey note under the chart - \"Category formula not applied while filters are; active - grouped by Region\" (or \"... not applied to this chart in reports ...\"). The note is left out of PDF /; print exports.; The report builder now keeps `categoryFormulaConfig` in the chart's saved field mapping when the chart has a; category formula; other charts save exactly as before. (It still saves only the Y value formula of the value; formulas - Series 2 / 3+ and the colour formula are not carried into report widgets; unchanged here.)",
-        "benefit": "Formula Builder plan, Phase 2 step 5c."
+        "module": "Audit Log",
+        "description": "The workspace and platform Audit Log pages load faster: records load page by page, filtering waits until typing pauses, and each tab loads when first opened. Rows are always newest first; while more rows exist, the total shown is an estimate.",
+        "benefit": "Audit logs of busy features open quickly."
       },
       {
         "id": "",
-        "module": "chart-formula-box",
-        "description": "in Chart Properties, a chart value set to Source Type = Formula (Y value, Series 2, Series 3 onwards) no; longer shows the formula as read-only text with Edit Formula / Clear Formula. It is a one-line formula box you type; in: field and function suggestions, a check as you type (\"✓ Number\" or the error with its fix), and a preview of the; first 5 values per category of the chart's own category field (X-axis, slice / stage field, …). **Open full editor**; opens the same Expression Builder as before, with what the box holds right now - including a formula that does not; pass yet, so it can be fixed there. **Clear Formula** stays.; Only a formula that passes its check is saved, in exactly the shape the Expression Builder's Save writes (canonical; `{f:<id>}` expression, editor text, token map, select-module sets; the slot's temp variables are kept). While the; text does not pass, the chart keeps its last good formula. Emptying the box clears the formula. Opening a chart; writes nothing.; A value formula worked out per record, with no total (`{base_value} / {qty}`, used by scatter charts), is accepted; as before - checked as a general formula and marked \"worked out per record\", with no preview (the chart combines; those values itself).; Only for a chart that reads a feature; other data sources, and a slot whose field selection is blocked, keep the; read-only display.; Not changed: the colour formula (it can be per record or a total, so neither kind of box fits); the runtime; the; saved dashboard format.",
-        "benefit": "Formula Builder plan, Phase 2 step 5a. Step 5b (a formula for the category itself) is separate."
-      },
-      {
-        "id": "",
-        "module": "credential-manager",
-        "description": "Feature Properties → Credential Manager → \"Create users in\" is now one three-way choice:; *Workspace | Portal | Both**, with a single hint line for the selected option. It replaces the; \"Both\" checkbox over a Workspace/Portal toggle (which turned into one solid bar when \"Both\" was; ticked) and the repeated description. Saved settings are unchanged.",
-        "benefit": "The previous control was hard to read."
-      },
-      {
-        "id": "",
-        "module": "data-management-backup",
-        "description": "**View Keys:**; A header with icon and subtitle, an amber \"Keep this token secure\" card, and the token in a labelled block (info tip, masked field with show/hide, Copy).; \"Download Token\" at the bottom left and Close at the right.; Still one Backup Access Token (not Figma's three), shown once, with \"I have saved this token\" before closing.; The brand colour comes from the page.; **Restore, first screen** (it replaces the \"Access token\" and \"Mode\" steps):; a red-icon \"Restore Backup\" header;; a backup details card (name, created on, size, status);; \"Restore Target\" cards (the existing choices);; \"Enter Restore Key\" with a Paste button;; a red \"This action will overwrite your current data\" warning (or a neutral note for a new workspace);; \"We recommend creating a backup before restoring. Create Backup\", which opens Create Backup.; The button reads \"Restore Backup\". What will change, safety backup, confirm, progress and result are unchanged.",
-        "benefit": "UI to match the Figma design. The single token and the step-by-step restore were kept on purpose (user decision 2026-11-19)."
-      },
-      {
-        "id": "",
-        "module": "data-management-backup",
-        "description": "The Create Backup dialog no longer offers Platform / Workspace / Both.; A Platform Admin's backup, manual or automatic, always holds the workspace and the platform together (Both).; A workspace administrator, who may not back up platform data, gets a Workspace backup.; A \"What is backed up\" line says which one, and the pre-checks run for it.; The target cards are removed: `BackupTargetPicker.tsx` (`TargetOptionCard`) is deleted, and `BACKUP_TARGETS` with its icons is removed from `backupData.ts`. Nothing else used them.",
-        "benefit": "Users asked for one option only: back up workspace and platform together."
-      },
-      {
-        "id": "",
-        "module": "extended-chart-types",
-        "description": "**Plain fills by default.** The stripes, dots and hatching were ECharts' colour-blind decal patterns, which were on; for every chart. They are now opt-in. The builder's Texture toggle reads \"Plain / Colour-blind patterns\" and; saves the new `chartPatterns` key (default off). Every saved chart already carries `plainChart: false`, so that; key couldn't be reused to mean \"patterns on\". The toggle still writes `plainChart` as the opposite, for old readers.; `buildChartAriaConfig(patterns)` shows decals only for `true`; `CHART_ARIA_CONFIG` has decals off.; **Short axis numbers.** Value axes read 5 Cr / 21 L / 50 K instead of 50,000,000 (`applyShortAxisNumbers` +; `formatAxisShortNumber` in chartCommon.ts), on dashboards (ChartPreview) and reports, exports included; (chartOptionBuilder). An axis with its own label formatter (percent axes, custom formats) is left alone, and; tooltips keep full numbers. New builder toggle \"Axis numbers: Short (L, Cr) / Full\", saved as; `axisNumbers` (default `short`). It is hidden for charts without a number axis (pie, donut, funnel, gauge,; radar, treemap, heatmap, map, sankey, sunburst, calendar, graph, parallel).; **Field labels in formula series names.** A formula that names its fields (`SUM({base_value})`, `MIN({qty})`) was; described as \"Sum of base value\": the alias map from the extraction field list has labels, ids and keys, but no; names. New `useFieldLabelsByName(featureId)` (utils/featureFieldLabels.ts, the same cached registry read; click-to-filter uses) feeds a display-only `seriesNameAliases` (names → labels, extraction aliases win). It is; used for the Y / Series 2 / Series 3+ names in ChartPreview and ChartWidget, and for the report option builder's; names (`displayFieldAliases`, `getChartDisplayMeta`). The aliases that read data are unchanged.",
-        "benefit": "user screenshot of \"Filter Test - Category Formula (copy)\": \"why still it is showing like this\". The user said; \"Yes, fix all three\" (Formula gate yes for ChartPreview.tsx / chartFormulaUtils.ts callers)."
-      },
-      {
-        "id": "",
-        "module": "extended-chart-types",
-        "description": "**Date-part categories** (`chartFormulaUtils.ts`, `datePartLabeller` in `evaluateChartGroupedSeriesBatch` - the one; place formula categories arrive, so every chart type, dashboards and reports): `QUARTER(…)` → Q1–Q4,; `MONTH(…)` → Jan–Dec, `WEEK(…)` → W1–W53 (was the bare number 1–4).; **Per-record formula names** (`deriveChartFormulaDisplayLabel`): a formula with fields and no totals is read out; in words too - the scatter legend says \"base value ÷ qty\" (was \"Formula\").; **Pie** (`ChartPreview.tsx`): centred, moved away from the legend wherever it sits (it sat at 38 % for any; legend - made for a right-hand legend - so the default top legend left it off-centre).; **Treemap** (`ChartPreview.tsx`): each box shows its name and value (\"Q2 · 3.81 Cr\"); the path bar shows only; for a nested treemap (it was an empty grey square under a flat one).; **Scatter** (`ChartPreview.tsx`): dots 7 px above 300 points and 5 px above 1,000, see-through, no shadow (2,000; 10 px shadowed dots piled into a blur).; **Histogram** (`buildEchartsOption.ts`, `buildHistogram`): round bins (1 / 2 / 5 × a power of ten wide, starting; on a multiple) labelled \"500 - 999\", every label shown and turned when there are many (was \"[51.00, 545.80)\",; every third label).; **Pareto** (`extendedChartOptions.ts`): every category labelled (every other one was hidden).; **Sankey** (`buildEchartsOption.ts`): flows in their source node's colour (all grey), hovering highlights a node's; flows.; **Funnel:** not changed - Stage order already offers \"Data order\" and \"Custom stage order\"; largest first stays; the default.",
-        "benefit": "the polish list from the 26-type review. Formula gate yes for ChartPreview.tsx / chartFormulaUtils.ts."
-      },
-      {
-        "id": "",
-        "module": "keyboard-shortcuts",
-        "description": "Workspace Settings › Key Mapping › Shortcuts now has three tabs: All Actions | Platform Level | Component Level. Platform Level lists its shortcuts in sections — General, Workspace Level, Module Level, Feature Level. The Open Module / Open Feature lists (with Add Module / Add Feature) sit at the top of their section. Overview › Level Summary is unchanged.",
-        "benefit": "User request — one place for all non-component shortcuts."
-      },
-      {
-        "id": "",
-        "module": "keyboard-shortcuts",
-        "description": "New **Workspace** tab next to Platform Level. Left: search and a module → feature tree (items with a key show it). Pick a module or feature to set, on the right, the key that opens it from any page of this workspace. Choosing a key another Open Module / Open Feature shortcut already uses shows the Shortcut Conflict dialog; **Override** moves the key (the other shortcut is removed on save). Keys whose module / feature was deleted are listed under **Missing**. The Add Module / Add Feature pop-ups are gone; Platform Level no longer lists Open shortcuts.",
-        "benefit": "User request — same tree layout as Language Mapping."
-      },
-      {
-        "id": "",
-        "module": "keyboard-shortcuts",
-        "description": "Builder › feature settings: new **Open Feature Shortcut** card under \"Show in Side Menu\" — set, turn off or remove the key that opens this feature from any page of the workspace. It is the same shortcut as Workspace Settings › Key Mapping › Workspace, so a key set in either place shows in the other (Workspace Settings View to see, Edit to save; same conflict / Override dialog).; Keyboard Shortcuts help (Ctrl+/ › Workspace tab): lists this workspace's **Modules** and **Features** open keys first (whatever page they are limited to), then the shortcuts of the current page. Platform tab unchanged.; Key Mapping tables: inherited rows read \"Inherited from: Platform / Default\"; rows set at this level read \"Inherited from: <parent> · Overridden by: <this level>\" (FSD §9.3 — the parent is never changed).",
-        "benefit": "User request (FSD §9.3 Override Rule; builder feature-opening key; help overlay workspace shortcuts)."
-      },
-      {
-        "id": "",
-        "module": "lookup-field",
-        "description": "For dropdowns whose options come from a feature or from feature names, the \"Others...\" choice now appears only when \"Include Others option\" is turned on in Field Properties, both in the dropdown list and in the lookup pop-up. Before, it always appeared even with the option turned off. The \"No options found\" message now also appears correctly when the only choice left would have been \"Others...\". Dropdowns sourced from Users, Roles, Organization or Period Types have no such setting and still show \"Others...\" as before.",
-        "benefit": "Form builders can now hide the free-text \"Others...\" choice on feature-sourced dropdowns, so users can only pick values that exist as records."
-      },
-      {
-        "id": "",
-        "module": "template-library",
-        "description": "The Email, SMS, Push and In-App template builders now offer `{{app_url}}` under **General**, and in the `{{` autocomplete. At send time it renders the tenant's own application address — `https://vennillatemplate.cavininfotech.com`, `https://cadp.cavininfotech.com`, `https://cadp.ckedge.in` — so a template can say \"log in at {{app_url}}\" without a hostname being pasted into the text.",
-        "benefit": "A template copied between environments carried a hard-coded host, so messages pointed at another stage's (or another tenant's) application."
-      },
-      {
-        "id": "",
-        "module": "template-library",
-        "description": "The Email, SMS, Push and In-App template builders now offer `{{current_date}}`, `{{current_time}}`, `{{current_day}}`, `{{current_month}}` and `{{current_year}}` under the **General** tab, and in the `{{` autocomplete while typing. The notification service fills them in when the message is sent, so a template can say \"Order dated {{current_date}}\" without a record field or a scheduler job.; `{{current_date}}` → `18-Nov-2026`; `{{current_time}}` → `08:25 PM`; `{{current_day}}` → `Wednesday`; `{{current_month}}` → `November`; `{{current_year}}` → `2026`",
-        "benefit": "There was no way to print the date a notification was sent. Teams added a custom variable and nothing ever filled it, so the message showed the token."
-      },
-      {
-        "id": "",
-        "module": "template-library",
-        "description": "The Templates Library → Notification → Email tab now loads templates in pages of 20, with a **Load more** button and a \"Showing X of Y\" count. Search runs on the server across all templates (name, description, module and feature tags) after a 300 ms pause in typing. Sort is applied by the server, and **Created Date** now sorts by the creation date instead of the last-modified date. List calls use the API's `view=summary`, so template HTML is no longer downloaded for the cards.",
-        "benefit": "Only the first 20 email templates were ever shown, and search only looked through those 20. The page also always fetched platform roles and workspace dashboards, even though only the Dashboard category uses them. Returning from the editor could fetch the email list twice."
-      },
-      {
-        "id": "",
-        "module": "template-library",
-        "description": "The SMS, WhatsApp, In-App and Push tabs now work like the Email tab:; pages of 20 with **Load more** and a \"Showing X of Y\" count; search that runs on the server after a 300 ms pause in typing; sorting done by the server; the lightweight summary payload.; In-App previously showed only its first 20 templates. On WhatsApp, the **All** view pages its workspace templates, while provider templates load in full and are still searched in the browser. The **Provider** view is unchanged.",
-        "benefit": "In-App had the same 20-template cutoff Email had. SMS, WhatsApp and Push downloaded every template with its full content on every visit to the tab."
+        "module": "API Documentation",
+        "description": "Each service's Swagger docs page links to its API specification and offers View JSON and Download JSON.",
+        "benefit": "The API specification can be downloaded and imported into other tools directly."
       }
     ],
     "whatToTest": [
-      "Each organisation keeps its own login in the same browser — Signing in to two organisations in the same browser (for example; `cadp.cavininfotech.com` and `vennillatemplate.cavininfotech.com`) no longer mixes them up. Each; organisation and environment now has its own refresh cookie (`refreshToken_<tenantId>_<env>`), so; both stay signed in side by side, and signing out of one leaves the other alone.; **Phase 1 (tenant binding):** `/public/users/refresh` only uses a refresh token whose tenant (and; env, for environment domains) matches the site the request came from (Origin/Referer → tenant; via `getTenantByHost`). Otherwise it returns `401 tenant_mismatch` and issues nothing. The; gateway also rejects an access token used from another tenant's site with the same 401, which; covers every proxied service. Service tokens, report-export tokens, callers with no browser page; and hosts that are not tenant sites are skipped.; **Phase 2 (per-tenant cookie):** every login, SSO/SAML, refresh, env switch and token handoff; writes the cookie under the name for the token's own tenant + env. Logout and device sign-out; clear only that cookie.; **Migration:** the old shared `refreshToken` cookie is still accepted, but only when it belongs to; the requesting site's tenant. On that refresh it is moved to the new name and cleared. Mobile and; API clients without a browser page keep the old behaviour.; Refresh failures now return HTTP 401 (they were sent as 500 because the status was passed in; the wrong argument).",
-      "\"Workspace + Portal\" features create both users from record events — The Credential Manager Kafka sync (`feature-data-events`) now honours; `bothTargets`: for a \"Workspace + Portal\" feature every record creates/updates a workspace user; AND a portal user, the portal user getting its own roles (`portalRole` mapping, else; `defaults.portalRoleIds`), matching master's direct sync. The two halves run independently.; Previously this path created only the workspace user unless the target was exactly \"Portal\".",
-      "Faster Audit Log page: windowed records table, fewer reloads and requests, lazy tabs — The Audit Log page draws only the record rows in view and waits until you pause typing before filtering. It no longer reloads all records when you change the audit-log filter, and it downloads the Platform menu once per visit. Each tab's code loads the first time the tab is opened.",
-      "Phase 2 verification across the 12 chart types (no code change)",
-      "Embedded dashboards: fixes from the end-to-end test — A dashboard embedded in another website now opens, follows the website's filters and survives a token renewal:; The embed page opens instead of jumping to the Sign In page (the session guard now treats `/embed/` as public).; It opens the same way every time: the builder's starting filter values, then the website's filters. The viewer's; tab-saved, remembered and synced filters are neither read nor written when embedded (they were restoring the last; visit's filters).; `ready` is sent once the dashboard knows its filters, and now lists their names; filters the website sends before that; are held (up to 20 messages) and applied after `ready`, so the website always hears `ready` first. Each message is applied; to the latest filters, so two quick messages no longer overwrite each other.; Renewing the token no longer reloads the dashboard (the page's load hooks now depend on \"is embedded\", not on the embed; details that change with each renewal).; No empty `chartClicked` message when the dashboard first opens; a real click and its clearing are still sent.; The token is removed from the address even when the page refuses to show (not framed by an allowed website)."
+      "Dashboards — Smart Filters: one-row header, title dropdown with several dashboards, filter bar values and counts, search, Include / Exclude, cascading, chips, Undo, \"Impact\"; dashboards with one data source, several sources and no filter definitions",
+      "Dashboards — Views: save personal and shared views, set the opening view (★), Copy link (personal view link disabled), \"Remember my last filters\"; Required / Locked / Always applied / role-limited filters cannot be changed by viewers; synced filters across dashboards; filter templates",
+      "Dashboards — every role with dashboard access can use saved views, filter templates, Ask AI and embed keys without \"Access denied\"",
+      "Charts — \"Show only\" Top / Bottom N and totals filters; Parameters (measure switch, Top N choice); formula filters On / Off",
+      "Dashboards — Ask AI box (with an AI connection set in Dashboard filters) and \"Why is it empty?\" on a widget with no data",
+      "Embedded dashboard end to end: create an embed key, show the dashboard on an allowed website, apply the website's filters, keep it open past the hourly token renewal, then revoke the key",
+      "Dashboards — Refresh reloads tables, pivots and lists (page, sort and search kept); auto-refresh settings",
+      "Charts — category formula on each chart type, Created At / Created By / Submitted At in charts, pivots, KPIs and report tables",
+      "Chart formula editors show field names (not IDs), one field card on hover, no repeated fields; extra series (Series 3+) show their field name on dashboards and reports",
+      "Gauges show \"%\" only when the aggregation is Percentage; a gauge with a very large total no longer freezes the page",
+      "A chart added to an already-saved canvas shows its data as soon as its data source and fields are picked",
+      "Field pickers: fields from Import from Excel show their labels; layout items (Section, Tab, Column Grid, Stepper, etc.) are no longer offered as fields; imported lookups belong to their module",
+      "Offers: customer, customer-group and location-group offers for a signed-in shopper; cart-level offers with line offers; Max per order / per customer / Budget cap",
+      "Backup and Restore: separate role rows, Data Management shows only allowed cards, Disaster Recovery limits, restore with and without a safety backup, application name on restore",
+      "Date Picker rolling window and new formats; Time Picker default time and 12-hour formats; Date-Time Picker format",
+      "Key Mapping: page-limited Open Module / Feature keys, the same key in two workspaces saves, shortcuts follow the new workspace right after switching, Key Mapping role permission, import sample sheet and per-tab import / export",
+      "Password policy: rules on the Change Password screen turn green / red while typing; switched-off rules are not enforced",
+      "Phone number length per country in New / Edit User and bulk import",
+      "Sign in to two organisations in the same browser: both stay signed in; signing out of one keeps the other",
+      "Credential Manager \"Both\": a record creates both a workspace user and a portal user",
+      "New workspace: System notification templates and tasks are present; a new user receives the account email",
+      "Notification templates: {{app_url}} and current date / time variables; Templates Library paging, search and sort on every tab",
+      "Print template page numbers on multi-page documents",
+      "Audit Log page speed and newest-first order"
     ],
     "knownIssues": [
+      [
+        "",
+        "AI module / feature / application creation and AI FAQ (Ask) are not working",
+        "Not to be tested in this build. Create applications, modules and features manually."
+      ],
+      [
+        "",
+        "OCR extraction is not working (blocked on the AI team)",
+        "Not to be tested in this build. Enter the values manually."
+      ],
+      [
+        "",
+        "Workflow OCR Extract node is not working (blocked on the AI team)",
+        "Not to be tested in this build."
+      ],
       [
         "",
         "Role Management Change Effect",
@@ -705,98 +637,114 @@
     ],
     "apiChanges": [
       [
-        "Backup service can read a workspace's Disaster Recovery limits",
-        "",
-        "New internal `GET /internal/backup-export/workspace/variables?names=A,B` returns `{ [name]: value }` from the workspace's environment variables. Names are validated (A-Z, 0-9, _; up to 20), and names the workspace doesn't have are left out. The backup service uses it for BACKUP_RETENTION_COUNT, BACKUP_MAX_RESTORES_PER_TOKEN and BACKUP_MAX_TOKEN_ATTEMPTS."
+        "GET, POST /client/ws/dashboard/{dashboardId}/filter-views",
+        "New",
+        "List the caller's own and shared saved views of a dashboard (paged, up to 100 per page) with the caller's opening view; save a new view (personal or shared). At most 50 views per person per dashboard."
       ],
       [
-        "Bindings list says which level overrides which (FSD §9.3)",
-        "",
-        "`GET /keyboard-shortcuts/bindings` rows set at the requested level now also carry `overrideScope` (that level) and `parentSource` (the level they inherit from again on Reset: the next scope up, or `default`). Inherited rows carry `null` for both. Additive; nothing else changes."
+        "GET, PUT, DELETE /client/ws/dashboard/{dashboardId}/filter-views/{viewId}; PUT /client/ws/dashboard/{dashboardId}/filter-views/default",
+        "New",
+        "Open, rename / share / update and delete a saved view (only the owner may change or delete it); set the caller's opening view."
       ],
       [
-        "New endpoint for the Change Password screen's live username / organization checks",
-        "",
-        "Added `GET /rbac/profile/password-context?workspaceId=` returning `{ username, organisationName }`,; the exact values change password compares against for `blockUsernameInPassword` and; `blockTenantNameInPassword`. It is scoped to the caller's own user (from the token), works with the; forced first-login token, and is self-service like the other `/rbac/profile/*` routes."
+        "GET, POST /client/ws/dashboard/filter-templates; DELETE /client/ws/dashboard/filter-templates/{templateId}",
+        "New",
+        "List, save and delete the workspace's dashboard filter templates."
       ],
       [
-        "GET /countries returns each country's phone number length",
-        "",
-        "`GET /countries` and `GET /countries/:iso3` now include `phoneMinLength` and; `phoneMaxLength` (local digits after the dial code). Additive; existing fields are unchanged."
+        "POST /client/ws/ai/dashboard-filters",
+        "New",
+        "Ask AI for dashboard filters: takes the viewer's request (up to 500 characters) and returns proposed filters plus what was left out; nothing is applied by this call. At most 20 requests per person per 5 minutes (429 after that)."
       ],
       [
-        "Search is always scoped to the workspace in your session",
-        "",
-        "`/common-search/global`, `/common-search/data` and `/common-search/by-type` now take the workspace from the verified session token only. A `workspaceId` sent in the request body is ignored, and a warning is logged when it differs from the token's workspace. `/data` returns 400 when the session has no workspace. Swagger marks the body `workspaceId` as deprecated and ignored."
+        "GET, POST /client/ws/dashboard/{dashboardId}/embed-keys; DELETE /client/ws/dashboard/{dashboardId}/embed-keys/{keyId}",
+        "New",
+        "Workspace administrators list, create and revoke a dashboard's embed keys. At most 20 active keys per dashboard; the key is returned only once, on create."
+      ],
+      [
+        "POST /client/ws/embed/token",
+        "New",
+        "Exchanges an embed key for a 1-hour embed token (no sign-in). Refused for a revoked key or an unpublished / inactive dashboard; 429 after 30 exchanges per key per 10 minutes; 503 when embedding is not configured."
+      ],
+      [
+        "POST /master/formula/evaluate-table",
+        "Changed",
+        "Chart requests can now carry \"Show only\" settings (top / bottom N, totals filter) and up to 5 formula filters; responses contain only the categories the chart shows."
+      ],
+      [
+        "GET /profile/password-context",
+        "New",
+        "Returns the signed-in user's username and organisation name for the Change Password screen's live checks. Works during the forced first-login password change."
+      ],
+      [
+        "GET /countries, GET /countries/{iso3}",
+        "Changed",
+        "Each country now includes its minimum and maximum phone number length (digits after the dial code). Existing fields unchanged."
+      ],
+      [
+        "GET /master/keyboard-shortcuts/bindings; GET /master/keyboard-shortcuts/export; POST /master/keyboard-shortcuts/import/preview and /import/commit",
+        "Changed",
+        "Bindings now say which level overrides which. Export and import take an optional tab (all, platform, workspace or component) and handle only that tab's rows; rows of other tabs are skipped with a warning."
+      ],
+      [
+        "/search/common-search/global, /search/common-search/data, /search/common-search/by-type",
+        "Changed",
+        "Search always uses the workspace of the signed-in session; a workspace sent in the request is ignored. /data returns 400 when the session has no workspace."
+      ],
+      [
+        "GET /notification/email-templates, /notification/sms-templates, /notification/whatsapp-templates, /notification/inapp-templates, /notification/push-templates",
+        "Changed",
+        "Lists accept page, limit, sort (created, updated, name), search over name, description and tags, and a lightweight summary view; the email total now follows the search."
+      ],
+      [
+        "GET /notification/whatsapp-templates/provider-approved; POST /notification/whatsapp-configs/{id}/test",
+        "Changed",
+        "Twilio configurations list their approved templates, and a test can be sent as an approved template with its values; failures return Twilio's own error code and message."
+      ],
+      [
+        "GET <service>/docs.json?download=1",
+        "New",
+        "Each service's API specification downloads as a JSON file from its Swagger docs page."
       ]
     ],
     "configChanges": [
       [
-        "Per-environment `feature-data-events` topic and consumer groups (dev / qa / uat)",
-        "Added `KAFKA_FEATURE_DATA_EVENTS_TOPIC=feature-data-events-{dev,qa,uat}` and `KAFKA_AI_SUGG_CACHE_GROUP_ID=cadp-master-ai-suggestions-cache-{dev,qa,uat}`. Master produces the record CRUD events to this topic and creates it at startup (`kafka-topics.js`). Prod is unchanged (still `feature-data-events` and the default group names).",
-        "`KAFKA_FEATURE_DATA_EVENTS_TOPIC` was set in no env file, so every environment used `feature-data-events`. Dev and uat share one Kafka cluster, and qa and prod share another. Consumers with the same group id there split the partitions across environments, so an event could be handled by the wrong environment's pod. For example, uat RBAC's Credential Manager events landed on dev RBAC, which skipped them as `not-credential-feature`."
+        "Record-event messaging per environment (master, RBAC, workflow and notification services)",
+        "Dev, QA and UAT each use their own message topics and consumer groups for record events. Production is unchanged.",
+        "Workflows, notifications and user creation triggered by records react only to records of the same environment; QA actions no longer pick up other environments' events."
       ],
       [
-        "QA Kafka topics and consumer groups suffixed `-qa`",
-        "Every topic in `.env.qa` now ends in `-qa`: field, user, workflow, notification, task, workflow.actions, global-search (+DLQ), audit (+DLQ), platform-audit, workflow-audit, and `KAFKA_EVENT_TOPICS`. `AUDIT_GROUP` is now `audit-consumers-v1-qa`, the same as notification QA, so they still share one audit consumer.",
-        "QA shares its Kafka cluster with master uat, which used the same unsuffixed topic names (`field-events`, `task-events`, …). QA's workflow and notification consumers therefore also processed UAT's form events and task emails. Prod on the same cluster is already separated by its `-dev` names."
+        "Global search index per environment",
+        "Global search reads and writes one search index per environment (QA has its own) instead of one per tenant.",
+        "Search results in QA come only from QA data."
       ],
       [
-        "Embedded dashboards load their role's permissions here (Smart Filters D4)",
-        "A dashboard shown inside another website calls this service through the RBAC gateway with no sign-in token: the; gateway sends the embed key's role in the usual identity headers and the embed token itself in `x-embed-token`. This; service now loads that role's permissions for such a request, and only when the token proves it:; `utils/embedAssertion.js` `verifiedEmbedClaims`: the token must verify with `EMBED_TOKEN_SECRET` (HS256 only, at least; 32 characters; unset = never), have `typ: \"cadp-embed\"`, and name the same workspace, the same single role and the same; embed user (`embed:<key id>`) as the identity headers.; `middleware/tenant.middleware.js`: with no sign-in token and a verified embed token, the permission index comes from; `workspace.service.js` `getEmbedPermissions` (cached like a user's, under the embed user id; an empty index when the; dashboard service cannot answer). Without one, nothing changes (an empty index, as before).; `communicators/client.ws.service.js` `getRolesForIdentity`: asks the dashboard service for the role the way the gateway; does (identity headers, `x-gateway-secret` when `GATEWAY_SHARED_SECRET` is set).",
-        "found by the D4 end-to-end test: every embedded data call (fields, record search, formula tiles) failed with 500; \"roles is not iterable\", because a request without a sign-in token got no permissions at all. Identity headers alone can; be sent by anyone who reaches this service directly, so they are not trusted without the embed token."
+        "Embedded dashboards: embed token secret",
+        "A shared embed-token secret (at least 32 characters) must be set on the gateway and the dashboard service. Without it, embedding is off.",
+        "Required for the dashboard embedding feature; when unset, embed token requests return 503 and embedded dashboards do not open."
       ],
       [
-        "evaluate-table answers can be shared between servers (Redis, off by default)",
-        "the evaluate-table batch result cache (120 s by default) can keep a copy in Redis so every master server; reuses an answer one of them already worked out (Smart Filters D5). New env flag; `FORMULA_EVAL_BATCH_SHARED_CACHE=true` turns it on; without it nothing changes and Redis is not loaded by it.; Each feature has a version number in Redis (`evalbatch:ver:<featureId>`); the existing write invalidation; (`registerFormulaScanCacheInvalidator`) now also bumps it, and the version is part of every cache key, so a write on; any server retires every server's earlier answers (before, another server kept its copy until the TTL).; This server's cache is read first; values over 1 MB are not shared; any Redis error falls back to this server's; cache and never fails the request. New module `utils/sharedResultCache.js`.",
-        "Smart Filters plan, Phase D (D5 speed). Formula gate: \"proceed\". Needs a restart after setting the flag; (nodemon does not watch .env files)."
+        "Backup service address on the QA gateway",
+        "The QA gateway is now configured with the backup service's address.",
+        "Backup and Restore pages work in QA."
       ],
       [
-        "Offer is its own Dynamic Field in Transaction Settings, with guided reward and status maps",
-        "offer settings are listed under the `offer` Dynamic Field (as tax is), not under price.; Registry cleanup: duplicate `offerExclusiveField` removed; added `offerTypeMap` (Offer Type → Reward; Kind Map), `offerStatusMap` (Status Meanings), `offerTypeLevel`, `offerSubtypeLevel`,; `offerOrderDiscountBase`. Guided editors: REWARD_PER_TYPE for the type map (types read from the Offer; Type master or the offers' own type field; amount fields from the offer master) and MEANING for status.; The reward map editor's header names the source field by its label (was a raw field id) and no longer; says \"found by the offer engine\".",
-        "offers needed their own place in the parameter table, every map needed a guided editor, and the engine reads 104 settings that must all be authorable."
+        "Country phone lengths (master data)",
+        "The master data seed must be run once per environment to load phone number lengths for all countries.",
+        "Phone number validation by country works only after the seed has run in that environment."
       ],
       [
-        "QA gateway now knows where the backup service is",
-        "`.env.qa` had no `BACKUP_SERVICE_URL`, so the gateway fell back to `http://localhost:3009/backup-service` and could not reach the backup service. It now sets `BACKUP_SERVICE_URL=http://cadp-backend-backup.cadp-qa.svc.cluster.local/backup-service` (matches `k8s/qa/service.yaml` in the backup repo). If the QA deployment reads a Key Vault env secret, check its `BACKUP_SERVICE_URL` too, since that takes precedence.",
-        "Without it, backup screens on QA get the gateway's 503 \"The backup service is currently unavailable\"."
+        "Shared cache for formula results (optional, off by default)",
+        "Chart and table formula results can be shared between servers through the cache service when switched on.",
+        "No change unless switched on; when on, repeat dashboard loads are faster across servers."
       ],
       [
-        "Per-environment `feature-data-events` topic and consumer groups (dev / qa / uat)",
-        "Added `KAFKA_FEATURE_DATA_EVENTS_TOPIC=feature-data-events-{dev,uat}`, `KAFKA_CREDENTIAL_MANAGER_GROUP=cadp-rbac-credential-manager-sync-{dev,uat}` and `KAFKA_HIERARCHY_DATASOURCE_GROUP=cadp-rbac-hierarchy-datasource-sync-{dev,uat}`. There is no `.env.qa` in this repo; QA must set the same keys with the `-qa` suffix wherever its RBAC config lives. Prod is unchanged (still `feature-data-events` and the default group names).",
-        "`KAFKA_FEATURE_DATA_EVENTS_TOPIC` was set in no env file, so every environment used `feature-data-events`. Dev and uat share one Kafka cluster, and qa and prod share another. Consumers with the same group id there split the partitions across environments, so an event could be handled by the wrong environment's pod. For example, uat RBAC's Credential Manager events landed on dev RBAC, which skipped them as `not-credential-feature`."
-      ],
-      [
-        "QA Kafka topics and consumer groups suffixed `-qa`",
-        "`.env.qa` now matches the `-qa` topics used by master, workflow and notification QA.; Changed: `KAFKA_TASK_EVENTS_TOPIC=task-events-qa` (Credential Manager / User Management password emails), `KAFKA_NOTIFICATION_EVENTS_TOPIC=notification-events-qa`, `AUDIT_TOPIC=platform.audit.logs.v1-qa`, `KAFKA_TOPIC=rbac-topic-qa`, `AUDIT_GROUP=platform.audit-consumers-v1-qa`. `KAFKA_GROUP_ID` was `rbac-service-development`; it is now `rbac-service-qa` and is not read by any consumer.; Added (previously falling back to code defaults): `KAFKA_FEATURE_DATA_EVENTS_TOPIC=feature-data-events-qa`, `KAFKA_GLOBAL_SEARCH_TOPIC=global-search-events-qa`, `KAFKA_CREDENTIAL_MANAGER_GROUP=cadp-rbac-credential-manager-sync-qa`, `KAFKA_HIERARCHY_DATASOURCE_GROUP=cadp-rbac-hierarchy-datasource-sync-qa`.",
-        "Once the other QA services moved to `-qa` topics, RBAC QA would have consumed `feature-data-events` (receiving no Credential Manager records) and published password emails to `task-events` (which notification QA no longer reads). It also shared consumer group names with other environments on the same cluster."
-      ],
-      [
-        "Re-run the master seed to load country phone lengths",
-        "`countryData.json` now has `phoneMinLength` / `phoneMaxLength` for all 195 countries; (mobile-number lengths from Google libphonenumber metadata, less the area code for `+1-xxx`; dial codes). Run `npm run seed` (or `seed:qa` / `seed:uat` / `seed:prod`) once per environment;; the country seeder upserts by `iso3`, so existing rows are updated in place.",
-        "Until the seed runs, every country keeps the old 10-digit rule."
-      ],
-      [
-        "Per-environment `feature-data-events` topic and consumer groups (dev / qa / uat)",
-        "Added `KAFKA_FEATURE_DATA_EVENTS_TOPIC=feature-data-events-{dev,qa,uat}`, the topic the record-write nodes announce on (`featureDataEventProducer.js`). Prod is unchanged (still `feature-data-events` and the default group names).",
-        "`KAFKA_FEATURE_DATA_EVENTS_TOPIC` was set in no env file, so every environment used `feature-data-events`. Dev and uat share one Kafka cluster, and qa and prod share another. Consumers with the same group id there split the partitions across environments, so an event could be handled by the wrong environment's pod. For example, uat RBAC's Credential Manager events landed on dev RBAC, which skipped them as `not-credential-feature`."
-      ],
-      [
-        "QA Kafka topics and consumer groups suffixed `-qa`",
-        "Every topic in `.env.qa` now ends in `-qa`: field, user, workflow, notification, task, workflow.actions, SLA, global-search (+DLQ), audit / platform-audit / workflow-audit, and the consumed list `KAFKA_EVENT_TOPICS`. Added `KAFKA_ACTION_TOPICS=workflow.actions-qa`: the action consumer subscribes with this key, not `KAFKA_WORKFLOW_ACTIONS_TOPIC`, and without it QA kept listening on `workflow.actions`. The unused `KAFKA_GROUP_ID` was `workflow-backend-service-production` and is now `-qa`. Removed the second, byte-identical copy of the whole file (lines 127–249), because edits to the first copy were silently overridden by the second.",
-        "QA shares its Kafka cluster with master uat, which used the same unsuffixed topic names (`field-events`, `task-events`, …). QA's workflow and notification consumers therefore also processed UAT's form events and task emails. Prod on the same cluster is already separated by its `-dev` names."
-      ],
-      [
-        "QA Kafka topics and consumer groups suffixed `-qa`",
-        "Every topic in `.env.qa` now ends in `-qa`: `KAFKA_NOTIFICATION_TOPICS`, task, field, user, workflow, notification, workflow.actions, SLA, audit (+DLQ), platform-audit and workflow-audit. Consumer groups: `KAFKA_NOTIFICATION_CONSUMER_GROUP` was `cadp-notification-consumer-prod` and is now `-qa`; `KAFKA_TASK_EVENT_CONSUMER_GROUP` and `AUDIT_GROUP` are now `-qa`.",
-        "QA shares its Kafka cluster with master uat, which used the same unsuffixed topic names (`field-events`, `task-events`, …). QA's workflow and notification consumers therefore also processed UAT's form events and task emails. Prod on the same cluster is already separated by its `-dev` names."
-      ],
-      [
-        "Global search uses one index per environment",
-        "Global search now reads and writes a single Elasticsearch index per environment, named explicitly by `ES_INDEX` in each env file: `global-search` (dev/devops — `.env.development`, `.env.production`), `global-search-qa` (`.env.qa`, new), `global-search-uat` (`.env.uat`). Per-tenant `{tenantId}_global_search` indexes are no longer used. Tenant isolation is enforced by a mandatory `tenantId` filter on every search (requests without a tenant are rejected), tenant-scoped document IDs (`{tenantId}:{entityId}`), and `routing=tenantId`. Tenant deletion now removes only that tenant's documents (`deleteByQuery`) instead of dropping an index. `ES_INDEX` has no code default; boot fails if ES is enabled and it is missing.",
-        "Environment-specific index names were required (dev/devops, QA, UAT). Also fixes filters on non-existent `workspaceId.keyword` / `entityType.keyword` subfields (now filter on the keyword fields directly), adds the missing `tags.keyword` subfield used by exact-match boosting, and drops the mapping-level `boost` that ES 8 rejects."
+        "Offers in Transaction Settings",
+        "Offer settings now live in their own Offer section of Transaction Settings, with guided reward-type and status maps.",
+        "Workspaces using offers must review their offer setup under the Offer section; offers apply only as configured there."
       ]
-    ]
+    ],
+    "curated": true
   },
   "approvedAt": null
 }

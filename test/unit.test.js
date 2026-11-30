@@ -167,3 +167,13 @@ test('renderPdfOnlyPage: extra PDFs of the same build are linked', () => {
   assert.ok(page.includes('href="./also.pdf"') && page.includes('Web-only version (May 18, 2026)'));
   assert.ok(!renderPdfOnlyPage({ version: 13, releaseDate: 'x' }).includes('Also issued'));
 });
+
+test('buildNarrative: a curated narrative is shown as-is, with no tagged entries appended', () => {
+  const { buildNarrative } = require('../src/service');
+  const narrative = { curated: true, features: [{ id: '', name: 'F', description: 'D', impact: 'I' }], apiChanges: [['GET /x', 'New', 'd']] };
+  const n = buildNarrative({ lastCutAt: '2026-01-01T00:00:00Z', narrative });
+  assert.deepStrictEqual(n.features, narrative.features);
+  assert.deepStrictEqual(n.apiChanges, narrative.apiChanges);
+  assert.deepStrictEqual(n.enhancements, []);
+  assert.strictEqual(n.persisted.curated, true);
+});
