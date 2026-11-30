@@ -709,39 +709,34 @@
     ],
     "configChanges": [
       [
-        "Record-event messaging per environment (master, RBAC, workflow and notification services)",
-        "Dev, QA and UAT each use their own message topics and consumer groups for record events. Production is unchanged.",
-        "Workflows, notifications and user creation triggered by records react only to records of the same environment; QA actions no longer pick up other environments' events."
+        "Transaction Settings → Offer section",
+        "Offer settings have moved out of the price settings into their own Offer section, with guided editors for Offer Type → Reward Kind and Status Meanings. Offers now apply only as set up there.",
+        "Workspaces that use offers must review their offer setup in the Offer section; nothing is picked up automatically any more."
       ],
       [
-        "Global search index per environment",
-        "Global search reads and writes one search index per environment (QA has its own) instead of one per tenant.",
-        "Search results in QA come only from QA data."
+        "Transaction Settings → Pricing Source Priority / Fallback Pricing Source",
+        "These can be chosen only after a pricing source (Item Master, Rate Card or Price Revision) has all its required rows; a hint lists what is still missing.",
+        "Set up the pricing source first. A value saved earlier keeps working until it is edited."
       ],
       [
-        "Embedded dashboards: embed token secret",
-        "A shared embed-token secret (at least 32 characters) must be set on the gateway and the dashboard service. Without it, embedding is off.",
-        "Required for the dashboard embedding feature; when unset, embed token requests return 503 and embedded dashboards do not open."
+        "Workspace Settings → Security → Disaster Recovery & Resilience",
+        "Three new settings: backups to keep (default 7), restores allowed per access token (default 0 = no limit) and wrong-token attempts before lock (default 5). They are added to every existing workspace; values already set are not changed.",
+        "Admins can set backup retention and restore security per workspace."
       ],
       [
-        "Backup service address on the QA gateway",
-        "The QA gateway is now configured with the backup service's address.",
-        "Backup and Restore pages work in QA."
+        "Role Management → Backup, Restore and Chat (Samvadha)",
+        "Backup and Restore are separate rows under Data Management; Backup, Restore and Chat each use one on / off switch. Every existing role keeps the access it had on Data Management. A role saved earlier with only some actions shows the switch half-on until an admin chooses.",
+        "No one gains or loses access; admins can now grant Backup and Restore separately. Switching Chat off blocks chat completely."
       ],
       [
-        "Country phone lengths (master data)",
-        "The master data seed must be run once per environment to load phone number lengths for all countries.",
-        "Phone number validation by country works only after the seed has run in that environment."
+        "Role Management → Workspace Settings → Key Mapping",
+        "Key Mapping has its own View / Edit permission. Every existing role was given the same access it had on Workspace Settings.",
+        "No one gains or loses access; admins can now remove Key Mapping from a role without removing Workspace Settings."
       ],
       [
-        "Shared cache for formula results (optional, off by default)",
-        "Chart and table formula results can be shared between servers through the cache service when switched on.",
-        "No change unless switched on; when on, repeat dashboard loads are faster across servers."
-      ],
-      [
-        "Offers in Transaction Settings",
-        "Offer settings now live in their own Offer section of Transaction Settings, with guided reward-type and status maps.",
-        "Workspaces using offers must review their offer setup under the Offer section; offers apply only as configured there."
+        "Dashboard builder → Edit Dashboard Template → Refresh settings",
+        "New settings: auto-refresh (Off, 1, 5, 15 or 30 minutes; default Off), let viewers change auto-refresh (default on), pause while the browser tab is hidden (default on), show the Refresh button (default on).",
+        "Existing dashboards behave as before (no auto-refresh) until these are changed."
       ]
     ],
     "curated": true
