@@ -11,8 +11,9 @@ const path = require('node:path');
  *   ## YYYY-MM-DD — <title>
  *   - **Author:** ...
  *   - **What:** ...            (may span nested bullets)
- *   - **Why:** ...
- *   - **QA-Release-Note:** feature | enhancement | test | none   (NEW; default none)
+ *   - **Why:** ...             (developer reason; used only as a known issue's workaround)
+ *   - **QA-Impact:** ...       (how it changes the module for QA / end users → Impact / Benefit column)
+ *   - **QA-Release-Note:** feature | enhancement | test | known-issue | api | config | none (default none)
  *   - **Files:** ...
  *
  * Only entries dated >= cutoff with a non-`none` QA-Release-Note tag are surfaced.
@@ -66,6 +67,7 @@ function parseEntries(md, moduleName) {
     author: extractField(e.block, 'Author'),
     what: extractField(e.block, 'What'),
     why: extractField(e.block, 'Why'),
+    qaImpact: extractField(e.block, 'QA-Impact'),
     releaseNote: (extractField(e.block, 'QA-Release-Note') || extractField(e.block, 'Release-Note') || 'none')
       .toLowerCase().split(/[\s;]/)[0],
   }));
@@ -120,17 +122,19 @@ function aggregate({ root, sinceIso, files } = {}) {
   const tagged = all.filter(e => e.date >= sinceDate && TAGS.includes(e.releaseNote));
   const of = tag => tagged.filter(e => e.releaseNote === tag);
 
+  // Impact / Benefit come only from QA-Impact (written for QA / end users). Why is the developer's
+  // reason (often file names, internal keys or approval notes), so it never fills these columns.
   const features = of('feature').map(e => ({
-    id: '', name: e.title, description: e.what || e.title, impact: e.why || '',
+    id: '', name: e.title, description: e.what || e.title, impact: e.qaImpact,
   }));
   const enhancements = of('enhancement').map(e => ({
-    id: '', module: e.module, description: e.what || e.title, benefit: e.why || '',
+    id: '', module: e.module, description: e.what || e.title, benefit: e.qaImpact,
   }));
   const whatToTest = of('test').map(e => `${e.title}${e.what ? ` — ${e.what}` : ''}`);
   // Table sections are triples matching the template columns.
   const knownIssues = of('known-issue').map(e => ['', e.what ? `${e.title} — ${e.what}` : e.title, e.why || '']);
   const apiChanges = of('api').map(e => [e.title, '', e.what || '']);
-  const configChanges = of('config').map(e => [e.title, e.what || '', e.why || '']);
+  const configChanges = of('config').map(e => [e.title, e.what || '', e.qaImpact]);
 
   return {
     features,

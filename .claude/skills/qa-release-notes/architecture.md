@@ -83,12 +83,12 @@ There are no git tags and no DB. The window is `state.lastCutAt` (ISO timestamp)
 
 | Tag | Section | Row built from |
 |---|---|---|
-| `feature` | New Features | name=title, description=What, impact=Why |
-| `enhancement` | Enhancements | module=file name, description=What, benefit=Why |
+| `feature` | New Features | name=title, description=What, impact=**QA-Impact** (blank if missing; Why is never used) |
+| `enhancement` | Enhancements | module=file name, description=What, benefit=**QA-Impact** |
 | `test` | What to Test (under "This build — additional test focus") | `title — What` |
 | `known-issue` | Known Issues | issue=`title — What`, workaround=**Why** |
 | `api` | API Changes | endpoint=title, change=What |
-| `config` | Configuration Changes | setting=title, change=What, reason=Why |
+| `config` | Configuration Changes | setting=title, change=What, impact=**QA-Impact** |
 | `none` / anything else | dropped | — |
 
 Bug fixes come **only** from OpenProject, so bug-fix changelog entries are tagged `none`.

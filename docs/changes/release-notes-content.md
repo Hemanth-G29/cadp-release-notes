@@ -145,3 +145,15 @@
   - src/service.js
   - templates/what-to-test.html
   - test/unit.test.js
+
+## 2026-11-30 — Impact / Benefit come from a new QA-Impact field
+- **Author:** hemanth.a
+- **What:** Changelog entries get a `QA-Impact:` field, written for QA / end users. The generator fills the Impact column (features, configuration) and the Benefit column (enhancements) only from it; the developer's **Why** is no longer copied there (an entry without QA-Impact shows a blank Impact). The rule is in the root CLAUDE.md, and the rollout kit appends it to each platform repo's CLAUDE.md (`apply.sh`, Layer 1b).
+- **Why:** Impact showed developer reasons — file names, internal keys, "Formula gate" approvals — in a document meant for QA.
+- **QA-Release-Note:** none
+- **Files:**
+  - src/changelog.js
+  - test/unit.test.js
+  - platform-rollout/apply.sh
+  - .claude/skills/qa-release-notes/SKILL.md
+  - .claude/skills/qa-release-notes/architecture.md

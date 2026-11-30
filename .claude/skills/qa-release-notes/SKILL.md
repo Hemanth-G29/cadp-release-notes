@@ -33,7 +33,7 @@ How the system works (data flow, OpenProject calls, state, config, file map): **
    (memory: feedback-qa-release-notes-curation): QA-visible items only, merged and rewritten; keep API
    (verify every path against the frontend's real calls), config and payload/caching rows; a Benefit on
    every enhancement; Known Issues = real open limitations only (many `known-issue` tags are fixes).
-3. Render from a curated JSON with `render()` (`draft:false`), then `LIVE_VERSION=N node scripts/pdf-edge.js`.
+3. Write the curated sections into `site/state.json` → `narrative` with `curated: true` (later runs then show and freeze it exactly as curated), render the mail copy with `render()` (`draft:false`), then `LIVE_VERSION=N node scripts/pdf-edge.js`. Nowhere in the document: file paths or names, code identifiers, internal keys, plan phases, "gate" approvals. API endpoint paths are kept (QA test them). Impact / Benefit = the effect on the module for QA / end users.
    Never claim CavinGuard routing or AI buttons that don't exist (AI create = Create tab of
    GlobalAIAssistantWidget, page-driven).
 

@@ -39,6 +39,24 @@ the workaround in **Why**. Bug fixes are pulled from OpenProject automatically, 
 MD
   echo "  Layer 1: CLAUDE.md rule appended"
 fi
+if grep -q 'QA-Impact' "$CLAUDE"; then
+  echo "  Layer 1b: CLAUDE.md already has the QA-Impact rule"
+else
+  cat >> "$CLAUDE" <<'MD'
+
+### QA-Impact — required on every entry whose QA-Release-Note is not `none`
+
+- **QA-Impact:** <how this changes the module for QA / end users — what they will see or can now do, and where>
+
+It becomes the **Impact** column (features, configuration) or **Benefit** column (enhancements) of the
+QA release notes; **Why** is never used there, so an entry without QA-Impact shows a blank Impact.
+The title, **What** and **QA-Impact** are copied into the QA notes as written, and QA test the platform,
+not the code: write **no** file paths or names, function / variable / component names, internal keys,
+plan phases or step ids, and no approval notes (e.g. "Formula gate: proceed" — keep those in **Why**).
+API endpoint paths are fine in `api` entries.
+MD
+  echo "  Layer 1b: QA-Impact rule appended"
+fi
 
 # ---- Layer 3: pre-commit check via the repo's EXISTING git-hooks/ convention ----
 # Reuse the repo's failure-safe postinstall (try/catch) so `npm install` in Docker/CI never fails.

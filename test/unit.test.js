@@ -177,3 +177,18 @@ test('buildNarrative: a curated narrative is shown as-is, with no tagged entries
   assert.deepStrictEqual(n.enhancements, []);
   assert.strictEqual(n.persisted.curated, true);
 });
+
+test('aggregate: Impact / Benefit come from QA-Impact, never from Why', () => {
+  const md = [
+    '# M — Change Log', '',
+    '## 2026-07-15 — Feat', '- **What:** a', '- **Why:** src/x.js; Formula gate: "Yes, proceed"', '- **QA-Impact:** Users can now filter charts', '- **QA-Release-Note:** feature', '',
+    '## 2026-07-15 — Enh', '- **What:** b', '- **Why:** internal reason', '- **QA-Release-Note:** enhancement', '',
+    '## 2026-07-15 — Cfg', '- **What:** f', '- **Why:** env var', '- **QA-Impact:** Search shows only QA data', '- **QA-Release-Note:** config',
+  ].join('\n');
+  const tmp = path.join(os.tmpdir(), `rn-qaimpact-${process.pid}.md`);
+  fs.writeFileSync(tmp, md);
+  const a = aggregate({ sinceIso: '2026-07-01T00:00:00Z', files: [{ path: tmp, module: 'm' }] });
+  assert.strictEqual(a.features[0].impact, 'Users can now filter charts');
+  assert.strictEqual(a.enhancements[0].benefit, '');          // no QA-Impact → blank, Why not leaked
+  assert.strictEqual(a.configChanges[0][2], 'Search shows only QA data');
+});
