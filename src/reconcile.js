@@ -13,8 +13,17 @@ const { release } = require('./config');
  *
  * Returns { bugs: [{id, subject}], totalDeveloped, cutoffIso }.
  */
+/** Bugs assigned to `keepAssigneeIds` (mobile APK bugs) stay in Developed and out of the notes. */
+function splitKeptBugs(bugs, keepAssigneeIds = release.keepDevelopedAssigneeIds) {
+  const keep = new Set(keepAssigneeIds);
+  return {
+    toMove: bugs.filter(b => !keep.has(b.assigneeId)),
+    kept: bugs.filter(b => keep.has(b.assigneeId)),
+  };
+}
+
 async function reconcileDevelopedBugs({ cutoffIso } = {}) {
-  const rows = await fetchDevelopedBugs();
+  const rows = splitKeptBugs(await fetchDevelopedBugs()).toMove;
   const cutoff = (cutoffIso ?? release.cutoffIso) || '';
 
   let selected = rows;
@@ -31,4 +40,4 @@ async function reconcileDevelopedBugs({ cutoffIso } = {}) {
   return { bugs, totalDeveloped: rows.length, cutoffIso: cutoff || null };
 }
 
-module.exports = { reconcileDevelopedBugs };
+module.exports = { reconcileDevelopedBugs, splitKeptBugs };

@@ -201,3 +201,28 @@ test('rollover: bugs of the kept assignees (mobile APK) stay in Developed; the r
   assert.deepStrictEqual(kept.map(b => b.id), [1, 3]);
   assert.deepStrictEqual(require('../src/config').release.keepDevelopedAssigneeIds, [19, 54]);
 });
+
+test('rollover: the frozen build lists only the bugs moved to Ready for Testing', async () => {
+  const op = require('../src/openproject');
+  const developed = [
+    { id: 10, subject: 'web bug', assigneeId: 35, lockVersion: 1 },
+    { id: 11, subject: 'mobile bug', assigneeId: 19, lockVersion: 1 },
+    { id: 12, subject: 'move fails', assigneeId: 35, lockVersion: 1 },
+  ];
+  const orig = { fetchDevelopedBugs: op.fetchDevelopedBugs, moveStatus: op.moveStatus };
+  op.fetchDevelopedBugs = async () => developed;
+  op.moveStatus = async id => (id === 12 ? { result: 'conflict', reason: 'lock' } : { result: 'updated' });
+  delete require.cache[require.resolve('../src/rollover')];
+  const { performRollover } = require('../src/rollover');
+  let html = '';
+  const store = { readState: async () => ({ liveVersion: 40, narrative: {} }), writeBuild: async (_n, h) => { html = h; }, writeState: async () => {} };
+  try {
+    const audit = await performRollover({ store, releaseDate: 'today' });
+    assert.deepStrictEqual(audit.moved, [10]);
+    assert.deepStrictEqual(audit.kept, [11]);
+    assert.ok(html.includes('<td>10</td>') && !html.includes('<td>11</td>') && !html.includes('<td>12</td>'));
+  } finally {
+    Object.assign(op, orig);
+    delete require.cache[require.resolve('../src/rollover')];
+  }
+});

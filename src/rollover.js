@@ -2,16 +2,8 @@
 
 const { fetchDevelopedBugs, moveStatus } = require('./openproject');
 const { render } = require('./render');
-const { ids, release } = require('./config');
-
-/** Bugs assigned to `keepAssigneeIds` stay in Developed on a bump; the rest are moved. */
-function splitKeptBugs(bugs, keepAssigneeIds = release.keepDevelopedAssigneeIds) {
-  const keep = new Set(keepAssigneeIds);
-  return {
-    toMove: bugs.filter(b => !keep.has(b.assigneeId)),
-    kept: bugs.filter(b => keep.has(b.assigneeId)),
-  };
-}
+const { ids } = require('./config');
+const { splitKeptBugs } = require('./reconcile');
 
 /** Move a set of bug IDs Developed -> Ready for Testing, idempotently and lockVersion-safe. */
 async function moveDevelopedToRft(bugIds, { dryRun = false, concurrency = 5 } = {}) {
@@ -65,12 +57,16 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
     .sort((a, b) => a.id - b.id);
   const { toMove, kept } = splitKeptBugs(bugs);
 
-  // 1. Freeze vN's final (non-draft) doc.
+  // 1. Move vN's bugs Developed -> Ready for Testing (mobile APK assignees' bugs stay in Developed).
+  const move = await moveDevelopedToRft(toMove.map(b => b.id), { dryRun });
+
+  // 2. Freeze vN's final (non-draft) doc, listing only the bugs now in Ready for Testing.
+  const inRft = new Set(move.moved);
   const n = state.narrative || {};
   const frozenHtml = render({
     version: N,
     releaseDate: releaseDate || state.overview?.releaseDate || '',
-    bugs,
+    bugs: toMove.filter(b => inRft.has(b.id)),
     features: n.features,
     enhancements: n.enhancements,
     whatToTest: n.whatToTest,
@@ -80,9 +76,6 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
     draft: false,
   });
   if (!dryRun) await store.writeBuild(N, frozenHtml);
-
-  // 2. Move vN's bugs Developed -> Ready for Testing.
-  const move = await moveDevelopedToRft(toMove.map(b => b.id), { dryRun });
 
   // 3. Advance state to v(N+1).
   const next = N + 1;
@@ -102,7 +95,7 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
     version: N,
     nextVersion: next,
     cutoffIso: cutoffIso || state.lastCutAt,
-    frozenBugCount: bugs.length,
+    frozenBugCount: inRft.size,
     moved: move.moved,
     kept: kept.map(b => b.id),
     skipped: move.skipped,
