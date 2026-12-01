@@ -192,3 +192,12 @@ test('aggregate: Impact / Benefit come from QA-Impact, never from Why', () => {
   assert.strictEqual(a.enhancements[0].benefit, '');          // no QA-Impact → blank, Why not leaked
   assert.strictEqual(a.configChanges[0][2], 'Search shows only QA data');
 });
+
+test('rollover: bugs of the kept assignees (mobile APK) stay in Developed; the rest move', () => {
+  const { splitKeptBugs } = require('../src/rollover');
+  const bugs = [{ id: 1, assigneeId: 19 }, { id: 2, assigneeId: 35 }, { id: 3, assigneeId: 54 }, { id: 4, assigneeId: null }];
+  const { toMove, kept } = splitKeptBugs(bugs, [19, 54]);
+  assert.deepStrictEqual(toMove.map(b => b.id), [2, 4]);
+  assert.deepStrictEqual(kept.map(b => b.id), [1, 3]);
+  assert.deepStrictEqual(require('../src/config').release.keepDevelopedAssigneeIds, [19, 54]);
+});

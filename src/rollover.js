@@ -2,7 +2,16 @@
 
 const { fetchDevelopedBugs, moveStatus } = require('./openproject');
 const { render } = require('./render');
-const { ids } = require('./config');
+const { ids, release } = require('./config');
+
+/** Bugs assigned to `keepAssigneeIds` stay in Developed on a bump; the rest are moved. */
+function splitKeptBugs(bugs, keepAssigneeIds = release.keepDevelopedAssigneeIds) {
+  const keep = new Set(keepAssigneeIds);
+  return {
+    toMove: bugs.filter(b => !keep.has(b.assigneeId)),
+    kept: bugs.filter(b => keep.has(b.assigneeId)),
+  };
+}
 
 /** Move a set of bug IDs Developed -> Ready for Testing, idempotently and lockVersion-safe. */
 async function moveDevelopedToRft(bugIds, { dryRun = false, concurrency = 5 } = {}) {
@@ -52,8 +61,9 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
   // vN's bug set = whatever is currently Developed (not yet moved).
   const developed = await fetchDevelopedBugs();
   const bugs = developed
-    .map(b => ({ id: b.id, subject: b.subject }))
+    .map(b => ({ id: b.id, subject: b.subject, assigneeId: b.assigneeId }))
     .sort((a, b) => a.id - b.id);
+  const { toMove, kept } = splitKeptBugs(bugs);
 
   // 1. Freeze vN's final (non-draft) doc.
   const n = state.narrative || {};
@@ -72,7 +82,7 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
   if (!dryRun) await store.writeBuild(N, frozenHtml);
 
   // 2. Move vN's bugs Developed -> Ready for Testing.
-  const move = await moveDevelopedToRft(bugs.map(b => b.id), { dryRun });
+  const move = await moveDevelopedToRft(toMove.map(b => b.id), { dryRun });
 
   // 3. Advance state to v(N+1).
   const next = N + 1;
@@ -94,6 +104,7 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
     cutoffIso: cutoffIso || state.lastCutAt,
     frozenBugCount: bugs.length,
     moved: move.moved,
+    kept: kept.map(b => b.id),
     skipped: move.skipped,
     failed: move.failed,
     dryRun,
@@ -108,6 +119,7 @@ function summaryText(audit, baseUrl) {
   lines.push(`Cutoff: ${audit.cutoffIso || '(none)'}`);
   lines.push(`Bugs moved Developed → Ready for Testing: ${audit.moved.length}`);
   if (audit.moved.length) lines.push(`  IDs: ${audit.moved.join(', ')}`);
+  if (audit.kept?.length) lines.push(`Left in Developed (mobile APK assignees): ${audit.kept.length} — ${audit.kept.join(', ')}`);
   if (audit.skipped.length) lines.push(`Skipped (not currently Developed / already moved): ${audit.skipped.length} — ${audit.skipped.join(', ')}`);
   if (audit.failed.length) lines.push(`FAILED: ${audit.failed.map(f => `${f.id} (${f.reason})`).join('; ')}`);
   lines.push(`Frozen: ${link(audit.version)}`);
@@ -115,4 +127,4 @@ function summaryText(audit, baseUrl) {
   return lines.join('\n');
 }
 
-module.exports = { performRollover, moveDevelopedToRft, summaryText };
+module.exports = { performRollover, moveDevelopedToRft, summaryText, splitKeptBugs };

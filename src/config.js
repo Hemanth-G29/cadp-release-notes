@@ -58,6 +58,10 @@ module.exports = {
     liveVersion: envInt('LIVE_VERSION', 19),
     // Section 5 becomes the { Bug ID | Description } table from this version onward.
     bugTableFromVersion: 19,
+    // OpenProject user ids whose bugs a bump leaves in Developed (mobile APK bugs ship with the APK, not
+    // the web build): 19 Akhilesh P, 54 Arun Prakash. Override with the KEEP_DEVELOPED_ASSIGNEE_IDS variable.
+    keepDevelopedAssigneeIds: (process.env.KEEP_DEVELOPED_ASSIGNEE_IDS || '19,54')
+      .split(',').map(s => Number(s.trim())).filter(Boolean),
   },
 
   store: {

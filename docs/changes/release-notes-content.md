@@ -157,3 +157,16 @@
   - platform-rollout/apply.sh
   - .claude/skills/qa-release-notes/SKILL.md
   - .claude/skills/qa-release-notes/architecture.md
+
+## 2026-12-01 — A bump leaves mobile APK bugs in Developed
+- **Author:** hemanth.a
+- **What:** The version bump (Run workflow → Bump, or the release-mail rollover) no longer moves bugs assigned to Akhilesh P (OpenProject user 19) or Arun Prakash (54) from Developed to Ready for Testing; they are listed under "Left in Developed (mobile APK assignees)" in the rollover summary. The list can be changed with the repository variable `KEEP_DEVELOPED_ASSIGNEE_IDS` (comma-separated user ids).
+- **Why:** Their bugs are mobile APK bugs, which reach QA with the APK, not with the web build.
+- **QA-Impact:** Mobile app bugs stay in Developed after a web build is announced, so QA do not pick them up before the APK that fixes them is shared.
+- **QA-Release-Note:** none
+- **Files:**
+  - src/rollover.js
+  - src/openproject.js
+  - src/config.js
+  - .github/workflows/release-notes.yml
+  - test/unit.test.js

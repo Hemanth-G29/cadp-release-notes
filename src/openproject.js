@@ -63,6 +63,7 @@ function toRow(wp) {
     status: links.status?.title || '',
     priority: links.priority?.title || '',
     assignee: links.assignee?.title || 'Unassigned',
+    assigneeId: Number((/\/users\/(\d+)$/.exec(links.assignee?.href || '') || [])[1]) || null,
     createdAt: wp.createdAt,
     updatedAt: wp.updatedAt,
   };

@@ -82,6 +82,7 @@ jobs:
           OPENPROJECT_TOKEN: ${{ secrets.OPENPROJECT_TOKEN }}
           OPENPROJECT_HOST: pmt.cavininfotech.com
           OPENPROJECT_PROJECT_ID: '3'
+          KEEP_DEVELOPED_ASSIGNEE_IDS: ${{ vars.KEEP_DEVELOPED_ASSIGNEE_IDS }}
           LIVE_VERSION: ${{ vars.LIVE_VERSION }}
           RELEASE_MAIL_SUBJECT: 'CADP - QA Release'
           GRAPH_MAILBOX: ${{ vars.GRAPH_MAILBOX }}
