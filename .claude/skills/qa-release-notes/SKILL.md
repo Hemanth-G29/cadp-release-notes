@@ -39,7 +39,7 @@ How the system works (data flow, OpenProject calls, state, config, file map): **
 
 ## After the user sends the mail — bump N → N+1
 - Preferred: Actions → Run workflow → tick **Bump**, `confirm_version` = current live N.
-- **Trap — it sweeps every Developed bug**, including ones that reached Developed after the mailed
+- **Trap — it sweeps every Developed bug** (except mobile APK assignees in `KEEP_DEVELOPED_ASSIGNEE_IDS`, default Akhilesh 19 and Arun Prakash 54), including ones that reached Developed after the mailed
   draft was built. Before bumping, compare Developed bugs with the mailed bug list; if they differ,
   freeze N with only the mailed IDs, move only those, and set `lastCutAt` = the mailed draft's build
   time (done this way for v22: #2030 kept for v23). Dry-run first (`moveDevelopedToRft(ids, {dryRun:true})`).
