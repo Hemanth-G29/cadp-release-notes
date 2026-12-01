@@ -5,6 +5,10 @@
   "lastCutAt": "2026-11-30T08:49:50.109Z",
   "bugs": [
     {
+      "id": 1515,
+      "subject": "Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature."
+    },
+    {
       "id": 2197,
       "subject": "Apply-to is mandatory"
     },
@@ -15,8 +19,58 @@
   ],
   "overview": {},
   "narrative": {
-    "features": [],
-    "enhancements": [],
+    "features": [
+      {
+        "id": "",
+        "name": "New \"Clear value when hidden\" option on Visible If",
+        "description": "Visible If has a new option, \"Clear value when hidden\". When a change on the form hides a; field that has it ticked, the field's value is cleared and is not saved, and fields that were; auto-populated from it are cleared and unlocked as well. It only reacts to a change of a field the; rules read, so opening a saved record never clears anything, and it never applies when the; visibility rules are limited to specific users or roles.",
+        "impact": "In the builder, Visible If → Configuration Mode now shows a \"Clear value when hidden\"; checkbox. On a form using it (e.g. Sales Return once its fields are ticked), switching Return Type; from With invoice to Without invoice empties the invoice, the invoice lines, Route, Outlet code and; the other invoice-filled fields, and Route / Outlet code become editable. The saved Without-invoice; return carries no invoice data. Switching back to With invoice empties the manual-only fields."
+      }
+    ],
+    "enhancements": [
+      {
+        "id": "",
+        "module": "dashboard-overview-widgets",
+        "description": "**KPI card list layout.** A KPI card can now draw as one tile with a row per metric (icon chip, title and; caption on the left, the value on the right), like a \"Needs attention\" list. Set `cardLayout: \"list\"` on the; KPI card (optional `listTitle` / `listSubtitle`) and, per metric card, `tone` (`neutral` | `info` | `success` |; `warning` | `danger`) and `icon`. Without `cardLayout` nothing changes. The tone and icon are looked up in; `KpiCardView` from the saved card (by the `<card id>-<index>` metric id), so the data hook is untouched.; **Expiry pill in tables.** A date column with `cellStyle: \"expiry\"` shows the date plus a pill: red \"Expired\",; amber \"Due today\" / \"Due in N days\" (within 7 days), blue (within 30 days), green \"OK\". The date is read as a; calendar day (`2026-11-30`, `2026-11-30T00:00:00.000Z` or `30-11-2026`).; **More KPI fallback icons.** `KPI_ICONS` gains `inventory_2`, `local_shipping`, `receipt_long`, `check_circle`,; `schedule`, `warning`, `event_busy`, `download`, so these Material names also render when the Material Symbols; font is not loaded.; **Legend dots on skinned dashboards.** The skin rule that clears the background of empty grid cells also cleared; the coloured legend dots (empty round spans) on every non-flat skin. Round swatches (`.rounded-full`) are now exempt.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "task-scheduler",
+        "description": "The API event list in Task Scheduler › New / Edit Task › Event and in the email template; editor's Variables › Event › API Events is now grouped under headings: User Lifecycle, Login &; Authentication, Portal Users, Password & Account Recovery, Role Membership, Records & Data Import; (anything else under Other Events). The template editor's event pickers now have a search box; in the; Task modal, type in the Event field to filter. An event with more than one source (such as; on.user.create) is listed once.",
+        "benefit": "Open the Event dropdown in New / Edit Task, or Variables › Event › API Events in a; template: events appear under category headings, and typing filters the list (in the template editor,; use the search box at the top of the open list; Enter picks the first match). The template editor's; Module, Feature and Field Event pickers have the same search box."
+      },
+      {
+        "id": "",
+        "module": "task-scheduler",
+        "description": "In Notification & Alerts › Task Scheduler › New / Edit Task, hovering the Event field shows a; tooltip with the selected event's full name and description, which the narrow field cuts off.",
+        "benefit": "Hover over the Event field in New Task or Edit Task — the full event name and; description appear in a tooltip."
+      },
+      {
+        "id": "",
+        "module": "template-library",
+        "description": "The Email template Simple Builder's Header and Footer now have Bold, Italic and Underline; buttons, like Message. They work on plain text and on variables such as {{name}}, show in the editor; and the Preview, are kept when the template is saved and reopened, and appear in the sent email.; Subject has no formatting buttons: an email subject line is plain text in every inbox.",
+        "benefit": "Templates Library › Email › New / Edit › Simple Builder: select text or a variable in; Header or Footer and press B / I / U — the editor and Preview show the style, it is still there after; Save and reopen, and the received email shows it. Switching to Advance Builder keeps the header text; without its formatting."
+      },
+      {
+        "id": "",
+        "module": "template-library",
+        "description": "In the Email template Simple Builder's Message box, selecting a variable such as {{name}} (on; its own, part of it, or together with text) and pressing Bold, Italic or Underline now styles the; variable as well, and the variable chip shows that style. Styles can be stacked, pressed again to; remove, and the sent email shows the value in that style. Before, the buttons did nothing on a; variable and skipped it inside a wider selection.",
+        "benefit": "Templates Library › Email › New / Edit › Simple Builder › Message: insert a variable,; select it and press B / I / U — the chip turns bold / italic / underlined, Preview and the sent email; show the value styled, and the selection stays so you can add another style. Subject, Header and; Footer have no formatting buttons, as before."
+      },
+      {
+        "id": "",
+        "module": "template-library",
+        "description": "When you edit an Email, SMS, WhatsApp, Push or In-App template, the breadcrumb's last item; is now the template's name instead of \"New … Template\" (new templates still show \"New … Template\"). A; long name is shortened with \"…\" and shown in full on hover. The separate \"Back to Templates Library\"; button is gone: click **Templates Library** in the breadcrumb to go back to the library tab you came; from. The breadcrumb now uses the workspace brand colour on every template type.",
+        "benefit": "Templates Library › open any Email / SMS / WhatsApp / Push / In-App template for edit:; the breadcrumb ends with the template's name. Clicking **Templates Library** in the breadcrumb returns; to the same library tab; there is no Back to Templates Library button above the template name."
+      },
+      {
+        "id": "",
+        "module": "transaction-settings-parameters",
+        "description": "The Transaction Parameters row catalog (`paramRowFreeze.ts`) now knows `offerCartFeature` (feature picker) and the cart-level offer properties. Every \"Cart … Field\" picker (Discount Amount, Offer Code, Final Price, Cart-Offer Share / Code / % / Amount / Max) lists the fields of the feature chosen in \"Cart Feature\", like Rate Card / Inventory pickers do. `offerOrderDiscountApply` / `offerOrderConditionBase` are text inputs with their values in the label, matching the other offer policy rows.",
+        "benefit": ""
+      }
+    ],
     "whatToTest": [],
     "knownIssues": [
       [
@@ -56,7 +110,43 @@
       ]
     ],
     "apiChanges": [],
-    "configChanges": []
+    "configChanges": [
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. The publisher no longer runs its own per-topic check; the startup list now also covers workflow.actions and feature-data-events.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. Replaces the audit-only ensureTopicExists in kafka.producer.js (replication 3 default); now also covers KAFKA_TOPIC, notification-events, task-events and feature-data-events.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. Replaces the per-topic ensureTopicExists in kafka.producer.js, which defaulted to replication 3 and failed on a single-broker cluster; task-events is now covered too.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. The topic list moved out of kafka.init.js and now includes task-events.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. The list now includes feature-data-events and the KAFKA_EVENT_TOPICS / KAFKA_ACTION_TOPICS subscriptions.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. The topic list moved out of kafka.init.js and now includes the KAFKA_NOTIFICATION_TOPICS and KAFKA_TASK_EVENT_TOPIC subscriptions.",
+        ""
+      ],
+      [
+        "Missing Kafka topics are created at startup",
+        "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. Replaces the per-topic ensureTopicExists in kafka.producer.js, which defaulted to replication 3.",
+        ""
+      ]
+    ]
   },
   "approvedAt": null
 }
