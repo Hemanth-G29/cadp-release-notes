@@ -9,12 +9,72 @@
       "subject": "Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature."
     },
     {
+      "id": 2093,
+      "subject": "Samvaadha--DM--Mentioned messages are not displayed in the recipient's Mentions tab."
+    },
+    {
+      "id": 2186,
+      "subject": "Components-->Nav Bar-->Module and Feature fields are missing from the properties of user-added Navbar buttons, preventing users from configuring navigation."
+    },
+    {
+      "id": 2187,
+      "subject": "Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required."
+    },
+    {
+      "id": 2189,
+      "subject": "Delete and Duplicate Buttons Are Overlapping in the List Component."
+    },
+    {
+      "id": 2192,
+      "subject": "Data constrained by parents"
+    },
+    {
+      "id": 2194,
+      "subject": "Engine field shows chosen engine"
+    },
+    {
+      "id": 2195,
+      "subject": "Unsupported language cleared"
+    },
+    {
       "id": 2197,
       "subject": "Apply-to is mandatory"
     },
     {
+      "id": 2200,
+      "subject": "Arabic right-to-left layout "
+    },
+    {
+      "id": 2201,
+      "subject": "Translated UI shown promptly after load "
+    },
+    {
+      "id": 2202,
+      "subject": "UI labels translated correctly"
+    },
+    {
       "id": 2203,
       "subject": "Save and Cancel behavior"
+    },
+    {
+      "id": 2219,
+      "subject": "Duplicate role name accepted by case and trailing space"
+    },
+    {
+      "id": 2222,
+      "subject": "Primary Contact Name shows \"updated successfully\" but is not saved"
+    },
+    {
+      "id": 2223,
+      "subject": "UOM Configuration and Hierarchy Engine stay on \"Loading...\""
+    },
+    {
+      "id": 2224,
+      "subject": "Portal saved as draft is not listed; 403 on the list"
+    },
+    {
+      "id": 2228,
+      "subject": "Key Mapping keyboard shortcuts do not load"
     }
   ],
   "overview": {},
