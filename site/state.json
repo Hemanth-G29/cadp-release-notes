@@ -29,6 +29,10 @@
       "subject": "Data constrained by parents"
     },
     {
+      "id": 2193,
+      "subject": "No stray screen entries"
+    },
+    {
       "id": 2194,
       "subject": "Engine field shows chosen engine"
     },
@@ -39,6 +43,14 @@
     {
       "id": 2197,
       "subject": "Apply-to is mandatory"
+    },
+    {
+      "id": 2198,
+      "subject": "Personal names not translated"
+    },
+    {
+      "id": 2199,
+      "subject": "Module and proper names translated correctly"
     },
     {
       "id": 2200,
