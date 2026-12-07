@@ -5,6 +5,10 @@
   "lastCutAt": "2026-11-30T08:49:50.109Z",
   "bugs": [
     {
+      "id": 1312,
+      "subject": "Task Scheduler--> Even after filling all mandatory fields, the application displays the error message \"Please fill the required fields\" and does not allow the task to be saved or submitted."
+    },
+    {
       "id": 1515,
       "subject": "Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature."
     },
@@ -87,6 +91,22 @@
     {
       "id": 2228,
       "subject": "Key Mapping keyboard shortcuts do not load"
+    },
+    {
+      "id": 2233,
+      "subject": "Reset password accepts any text"
+    },
+    {
+      "id": 2255,
+      "subject": "Integration → Database Integrations → Username Validation Error Not Displayed"
+    },
+    {
+      "id": 2258,
+      "subject": "Integration → Database Integrations → Host Field Accepts Invalid Input Without Proper Validation"
+    },
+    {
+      "id": 2259,
+      "subject": "Integration → Database Integrations → Port Field Accepts Duplicate and Whitespace Values Without Proper Validation"
     }
   ],
   "overview": {},
