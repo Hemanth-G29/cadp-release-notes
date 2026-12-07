@@ -4,3 +4,9 @@ out
 .env.local
 *.log
 .git
+
+# CI, deploy and dev only — the service reads content/, templates/, site/, docs/ at runtime
+.github
+.claude
+deploy
+test
