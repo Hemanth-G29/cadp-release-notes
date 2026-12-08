@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (32) delivers 26 bug fixes, 1 new feature, and 7 enhancements across the platform. Highlights include New &quot;Clear value when hidden&quot; option on Visible If. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (32) delivers 41 bug fixes, 1 new feature, and 7 enhancements across the platform. Highlights include New &quot;Clear value when hidden&quot; option on Visible If. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -140,9 +140,16 @@
     <tr><th>Bug ID</th><th>Description</th></tr>
   </thead>
   <tbody>
+    <tr><td>1173</td><td>Components → Color Picker → Color Picker Properties→ Configured palette colors are not reflected on the Create page.</td></tr>
+    <tr><td>1209</td><td>Component → Container → After configuring fields inside the Container component, the fields overlap with each other.</td></tr>
     <tr><td>1312</td><td>Task Scheduler--&gt; Even after filling all mandatory fields, the application displays the error message &quot;Please fill the required fields&quot; and does not allow the task to be saved or submitted.</td></tr>
     <tr><td>1515</td><td>Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature.</td></tr>
+    <tr><td>1532</td><td>Component → Tags Input → The minimum tag limit is configured, but the system allows fewer tags than the configured minimum.</td></tr>
+    <tr><td>1674</td><td>Components → Text Block→ Text Block border overlaps with other elements on the Create page.</td></tr>
+    <tr><td>1954</td><td> Forgot Password reveals whether an account exists</td></tr>
     <tr><td>2093</td><td>Samvaadha--DM--Mentioned messages are not displayed in the recipient&#39;s Mentions tab.</td></tr>
+    <tr><td>2141</td><td>Image Upload Component → Upload Option and Edit Functionality Not Working as Expected</td></tr>
+    <tr><td>2142</td><td>File Upload → Uploaded PDF File Cannot Be Opened Before and After Form Submission</td></tr>
     <tr><td>2186</td><td>Components--&gt;Nav Bar--&gt;Module and Feature fields are missing from the properties of user-added Navbar buttons, preventing users from configuring navigation.</td></tr>
     <tr><td>2187</td><td>Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required.</td></tr>
     <tr><td>2189</td><td>Delete and Duplicate Buttons Are Overlapping in the List Component.</td></tr>
@@ -164,8 +171,16 @@
     <tr><td>2228</td><td>Key Mapping keyboard shortcuts do not load</td></tr>
     <tr><td>2233</td><td>Reset password accepts any text</td></tr>
     <tr><td>2255</td><td>Integration → Database Integrations → Username Validation Error Not Displayed</td></tr>
+    <tr><td>2256</td><td>Integration → Database Integrations → Configuration Opens Without Password After Verification</td></tr>
+    <tr><td>2257</td><td>Database Integration → Database Sync Properties → Query Builder Returns HTTP 500 Error</td></tr>
     <tr><td>2258</td><td>Integration → Database Integrations → Host Field Accepts Invalid Input Without Proper Validation</td></tr>
     <tr><td>2259</td><td>Integration → Database Integrations → Port Field Accepts Duplicate and Whitespace Values Without Proper Validation</td></tr>
+    <tr><td>2260</td><td>SOP download (PDF and DOCX) fails with HTTP 500</td></tr>
+    <tr><td>2261</td><td>Accepted .txt source is sent to the LLM and generation fails</td></tr>
+    <tr><td>2265</td><td>Deleting a knowledge source returns 403</td></tr>
+    <tr><td>2266</td><td>Expand inserts invented facts and raw markdown</td></tr>
+    <tr><td>2267</td><td>Draft status filter times out and shows stale rows</td></tr>
+    <tr><td>2268</td><td>Regenerate discards manual edits without warning</td></tr>
   </tbody>
 </table>
 
@@ -211,6 +226,8 @@
     <tr><td>364</td><td>Organization Details → Basic Info: Website URL accepts invalid URL formats without validation.</td><td>Expected: Validate the URL format and show an error message for invalid values, such as www.example or example@123.www.example</td></tr>
     <tr><td></td><td>Builder Tool Not Available on Mobile Web</td><td>The builder tool is not supported on mobile web. This is implemented as expected — builder functionality is restricted to desktop browsers by design. It should be available on Tab though.</td></tr>
     <tr><td></td><td>Mobile – Formula Field Not Working in Tables &amp; Charts</td><td>Formula fields are not evaluated correctly when used inside Tables and Charts on mobile. This is under review.</td></tr>
+    <tr><td></td><td>A formula that is only a temp variable now calculates instead of showing 0.00 — a formula field whose expression is just a scoped variable — `@field.Amt`, where `Amt` is; `{qty_1} * {price_1}` — returned `0.00` on the form instead of the product. Writing the same; arithmetic inline beside it worked. It now calculates.</td><td>a temp variable stores two forms of its expression — the display form the author sees; (`{qty_1} * {price_1}`) and the canonical form (`{f:&lt;uuid&gt;} * {f:&lt;uuid&gt;}`). The runtime expansion; took the display form, and the evaluator&#39;s values are keyed by the canonical ids, so the; substituted tokens matched nothing and the expression collapsed to 0.; *Workaround until this ships:** write the arithmetic inline in the field instead of referring to; a variable.</td></tr>
+    <tr><td></td><td>A formula built from a temp variable gets the form&#39;s values instead of 0.00 — with the form-level orchestrator on, a formula field whose expression is only a scoped; variable — `@field.Amt`, where `Amt` is `{qty_1} * {price_1}` — returned `0.00`. The values typed; into the form never left the browser. It now calculates.; *Workaround until this ships:** write the arithmetic inline in the field rather than referring; to a variable.</td><td>the batch transport sends one value bag for the whole form and trims it to the keys it; can PROVE the batch reads, by walking the `{…}` tokens in each target&#39;s expression and matching; them against that target&#39;s token map. `@field.Amt` contains no `{…}` token and the field names no; column directly, so the proof concluded that nothing was reachable and every value was stripped.; The server then expanded the variable correctly, looked its fields up in an empty bag, and; answered `0` with no error — a silent wrong number rather than a failure.</td></tr>
   </tbody>
 </table>
 

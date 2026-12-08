@@ -5,6 +5,14 @@
   "lastCutAt": "2026-11-30T08:49:50.109Z",
   "bugs": [
     {
+      "id": 1173,
+      "subject": "Components → Color Picker → Color Picker Properties→ Configured palette colors are not reflected on the Create page."
+    },
+    {
+      "id": 1209,
+      "subject": "Component → Container → After configuring fields inside the Container component, the fields overlap with each other."
+    },
+    {
       "id": 1312,
       "subject": "Task Scheduler--> Even after filling all mandatory fields, the application displays the error message \"Please fill the required fields\" and does not allow the task to be saved or submitted."
     },
@@ -13,8 +21,28 @@
       "subject": "Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature."
     },
     {
+      "id": 1532,
+      "subject": "Component → Tags Input → The minimum tag limit is configured, but the system allows fewer tags than the configured minimum."
+    },
+    {
+      "id": 1674,
+      "subject": "Components → Text Block→ Text Block border overlaps with other elements on the Create page."
+    },
+    {
+      "id": 1954,
+      "subject": " Forgot Password reveals whether an account exists"
+    },
+    {
       "id": 2093,
       "subject": "Samvaadha--DM--Mentioned messages are not displayed in the recipient's Mentions tab."
+    },
+    {
+      "id": 2141,
+      "subject": "Image Upload Component → Upload Option and Edit Functionality Not Working as Expected"
+    },
+    {
+      "id": 2142,
+      "subject": "File Upload → Uploaded PDF File Cannot Be Opened Before and After Form Submission"
     },
     {
       "id": 2186,
@@ -101,12 +129,44 @@
       "subject": "Integration → Database Integrations → Username Validation Error Not Displayed"
     },
     {
+      "id": 2256,
+      "subject": "Integration → Database Integrations → Configuration Opens Without Password After Verification"
+    },
+    {
+      "id": 2257,
+      "subject": "Database Integration → Database Sync Properties → Query Builder Returns HTTP 500 Error"
+    },
+    {
       "id": 2258,
       "subject": "Integration → Database Integrations → Host Field Accepts Invalid Input Without Proper Validation"
     },
     {
       "id": 2259,
       "subject": "Integration → Database Integrations → Port Field Accepts Duplicate and Whitespace Values Without Proper Validation"
+    },
+    {
+      "id": 2260,
+      "subject": "SOP download (PDF and DOCX) fails with HTTP 500"
+    },
+    {
+      "id": 2261,
+      "subject": "Accepted .txt source is sent to the LLM and generation fails"
+    },
+    {
+      "id": 2265,
+      "subject": "Deleting a knowledge source returns 403"
+    },
+    {
+      "id": 2266,
+      "subject": "Expand inserts invented facts and raw markdown"
+    },
+    {
+      "id": 2267,
+      "subject": "Draft status filter times out and shows stale rows"
+    },
+    {
+      "id": 2268,
+      "subject": "Regenerate discards manual edits without warning"
     }
   ],
   "overview": {},
@@ -199,6 +259,16 @@
         "",
         "Mobile – Formula Field Not Working in Tables & Charts",
         "Formula fields are not evaluated correctly when used inside Tables and Charts on mobile. This is under review."
+      ],
+      [
+        "",
+        "A formula that is only a temp variable now calculates instead of showing 0.00 — a formula field whose expression is just a scoped variable — `@field.Amt`, where `Amt` is; `{qty_1} * {price_1}` — returned `0.00` on the form instead of the product. Writing the same; arithmetic inline beside it worked. It now calculates.",
+        "a temp variable stores two forms of its expression — the display form the author sees; (`{qty_1} * {price_1}`) and the canonical form (`{f:<uuid>} * {f:<uuid>}`). The runtime expansion; took the display form, and the evaluator's values are keyed by the canonical ids, so the; substituted tokens matched nothing and the expression collapsed to 0.; *Workaround until this ships:** write the arithmetic inline in the field instead of referring to; a variable."
+      ],
+      [
+        "",
+        "A formula built from a temp variable gets the form's values instead of 0.00 — with the form-level orchestrator on, a formula field whose expression is only a scoped; variable — `@field.Amt`, where `Amt` is `{qty_1} * {price_1}` — returned `0.00`. The values typed; into the form never left the browser. It now calculates.; *Workaround until this ships:** write the arithmetic inline in the field rather than referring; to a variable.",
+        "the batch transport sends one value bag for the whole form and trims it to the keys it; can PROVE the batch reads, by walking the `{…}` tokens in each target's expression and matching; them against that target's token map. `@field.Amt` contains no `{…}` token and the field names no; column directly, so the proof concluded that nothing was reachable and every value was stripped.; The server then expanded the variable correctly, looked its fields up in an empty bag, and; answered `0` with no error — a silent wrong number rather than a failure."
       ]
     ],
     "apiChanges": [],
