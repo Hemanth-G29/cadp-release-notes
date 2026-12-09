@@ -167,6 +167,26 @@
     {
       "id": 2268,
       "subject": "Regenerate discards manual edits without warning"
+    },
+    {
+      "id": 2284,
+      "subject": "Database Integration → Host & Port → Host & Port Field Accepts Incomplete IP Address"
+    },
+    {
+      "id": 2288,
+      "subject": "View opens the editable Edit SOP form"
+    },
+    {
+      "id": 2291,
+      "subject": "Archived SOP disappears; no Archived status"
+    },
+    {
+      "id": 2292,
+      "subject": "Workspace Management - Workspace Settings – Environment Type Dropdown Displays Incorrect Options."
+    },
+    {
+      "id": 2294,
+      "subject": "Sticky header covers form fields at narrow width"
     }
   ],
   "overview": {},
@@ -223,7 +243,17 @@
         "benefit": ""
       }
     ],
-    "whatToTest": [],
+    "whatToTest": [
+      "File links for browsers no longer carry an Azure URL or SAS token — Files are handed to browsers as asset links served by RBAC — `<ASSET_PUBLIC_BASE_URL>/public/assets/<token>/<file name>` — instead of Azure URLs with a SAS. The token is the blob key sealed with AES-256-GCM under `ASSET_TOKEN_SECRET`, the same secret RBAC uses to open it (format byte-compatible with RBAC's `utils/blobAsset.js`). RBAC fetches the file and streams it back. Links are absolute, never expire and end in the file name, because they are saved in records, module/feature documents and events and followed by other services, and the frontend detects images by file extension.; `getSignedGetUrl` (uploads, `/storage/s3/url`, module/feature images, print links, event file items) returns the asset link. New `getServerReadUrl` returns the signed Azure URL for master's own reads (OCR) and for RBAC's streaming.; `GET /storage/s3/url`: RBAC's streaming service (verified service token, `serviceScope: rbac.blob-sign`) gets the Azure URL, for keys of its token's tenant only. Everyone else gets the asset link, and only for keys under their own tenant (`tenant/<tenantId>/…`); other keys answer 404. Before, any key of any tenant could be signed.; Every JSON response to a browser passes `blobUrlResponseGuard`: Azure URLs into our container (old records still hold SAS URLs) become asset links; another account's URL with a write/list SAS is blanked. Service-to-service calls (`x-service-auth`, or inter-service context headers without a user token) are untouched.; Off until both `ASSET_TOKEN_SECRET` and an absolute `ASSET_PUBLIC_BASE_URL` are set: until then master returns Azure URLs as before and logs a `[SECURITY]` warning once.",
+      "File links shown in the app expire after a day — Browsers now get file links that work for 12–24 hours. Every master response to a browser re-issues them (Azure URLs, links saved in records and older expiring links alike), so the app always shows working links, while a link copied out of the app stops working within a day (410 \"This file link has expired. Reload the page.\"). Records, module/feature documents, events, emails, OCR and other services keep permanent links: when a browser saves a record, the expiring links in the request body are turned back into permanent ones before storing (only files of the caller's own tenant; an expired link sent back on save still keeps its file). Links inside rich text are converted too.",
+      "Record file links need the viewer to be signed in — Browser responses to a signed-in app user now carry login-only expiring links (`p:1` in the token) for files of that user's own tenant. RBAC's `/public/assets` opens them only for a live session of that tenant (see RBAC docs/changes/blob-url-security.md, 2026-12-08). Portal visitors (`public-visitor`), signed-in portal users, public routes (`/master/features/public`, …) and service calls keep plain expiring links (option 1), and another tenant's file in a response (shared template image) keeps a plain link. Stored links stay permanent and unflagged: `toStoredAssetLinks` drops the flag when a browser saves a record.",
+      "Logos and pictures are served by RBAC; storage URLs and tokens never reach the browser — Uploaded files (sign-in provider logos, tenant / workspace / portal brand images, profile pictures) are saved as blob keys (`tenant/<id>/workspace/<id>/private/<folder>/yyyy/mm/dd/<file>`) instead of Azure URLs. Responses carry an asset URL, `<ASSET_PUBLIC_BASE_URL or CONTEXT_PATH>/public/assets/<token>`, where the token is the key sealed with AES-256-GCM. The new unauthenticated `GET /public/assets/:token` opens the token, gets a read URL from master (1-minute RS256 service token, `serviceScope: rbac.blob-sign`), fetches the file on the server and streams it back with `nosniff`, a sandboxing CSP (SVGs can't run script), `Cross-Origin-Resource-Policy: cross-origin`, ETag/304 and `Cache-Control`. Anything that isn't an image or PDF is sent as a download. Brand images and provider logos get tokens that never expire; the URL changes when the file changes, so it is cached for a day. Profile pictures and the brand guidelines file get links that expire after 12–24 hours (410). Forged or altered tokens are 404 and never reach storage; rate limit 600/min per IP.; Old records holding a URL (container SAS `sp=racwdl, sr=c`, or a 1-year per-file SAS) are converted by key on every read, so they work without migration. On save, an asset URL sent back unchanged is stored as its key; it must be the record's current file or belong to the record's own tenant, otherwise 400, so one record can't point at another tenant's file.; Every JSON response from RBAC also passes a guard (`app.js` → `protectBlobUrls`): any Azure URL left anywhere becomes an expiring asset URL and any other storage URL with a write/list SAS is blanked. `/public/domain` maps brand images, favicon and provider logos explicitly in its DTO.; New migration `src/scripts/migrations/blob-urls-to-keys.js` rewrites stored URLs to keys (dry run unless `--apply`).; This replaces the earlier, unshipped approach of returning per-file signed SAS URLs (`signAsset`): those still put a storage token in the browser.",
+      "Record files in the app open only for signed-in users of their tenant — File links master gives to a signed-in app user carry a login-only flag (`p:1`). `GET /public/assets/:token` then also checks who is asking: the per-tenant refresh-token cookie the browser already sends (path `/`), verified and matched against the user's stored sessions — the same check a token refresh makes — or, for the mobile app, a Bearer access token (revocation checked). The session must belong to the file's tenant (`tenant/<tenantId>/…`) and the user must be active. 401 \"Please log in to open this file.\" without a live session (forwarded link, after logout, after the user was removed or signed out from Logged-in Devices); 403 \"You do not have access to this file.\" for a session of another tenant only. Session checks are cached for one minute per token; login-only files are sent with `Cache-Control: private, no-cache` so every view is checked. Logos, favicon, brand images, portal files, emails and older links have no flag and open as before. RBAC's own `assetUrlForKey` accepts `access: \"login\"` for the same form.",
+      "Renamed workspaces show their new name at login for every member — Renaming a workspace now updates the name shown in every member's login; \"Select Workspace\" list, not only the editor's and the owner's. New; `renameWorkspaceForUsers()` (`user.service.js`) runs one `updateMany` with array filters,; called from `addWorkspaceUnderExistingTenant()` (the `POST /users/workspace` handler that; master's `editWorkspace` calls on a rename). Only memberships holding a different name are; written; a failure is logged and does not fail the workspace save. The owner update is; now skipped when no `owner` is sent: a Workspace Settings edit sends none, and the lookup; of an undefined user threw \"user not found\" before the sync could run. One-time migration; `npm run migrate:workspace-names` (`--dry-run`, `--tenant=<id>`) repairs names that are; already out of date, using the workspace record's `name`.",
+      "User delete / archive / unarchive events are named on.user.delete / on.user.archive / on.user.unarchive — The three user events added on 2026-11-25 now follow the naming of the other user; events (`on.user.create`): in Notification & Alerts › Task › Event pick `on.user.delete`,; `on.user.archive` or `on.user.unarchive` (previously `on_user_deleted`, `on_user_archived`,; `on_user_unarchived`). Their catalogue rows moved to `/rbac/system/events/on.user.delete` etc.; Behaviour is unchanged.",
+      "New features are granted to Super Admin (Administrator roles) automatically — `POST /role/drc` (called by master on feature create, duplicate, clone and module create) now; grants the new features to the creator's role **and** to every `type: 'Administrator'` role of the; workspace (Super Admin). Administrator roleIds are read from the tenant-root `roles` collection; (`administratorRole.repository.js`, 60 s in-process cache). On a clone, the target workspace's; Administrator roles are used.; Grants are written as one ordered `bulkWrite` of atomic updates (`featureGrantOps.js`) instead of; find-then-save: insert-only upsert of the role document, then `$push` guarded by `$ne`. Concurrent; creates can no longer overwrite each other or create duplicate role documents. The creator role; keeps the old behaviour (an existing entry is reset to full access); Administrator entries are; add-only, so permissions customised by hand are never reset. A duplicate-key race is retried once.; New unique partial index `uniq_moduleId_roleName` on `{ moduleId, roleName }` (module documents; only). Reversed key order so the existing `{ roleName, moduleId }` index still serves permission; reads. The build fails, and is only logged, until duplicates are merged by the migration below.; `getFeaturePermission` now has the same Administrator bypass as `getVisibleModules` /; `getVisibleFeatures`, so an admin who sees a feature in the list can also open it.; `removeFeatureFromRoles` matches `roleName` as well as `roleId`. Workspace role documents keep the; id in `roleName`, so revoking a role from a feature on canvas publish used to change nothing. It now; revokes, as the builder's role picker intends.; Portal-scoped grants (`portalId`) keep the old single-role path.; New one-off migration `src/scripts/migrations/backfill-admin-feature-grants.js` (dry run by default,; `--apply` to write): reports role documents whose `roleName` is not an active RBAC roleId, merges; duplicate `{ moduleId, roleName }` documents, builds the unique index, and adds every live feature; missing from each Administrator role's documents.",
+      "Record images keep loading when file links need login — Images loaded with CORS now send the login cookie for platform file links (`…/public/assets/…`) and stay anonymous for any other host. Used by Image → Edit and by the image carousel/grid in the builder preview."
+    ],
     "knownIssues": [
       [
         "",
@@ -279,8 +309,18 @@
         ""
       ],
       [
+        "Master's file links open through the same endpoint",
+        "`GET /public/assets/:token` also accepts a trailing file name (`/public/assets/<token>/<name>`, ignored) — the form master now uses for record files, documents and media. Master seals keys with the same `ASSET_TOKEN_SECRET`, so its links open here. Master's `/storage/s3/url` now only signs keys of the tenant in RBAC's service token.",
+        ""
+      ],
+      [
         "Missing Kafka topics are created at startup",
         "On startup the service checks every Kafka topic it produces to or consumes from (listed in src/config/kafka-topics.js) and creates any that are missing. Existing topics are never changed, the replication factor is capped at the live broker count, and a failure is logged without stopping the service. KAFKA_AUTO_CREATE_TOPICS now defaults to true; set it to false to opt out. Replaces the audit-only ensureTopicExists in kafka.producer.js (replication 3 default); now also covers KAFKA_TOPIC, notification-events, task-events and feature-data-events.",
+        ""
+      ],
+      [
+        "Attached files sent as platform asset links are accepted",
+        "Files attached to an AI request may now be platform asset links (`<ASSET_PUBLIC_BASE_URL>/public/assets/<token>/<name>`, streamed by RBAC) as well as Azure Blob links. Only that exact base and path prefix is allowed; any other path or host is still refused.",
         ""
       ],
       [
