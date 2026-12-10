@@ -7,11 +7,38 @@
     {
       "id": 623,
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
+    },
+    {
+      "id": 2262,
+      "subject": "Prompt-driven SOP ignores the process notes; sections left empty"
+    },
+    {
+      "id": 2263,
+      "subject": "Requested structure, Flow Diagram and exact figures missing"
+    },
+    {
+      "id": 2264,
+      "subject": "Uploaded screenshots not included in the SOP"
+    },
+    {
+      "id": 2271,
+      "subject": "Corrupt PDF gets no clear error"
+    },
+    {
+      "id": 2299,
+      "subject": "Login Page → Unwanted “Company Log” Text Blinking on Screen"
     }
   ],
   "overview": {},
   "narrative": {
-    "features": [],
+    "features": [
+      {
+        "id": "",
+        "name": "Branding moved to Workspace Settings; workspace form trimmed",
+        "description": "The Branding section is no longer an Organisation Details tab; it is now the last section of Workspace Settings (Workspace Management → Workspace Settings → Branding). It is the same workspace-scoped screen — the workspace inherits the organisation's brand until it saves its own overrides — so nothing changes about what is stored. The workspace screen now offers only the Logo(s) → App Icon, the Color Palette and Typography. Dark Mode Logo, Brand Guidelines/Style Guide Link, Login Page Background and Slogans/Taglines are gone from it; they stay at organisation level in Metadata → Branding. The Organisation Details sidebar no longer lists Branding, so a saved `?tab=branding` falls back to the first section that role can see.",
+        "impact": ""
+      }
+    ],
     "enhancements": [],
     "whatToTest": [],
     "knownIssues": [

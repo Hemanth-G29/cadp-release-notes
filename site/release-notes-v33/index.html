@@ -94,7 +94,7 @@
   <tr><td>Field</td><td>Details</td></tr>
   <tr><td>Product Name</td><td>CADP Workspace</td></tr>
   <tr><td>Release Version</td><td>Release 1.0.0 (33)</td></tr>
-  <tr><td>Release Date</td><td>December 10, 2026</td></tr>
+  <tr><td>Release Date</td><td>December 11, 2026</td></tr>
   <tr><td>Release Type</td><td>Feature &amp; Bug Fix Release</td></tr>
   <tr><td>Prepared By</td><td>Development Team</td></tr>
   <tr><td>Approved By</td><td>Ganagavathy</td></tr>
@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 1 bug fix across the platform. Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 6 bug fixes, and 1 new feature across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -112,7 +112,7 @@
     <tr><th>Feature ID</th><th>Feature Name</th><th>Description</th><th>Impact</th></tr>
   </thead>
   <tbody>
-    <tr><td></td><td>None</td><td>No new features recorded yet for this release.</td><td>N/A</td></tr>
+    <tr><td></td><td>Branding moved to Workspace Settings; workspace form trimmed</td><td>The Branding section is no longer an Organisation Details tab; it is now the last section of Workspace Settings (Workspace Management → Workspace Settings → Branding). It is the same workspace-scoped screen — the workspace inherits the organisation&#39;s brand until it saves its own overrides — so nothing changes about what is stored. The workspace screen now offers only the Logo(s) → App Icon, the Color Palette and Typography. Dark Mode Logo, Brand Guidelines/Style Guide Link, Login Page Background and Slogans/Taglines are gone from it; they stay at organisation level in Metadata → Branding. The Organisation Details sidebar no longer lists Branding, so a saved `?tab=branding` falls back to the first section that role can see.</td><td></td></tr>
   </tbody>
 </table>
 
@@ -135,6 +135,11 @@
   </thead>
   <tbody>
     <tr><td>623</td><td>Components --&gt; Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set.</td></tr>
+    <tr><td>2262</td><td>Prompt-driven SOP ignores the process notes; sections left empty</td></tr>
+    <tr><td>2263</td><td>Requested structure, Flow Diagram and exact figures missing</td></tr>
+    <tr><td>2264</td><td>Uploaded screenshots not included in the SOP</td></tr>
+    <tr><td>2271</td><td>Corrupt PDF gets no clear error</td></tr>
+    <tr><td>2299</td><td>Login Page → Unwanted “Company Log” Text Blinking on Screen</td></tr>
   </tbody>
 </table>
 
