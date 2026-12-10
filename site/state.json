@@ -3,7 +3,12 @@
   "latestAnnouncedVersion": 32,
   "lastProcessedMailId": null,
   "lastCutAt": "2026-12-10T04:49:19.693Z",
-  "bugs": [],
+  "bugs": [
+    {
+      "id": 623,
+      "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
+    }
+  ],
   "overview": {},
   "narrative": {
     "features": [],
