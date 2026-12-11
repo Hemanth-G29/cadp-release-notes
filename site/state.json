@@ -9,6 +9,10 @@
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
+      "id": 1953,
+      "subject": "User Management actions are not recorded in the Audit Log"
+    },
+    {
       "id": 2262,
       "subject": "Prompt-driven SOP ignores the process notes; sections left empty"
     },
@@ -23,6 +27,10 @@
     {
       "id": 2271,
       "subject": "Corrupt PDF gets no clear error"
+    },
+    {
+      "id": 2291,
+      "subject": "Archived SOP disappears; no Archived status"
     },
     {
       "id": 2299,
