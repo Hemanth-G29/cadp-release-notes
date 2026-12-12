@@ -33,8 +33,24 @@
       "subject": "Archived SOP disappears; no Archived status"
     },
     {
+      "id": 2296,
+      "subject": "Workflow → Approval Request → Reporting Hierarchy → Text Overlapping"
+    },
+    {
       "id": 2299,
       "subject": "Login Page → Unwanted “Company Log” Text Blinking on Screen"
+    },
+    {
+      "id": 2304,
+      "subject": "Workflow Management → Approval Request → Reject the Request → Dropdown Text Overlapping"
+    },
+    {
+      "id": 2306,
+      "subject": "Workflow → In-App Template → Dropdown Text Overlapping"
+    },
+    {
+      "id": 2307,
+      "subject": "Workflow → Approval Type → Dropdown Text Overlapping"
     }
   ],
   "overview": {},
