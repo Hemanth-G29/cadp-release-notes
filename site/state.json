@@ -25,6 +25,10 @@
       "subject": "Uploaded screenshots not included in the SOP"
     },
     {
+      "id": 2270,
+      "subject": "Configuration → Notification & Alerts → Email → Password/App Key"
+    },
+    {
       "id": 2271,
       "subject": "Corrupt PDF gets no clear error"
     },
@@ -63,6 +67,14 @@
     {
       "id": 2307,
       "subject": "Workflow → Approval Type → Dropdown Text Overlapping"
+    },
+    {
+      "id": 2316,
+      "subject": "Notifications → View All Notifications"
+    },
+    {
+      "id": 2318,
+      "subject": "User Management audit entries are mislabelled"
     }
   ],
   "overview": {},
