@@ -13,6 +13,10 @@
       "subject": "User Management actions are not recorded in the Audit Log"
     },
     {
+      "id": 2252,
+      "subject": " Integration → Google Drive-->Google Drive is still available as an integration type, although the requirement states that it should be removed."
+    },
+    {
       "id": 2262,
       "subject": "Prompt-driven SOP ignores the process notes; sections left empty"
     },
@@ -33,6 +37,10 @@
       "subject": "Corrupt PDF gets no clear error"
     },
     {
+      "id": 2281,
+      "subject": "Event & Bindings → Event Type → Email Trigger → Email Configuration"
+    },
+    {
       "id": 2285,
       "subject": "Reject Button → Event & Bindings → Edit Option → Subject and Message Fields Disappear When Cleared"
     },
@@ -47,6 +55,10 @@
     {
       "id": 2296,
       "subject": "Workflow → Approval Request → Reporting Hierarchy → Text Overlapping"
+    },
+    {
+      "id": 2297,
+      "subject": "Workflow Management → Approval Request → Hierarchy Template → Dropdown Text Overlapping"
     },
     {
       "id": 2299,
@@ -69,6 +81,10 @@
       "subject": "Workflow → Approval Type → Dropdown Text Overlapping"
     },
     {
+      "id": 2313,
+      "subject": "Workflow Management → Microsoft Teams Trigger → Configuration → Microsoft Credential Dropdown Text Overlapping"
+    },
+    {
       "id": 2316,
       "subject": "Notifications → View All Notifications"
     },
@@ -87,8 +103,49 @@
         "impact": ""
       }
     ],
-    "enhancements": [],
-    "whatToTest": [],
+    "enhancements": [
+      {
+        "id": "",
+        "module": "feature-data",
+        "description": "an Upsert Record node with a **Minimum value limit** set to \"skip the whole row\", in an; active workflow triggered by the feature's Submit button, now blocks the record before it is saved; when a line would take the field (e.g. Quantity PS) below the minimum, as a bulk import already; does. The \"Record not saved\" dialog shows the rule's message for each line, e.g. `Line 1 (P1):; Requested 15 is more than the available 10; row skipped. The record was not saved.` Several lines; of the same product on one form are counted together. A limit set to \"partial\" does not block: the; workflow applies what is available, as configured. A line whose target record does not exist yet,; or that does not reach the node through its If conditions, is not checked.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "feature-data",
+        "description": "an Upsert Record node with **Create only** turned on, in an active workflow triggered by; the feature's Submit button, now blocks the record before it is saved, as a bulk import already; does. The form shows a \"Record not saved\" dialog with the node's Skip Message for each line,; e.g. `Line 1 (D1 / P1 / B1): Already This product with same batch code exists for Opening Stock.; The record was not saved.` A second identical line in the same form is caught too. Only new,; submitted records are checked (not drafts, not edits); only \"Create only\" is applied, not; \"Minimum value limit\". A feature without such a workflow is unaffected (one indexed query). If the; check itself fails, the save goes ahead and a warning is logged, as the import does.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "keyboard-shortcuts",
+        "description": "The Platform shortcut list (GET /keyboard-shortcuts at platform scope) now returns the saved \"Open page\" and \"Open workspace\" keys (`page.open.<pageId>`, `page.open.workspace:<workspaceId>`). Before, they were saved and worked at runtime but showed empty in Key Mapping after a reload. Supports the new per-workspace Open keys (Key Mapping › Platform › Workspace › Workspaces).",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "sop",
+        "description": "**Figures from Describe Your Process are kept.** The writing prompt no longer contradicts the; author's notes. It previously said \"do not add facts not in the extracted list\", or with no; uploads \"draft from the SOP Definition fields\". It now lists every figure the author wrote; (money such as \"Rs 25 lakh\", durations such as \"5 working days\") and requires each in the; document. Validation reports any that are still missing (`author_figure_missing`, critical).; **Include Flow Diagram produces a diagram.** A new Process Flow section, placed after; Procedure, is added when the preference is ticked. It renders as boxes joined by arrows, with; decisions drawn dashed, in Review & Edit, Preview, PDF and Word.; **Sections the author asks for are generated.** For a Prompt-driven SOP with a description,; the AI may also return a subtitle and extra sections the template lacks (e.g. Introduction,; Business Context, Objectives, Conclusion). These are placed before Purpose or after the last; section, at most 8, and are editable with the Review & Edit toolbar like any written section.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "data-management-backup",
+        "description": "Recent restores (Restore page) shows **Continue** and **Discard** on a restore left at \"Checked, not started\" or \"Waiting for confirmation\" (only with restore permission). Continue reopens the wizard where it stopped: at What changes, or at Confirm, which then asks for the backup's restore key again and the safety token (with a link to reveal it if it was never saved). Discard asks first and closes it; nothing in the workspace changes and the safety backup is kept.; A restore closed this way shows as **Not started** with the reason (discarded, or not started within 24 hours).; After a restore as a new workspace, **Switch to workspace** keeps the dialog open with \"Switching to \"<name>\"…\" until the switch is done, and shows the error there if it fails. Before, the dialog closed at once and nothing showed while the switch took several seconds.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "keyboard-shortcuts",
+        "description": "Key Mapping › Shortcuts › Platform › <page> › Fields now lists only real form fields — loading text, placeholders, headings, help text, dropdown options, table columns, button words and password rules are no longer offered. Pages that have no form fields (Dashboard, Workspace, Role / Portal / Workflow Management, Integrations, Approvals, Chat, FAQ and others) keep a Fields tab that opens and shows \"No fields available here.\"",
+        "benefit": ""
+      }
+    ],
+    "whatToTest": [
+      "A login's own record; identity tokens in a page's own filters — New internal endpoints `POST /internal/identity/resolve` and `/internal/identity/preview`, for; RBAC's service token only (scope `rbac.identity`; any other caller gets 401). They find the record; a login belongs to — by its Login Param, else by its Credential Manager link — and read the; feature's Session Params from it (`identityRecord.core.js`, rules never applied to this read).; 403 when the record is missing or more than one matches. Used by rbac when; `SESSION_PARAMS_SOURCE` is `master` or `shadow`; rbac's default (`local`) does not call it.; The token's new `ownRecord` claim (`{ featureId, recordId }`, set by rbac at login) is read by; tenant.middleware and kept in the request context. \"My record\" and own-record reads use it; first; old portal tokens without it fall back to the stored link as before. Own records now; also cover workspace users whose token names their record (portal-only rules on saves kept).; A page's own filters (List / lookup / extraction filters, `filters`, `groups`, `advanceFilter`); may use `$$CURRENT_USER$$`, `$$LOGIN_PARAM$$` and `$$SESSION_PARAM:<key>$$`; (`resolveCallerFilterTokens`). Values come from the signed token only; a token the user has no; value for matches nothing (never widens the read).; Portal pages: a login whose token carries session params is always filtered by its role, even; when \"Apply Role Filter After Login\" is off.",
+      "A login's own record and its session params come from one identity service — New `identity.service.js` answers, once per login (workspace and portal): which record the login; belongs to (`ownRecord`) and its session params. Login Param first; with none, the Credential; Manager link (`credentialSource`). Three sources, chosen by `SESSION_PARAMS_SOURCE`:; `local` (default — rbac's own lookup, as before), `shadow` (local decides; master's; `/internal/identity/resolve` runs in the background and differences are logged by key name only); and `master` (master decides; a 503 after `IDENTITY_TIMEOUT_MS`, default 5000 ms, when master; can't be reached).; The access token gets an `ownRecord` claim (`{ featureId, recordId }`); master reads \"my record\"; and own records from it.; `sessionParams.service.js`: `resolveSessionParamsDetailed` (params + record id),; `resolveSessionParamsByRecord` (params from a linked record by id), `findLoginRecordId`; (`ownRecord` for features without Session Params setup; never blocks a login), `featureExists`.; Refusal messages name the portal administrator for portal logins.; Session Params screen preview goes through the same service (`previewIdentity`).",
+      "User Management audit shows create, edit, approve, reject and status changes — Workspace › User Management in the Platform Audit Log now lists every user and group action; with the user, date/time and old → new values: user create (each field) and edit (changed fields only),; approve / reject / reactivate (`Waiting → Approved/Rejected`, with the reason), activate/deactivate,; unlock, archive, password reset, permanent delete, group create/edit/status. Each tab shows only its; own actions: Users, Groups, Locked Users, Waiting Approval Users, Rejected Users; the parent shows all.; Page views read \"Users Viewed\", \"Waiting Approval Users Viewed\", etc."
+    ],
     "knownIssues": [
       [
         "",
@@ -126,8 +183,25 @@
         "Formula fields are not evaluated correctly when used inside Tables and Charts on mobile. This is under review."
       ]
     ],
-    "apiChanges": [],
-    "configChanges": []
+    "apiChanges": [
+      [
+        "Records mode can read chosen records by id, keyed by field id",
+        "",
+        "`POST /master/extraction` in records mode accepts `recordIds` (1–100 ids; read with the; same permission and row filters as any other read, AND-ed with them) and `recordKeys`; (`'label'` — default, as before — or `'fieldId'`, which adds each record's stored `data` keyed by; field id). Both are refused outside records mode."
+      ]
+    ],
+    "configChanges": [
+      [
+        "New setting BACKUP_MAX_TOTAL_TOKEN_ATTEMPTS in Disaster Recovery & Resilience",
+        "`BACKUP_MAX_TOTAL_TOKEN_ATTEMPTS` (Number, default 10, write, workspace-visible) is added to the \"Disaster Recovery & Resilience\" group: wrong backup access tokens from everyone together before a backup locks for all users (0 = no backup-wide lock). The startup migration's marker moves to `backup-limit-variables-v2`, so environments that already have the other three get this one added and pushed to every workspace; values admins already set are untouched.",
+        ""
+      ],
+      [
+        "New setting BACKUP_SAFETY_RETENTION_COUNT in Disaster Recovery & Resilience",
+        "`BACKUP_SAFETY_RETENTION_COUNT` (Number, default 3, write, workspace-visible) is added to the \"Disaster Recovery & Resilience\" group: safety backups kept per workspace, counted apart from `BACKUP_RETENTION_COUNT`. The startup migration's marker moves to `backup-limit-variables-v3` so existing environments get it; values admins already set are untouched.",
+        ""
+      ]
+    ]
   },
   "approvedAt": null
 }
