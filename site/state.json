@@ -123,6 +123,10 @@
     {
       "id": 2334,
       "subject": "Notification & Alerts → Task Scheduler → Error While Updating Task Name"
+    },
+    {
+      "id": 2336,
+      "subject": "Integration → Third Party Software → Third Party API → API URL Field Accepts Invalid Format and Leading Spaces"
     }
   ],
   "overview": {},
