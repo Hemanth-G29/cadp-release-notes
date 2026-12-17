@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 31 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 32 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -166,6 +166,7 @@
     <tr><td>2315</td><td>Integrations summary tiles do not match the integrations listed</td></tr>
     <tr><td>2316</td><td>Notifications → View All Notifications</td></tr>
     <tr><td>2318</td><td>User Management audit entries are mislabelled</td></tr>
+    <tr><td>2322</td><td>Components → HyperLink → Hyperlink Does Not Open When Clicked</td></tr>
     <tr><td>2326</td><td>Workspace Management → Integrations → Database Integrations → MongoDB → Query Builder</td></tr>
     <tr><td>2331</td><td>Scheduler → Notification Action → Required Field Validation Not Working</td></tr>
     <tr><td>2334</td><td>Notification &amp; Alerts → Task Scheduler → Error While Updating Task Name</td></tr>
@@ -193,6 +194,7 @@
   </thead>
   <tbody>
     <tr><td>Records mode can read chosen records by id, keyed by field id</td><td></td><td>`POST /master/extraction` in records mode accepts `recordIds` (1–100 ids; read with the; same permission and row filters as any other read, AND-ed with them) and `recordKeys`; (`&#39;label&#39;` — default, as before — or `&#39;fieldId&#39;`, which adds each record&#39;s stored `data` keyed by; field id). Both are refused outside records mode.</td></tr>
+    <tr><td>API returns a number for every percentage</td><td></td><td>`integrationsChangePct`, `activeServicesChangePct`, `failedConnectionsChangePct` and `apiCallsChangePct` are always numbers. When there is no previous-period value but there is data now, the API returns 100 (the maximum) instead of `null`.</td></tr>
   </tbody>
 </table>
 

@@ -113,6 +113,10 @@
       "subject": "User Management audit entries are mislabelled"
     },
     {
+      "id": 2322,
+      "subject": "Components → HyperLink → Hyperlink Does Not Open When Clicked"
+    },
+    {
       "id": 2326,
       "subject": "Workspace Management → Integrations → Database Integrations → MongoDB → Query Builder"
     },
@@ -224,6 +228,11 @@
         "Records mode can read chosen records by id, keyed by field id",
         "",
         "`POST /master/extraction` in records mode accepts `recordIds` (1–100 ids; read with the; same permission and row filters as any other read, AND-ed with them) and `recordKeys`; (`'label'` — default, as before — or `'fieldId'`, which adds each record's stored `data` keyed by; field id). Both are refused outside records mode."
+      ],
+      [
+        "API returns a number for every percentage",
+        "",
+        "`integrationsChangePct`, `activeServicesChangePct`, `failedConnectionsChangePct` and `apiCallsChangePct` are always numbers. When there is no previous-period value but there is data now, the API returns 100 (the maximum) instead of `null`."
       ]
     ],
     "configChanges": [
