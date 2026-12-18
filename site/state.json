@@ -9,10 +9,6 @@
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
-      "id": 1217,
-      "subject": "Dark mode is not applied consistently across all application screens and UI components."
-    },
-    {
       "id": 1752,
       "subject": "Feature-->The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component."
     },
@@ -21,32 +17,12 @@
       "subject": "Feature-->The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name."
     },
     {
-      "id": 1953,
-      "subject": "User Management actions are not recorded in the Audit Log"
-    },
-    {
       "id": 2252,
       "subject": " Integration → Google Drive-->Google Drive is still available as an integration type, although the requirement states that it should be removed."
     },
     {
-      "id": 2262,
-      "subject": "Prompt-driven SOP ignores the process notes; sections left empty"
-    },
-    {
-      "id": 2263,
-      "subject": "Requested structure, Flow Diagram and exact figures missing"
-    },
-    {
-      "id": 2264,
-      "subject": "Uploaded screenshots not included in the SOP"
-    },
-    {
       "id": 2270,
       "subject": "Configuration → Notification & Alerts → Email → Password/App Key"
-    },
-    {
-      "id": 2271,
-      "subject": "Corrupt PDF gets no clear error"
     },
     {
       "id": 2281,
@@ -63,10 +39,6 @@
     {
       "id": 2290,
       "subject": "Workflow → Routing → Text Overlapping"
-    },
-    {
-      "id": 2291,
-      "subject": "Archived SOP disappears; no Archived status"
     },
     {
       "id": 2296,
@@ -97,6 +69,10 @@
       "subject": "Workflow → Approval Type → Dropdown Text Overlapping"
     },
     {
+      "id": 2312,
+      "subject": "Language Mapping: the Target Language dropdown does not open"
+    },
+    {
       "id": 2313,
       "subject": "Workflow Management → Microsoft Teams Trigger → Configuration → Microsoft Credential Dropdown Text Overlapping"
     },
@@ -109,28 +85,20 @@
       "subject": "Notifications → View All Notifications"
     },
     {
-      "id": 2318,
-      "subject": "User Management audit entries are mislabelled"
+      "id": 2317,
+      "subject": "CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends"
     },
     {
       "id": 2322,
       "subject": "Components → HyperLink → Hyperlink Does Not Open When Clicked"
     },
     {
-      "id": 2326,
-      "subject": "Workspace Management → Integrations → Database Integrations → MongoDB → Query Builder"
-    },
-    {
-      "id": 2331,
-      "subject": "Scheduler → Notification Action → Required Field Validation Not Working"
-    },
-    {
       "id": 2334,
       "subject": "Notification & Alerts → Task Scheduler → Error While Updating Task Name"
     },
     {
-      "id": 2336,
-      "subject": "Integration → Third Party Software → Third Party API → API URL Field Accepts Invalid Format and Leading Spaces"
+      "id": 2357,
+      "subject": "In Template Library → New Template Creation -> Required (*) Indicator Is Missing for the Template Name Field."
     }
   ],
   "overview": {},
