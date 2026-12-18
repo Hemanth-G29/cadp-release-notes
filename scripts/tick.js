@@ -55,6 +55,7 @@ async function main() {
   // Ready for Testing, and opens the next version. ROLLOVER_DRYRUN=true previews with no changes.
   if (/^(1|true|yes)$/i.test(process.env.ROLLOVER || '')) {
     const dryRun = /^(1|true|yes)$/i.test(process.env.ROLLOVER_DRYRUN || '');
+     const versionOnly = /^(1|true|yes)$/i.test(process.env.ROLLOVER_VERSION_ONLY || '');
     // Guard: you must type the CURRENT live version to bump. A repeated click can't bump twice —
     // after the first bump the live version changes, so the same confirm value no longer matches.
     const confirm = String(process.env.ROLLOVER_CONFIRM || '').trim();
@@ -65,9 +66,9 @@ async function main() {
       const tz = await fetchAccountTimeZone().catch(() => 'Asia/Kolkata');
       const audit = await performRollover(
         { store, releaseDate: svc.displayDate(tz), cutoffIso: new Date().toISOString(), mailId: null, tz },
-        { dryRun }
+        { dryRun, versionOnly }
       );
-      console.log(`manual rollover${dryRun ? ' (DRY RUN)' : ''}: BUILD ${audit.version} → live ${audit.nextVersion}; ` +
+      console.log(`manual rollover${dryRun ? ' (DRY RUN)' : ''}${versionOnly ? ' (VERSION-ONLY — no status changes)' : ''}: BUILD ${audit.version} → live ${audit.nextVersion}; ` +
         `moved ${audit.moved.length}, skipped ${audit.skipped.length}, failed ${audit.failed.length}`);
       if (audit.moved.length) console.log(`  moved IDs: ${audit.moved.join(', ')}`);
     }

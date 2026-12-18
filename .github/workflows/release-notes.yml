@@ -14,6 +14,10 @@ on:
         description: 'Bump version: freeze the current build, move its bugs to Ready for Testing, open the next'
         type: boolean
         default: false
+      version_only:
+        description: 'Version-only bump: freeze current build + open next WITHOUT moving bugs to Ready for Testing (requires rollover: true)'
+        type: boolean
+        default: false
       dry_run:
         description: 'Dry run — show what the bump would do, make NO changes'
         type: boolean
@@ -77,6 +81,7 @@ jobs:
           CONTENT_DIR: content
           ROLLOVER: ${{ inputs.rollover }}
           ROLLOVER_DRYRUN: ${{ inputs.dry_run }}
+          ROLLOVER_VERSION_ONLY: ${{ inputs.version_only }}
           ROLLOVER_CONFIRM: ${{ inputs.confirm_version }}
           CHANGELOG_ROOT: ${{ vars.PLATFORM_GITLAB_GROUP != '' && 'platform' || '' }}
           OPENPROJECT_TOKEN: ${{ secrets.OPENPROJECT_TOKEN }}

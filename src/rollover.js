@@ -46,7 +46,7 @@ async function moveDevelopedToRft(bugIds, { dryRun = false, concurrency = 5 } = 
  * opts: { dryRun }
  * Returns an audit object (also used to build the in-thread confirmation email).
  */
-async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { dryRun = false } = {}) {
+async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { dryRun = false, versionOnly = false } = {}) {
   const state = await store.readState();
   const N = state.liveVersion; // the doc we've been building is BUILD N; the mail announces N
 
@@ -58,10 +58,14 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
   const { toMove, kept } = splitKeptBugs(bugs);
 
   // 1. Move vN's bugs Developed -> Ready for Testing (mobile APK assignees' bugs stay in Developed).
-  const move = await moveDevelopedToRft(toMove.map(b => b.id), { dryRun });
+  //    versionOnly skips the OpenProject status writes entirely — the build is cut as-is.
+  const move = versionOnly
+    ? { moved: [], wouldMove: toMove.map(b => b.id), skipped: [], failed: [], dryRun }
+    : await moveDevelopedToRft(toMove.map(b => b.id), { dryRun });
 
-  // 2. Freeze vN's final (non-draft) doc, listing only the bugs now in Ready for Testing.
-  const inRft = new Set(move.moved);
+  // 2. Freeze vN's final (non-draft) doc — normally only the bugs now in Ready for Testing;
+  //    in versionOnly mode the full Developed bug set is frozen (statuses stay unchanged).
+  const inRft = versionOnly ? new Set(toMove.map(b => b.id)) : new Set(move.moved);
   const n = state.narrative || {};
   const frozenHtml = render({
     version: N,
@@ -101,6 +105,7 @@ async function performRollover({ store, releaseDate, cutoffIso, mailId, tz }, { 
     skipped: move.skipped,
     failed: move.failed,
     dryRun,
+    versionOnly,
   };
 }
 
