@@ -17,6 +17,10 @@
       "subject": "Feature-->The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name."
     },
     {
+      "id": 2179,
+      "subject": "Components → Table → Date Range → Records Not Displayed Correctly"
+    },
+    {
       "id": 2252,
       "subject": " Integration → Google Drive-->Google Drive is still available as an integration type, although the requirement states that it should be removed."
     },
