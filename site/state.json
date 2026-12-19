@@ -9,6 +9,10 @@
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
+      "id": 1498,
+      "subject": "Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component."
+    },
+    {
       "id": 1752,
       "subject": "Feature-->The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component."
     },
@@ -17,8 +21,28 @@
       "subject": "Feature-->The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name."
     },
     {
+      "id": 2151,
+      "subject": "Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically"
+    },
+    {
+      "id": 2153,
+      "subject": "Input Components → Visibility → Hidden Fields Still Visible in Design Page"
+    },
+    {
+      "id": 2156,
+      "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
+    },
+    {
       "id": 2179,
       "subject": "Components → Table → Date Range → Records Not Displayed Correctly"
+    },
+    {
+      "id": 2182,
+      "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
+    },
+    {
+      "id": 2224,
+      "subject": "Portal saved as draft is not listed; 403 on the list"
     },
     {
       "id": 2252,
@@ -73,6 +97,10 @@
       "subject": "Workflow → Approval Type → Dropdown Text Overlapping"
     },
     {
+      "id": 2308,
+      "subject": "User Preference → Profile Information → Profile Picture Not Displayed Correctly After Saving"
+    },
+    {
       "id": 2312,
       "subject": "Language Mapping: the Target Language dropdown does not open"
     },
@@ -101,8 +129,16 @@
       "subject": "Notification & Alerts → Task Scheduler → Error While Updating Task Name"
     },
     {
+      "id": 2354,
+      "subject": "Samvaadha → Group Details → Search Bar Missing for Group Members"
+    },
+    {
       "id": 2357,
       "subject": "In Template Library → New Template Creation -> Required (*) Indicator Is Missing for the Template Name Field."
+    },
+    {
+      "id": 2369,
+      "subject": "Document Hub → User Manual → Version Field Accepts Alphabetic Characters"
     }
   ],
   "overview": {},
