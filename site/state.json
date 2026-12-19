@@ -45,6 +45,14 @@
       "subject": "Portal saved as draft is not listed; 403 on the list"
     },
     {
+      "id": 2236,
+      "subject": "Escape does not close dialogs"
+    },
+    {
+      "id": 2238,
+      "subject": "Type column does not match the template"
+    },
+    {
       "id": 2252,
       "subject": " Integration → Google Drive-->Google Drive is still available as an integration type, although the requirement states that it should be removed."
     },
@@ -139,6 +147,10 @@
     {
       "id": 2369,
       "subject": "Document Hub → User Manual → Version Field Accepts Alphabetic Characters"
+    },
+    {
+      "id": 2371,
+      "subject": "Documentation Hub → SOP Management → Status and Department Dropdown Overlap"
     }
   ],
   "overview": {},
