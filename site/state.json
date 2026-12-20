@@ -21,6 +21,14 @@
       "subject": "Feature-->The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name."
     },
     {
+      "id": 1834,
+      "subject": "Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel."
+    },
+    {
+      "id": 2140,
+      "subject": "List component -> Section Header -> Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title."
+    },
+    {
       "id": 2151,
       "subject": "Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically"
     },
@@ -39,6 +47,10 @@
     {
       "id": 2182,
       "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
+    },
+    {
+      "id": 2187,
+      "subject": "Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required."
     },
     {
       "id": 2224,
@@ -137,12 +149,80 @@
       "subject": "Notification & Alerts → Task Scheduler → Error While Updating Task Name"
     },
     {
+      "id": 2337,
+      "subject": "Scheduled automatic backup does not run at its scheduled time"
+    },
+    {
+      "id": 2338,
+      "subject": "Copy button fails to copy the backup access token"
+    },
+    {
+      "id": 2339,
+      "subject": "Expired one-time schedule is pre-selected for Automatic Backup and past schedules stay Active"
+    },
+    {
+      "id": 2340,
+      "subject": "Backup and restore actions on 12/15 are missing from the Audit Log"
+    },
+    {
+      "id": 2341,
+      "subject": "Restore page for a non-admin user stays on \"Loading...\" and says \"No backups yet\""
+    },
+    {
+      "id": 2343,
+      "subject": "Restore as a new workspace does nothing and shows no message after the first restore"
+    },
+    {
+      "id": 2344,
+      "subject": "Editing a schedule time shows success but the time does not change, and the deactivate action does nothing"
+    },
+    {
+      "id": 2348,
+      "subject": "No notice when a backup is deleted by retention, and no in-app notification for new backups"
+    },
+    {
+      "id": 2351,
+      "subject": "Row action menu on the Backup page cannot be used with the keyboard"
+    },
+    {
+      "id": 2353,
+      "subject": "Samvaadha → Vacation Mode → Auto-Reply Message Sent When Vacation Mode Is Off"
+    },
+    {
       "id": 2354,
       "subject": "Samvaadha → Group Details → Search Bar Missing for Group Members"
     },
     {
+      "id": 2355,
+      "subject": "Samvaadha → Chat Message Input Box → Emoji Icon Tooltip Not Displayed"
+    },
+    {
+      "id": 2356,
+      "subject": "Samvaadha → Chat Message Input Box → Voice Recorder Icon Tooltip Not Displayed"
+    },
+    {
       "id": 2357,
       "subject": "In Template Library → New Template Creation -> Required (*) Indicator Is Missing for the Template Name Field."
+    },
+    {
+      "id": 2360,
+      "subject": "Samvaadha → Chat Message Input Box → GIF Icon Displays Video Clip Symbol"
+    },
+    {
+      "id": 2364,
+      "subject": "Samvaadha → Conversation Chat Header → Search Icon Tooltip Not Displayed"
+    },
+    {
+      "id": 2365,
+      "subject": "Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel"
+    },
+    {
+      "id": 2366,
+      "subject": "Samvaadha → Message chatbox → Insert Code Block → Scroll Down Button Overlapping"
+    },
+    {
+      "id": 2367,
+      "subject": "Samvaadha → Direct Message → Contact Info → Mute Notifications Button Not Working"
     },
     {
       "id": 2369,

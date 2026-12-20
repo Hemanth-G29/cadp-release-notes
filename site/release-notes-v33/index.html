@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 37 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 57 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -143,11 +143,14 @@
     <tr><td>1498</td><td>Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component.</td></tr>
     <tr><td>1752</td><td>Feature--&gt;The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component.</td></tr>
     <tr><td>1755</td><td>Feature--&gt;The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name.</td></tr>
+    <tr><td>1834</td><td>Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel.</td></tr>
+    <tr><td>2140</td><td>List component -&gt; Section Header -&gt; Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title.</td></tr>
     <tr><td>2151</td><td>Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically</td></tr>
     <tr><td>2153</td><td>Input Components → Visibility → Hidden Fields Still Visible in Design Page</td></tr>
     <tr><td>2156</td><td>Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling</td></tr>
     <tr><td>2179</td><td>Components → Table → Date Range → Records Not Displayed Correctly</td></tr>
     <tr><td>2182</td><td>Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working</td></tr>
+    <tr><td>2187</td><td>Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required.</td></tr>
     <tr><td>2224</td><td>Portal saved as draft is not listed; 403 on the list</td></tr>
     <tr><td>2236</td><td>Escape does not close dialogs</td></tr>
     <tr><td>2238</td><td>Type column does not match the template</td></tr>
@@ -172,8 +175,25 @@
     <tr><td>2317</td><td>CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends</td></tr>
     <tr><td>2322</td><td>Components → HyperLink → Hyperlink Does Not Open When Clicked</td></tr>
     <tr><td>2334</td><td>Notification &amp; Alerts → Task Scheduler → Error While Updating Task Name</td></tr>
+    <tr><td>2337</td><td>Scheduled automatic backup does not run at its scheduled time</td></tr>
+    <tr><td>2338</td><td>Copy button fails to copy the backup access token</td></tr>
+    <tr><td>2339</td><td>Expired one-time schedule is pre-selected for Automatic Backup and past schedules stay Active</td></tr>
+    <tr><td>2340</td><td>Backup and restore actions on 12/15 are missing from the Audit Log</td></tr>
+    <tr><td>2341</td><td>Restore page for a non-admin user stays on &quot;Loading...&quot; and says &quot;No backups yet&quot;</td></tr>
+    <tr><td>2343</td><td>Restore as a new workspace does nothing and shows no message after the first restore</td></tr>
+    <tr><td>2344</td><td>Editing a schedule time shows success but the time does not change, and the deactivate action does nothing</td></tr>
+    <tr><td>2348</td><td>No notice when a backup is deleted by retention, and no in-app notification for new backups</td></tr>
+    <tr><td>2351</td><td>Row action menu on the Backup page cannot be used with the keyboard</td></tr>
+    <tr><td>2353</td><td>Samvaadha → Vacation Mode → Auto-Reply Message Sent When Vacation Mode Is Off</td></tr>
     <tr><td>2354</td><td>Samvaadha → Group Details → Search Bar Missing for Group Members</td></tr>
+    <tr><td>2355</td><td>Samvaadha → Chat Message Input Box → Emoji Icon Tooltip Not Displayed</td></tr>
+    <tr><td>2356</td><td>Samvaadha → Chat Message Input Box → Voice Recorder Icon Tooltip Not Displayed</td></tr>
     <tr><td>2357</td><td>In Template Library → New Template Creation -&gt; Required (*) Indicator Is Missing for the Template Name Field.</td></tr>
+    <tr><td>2360</td><td>Samvaadha → Chat Message Input Box → GIF Icon Displays Video Clip Symbol</td></tr>
+    <tr><td>2364</td><td>Samvaadha → Conversation Chat Header → Search Icon Tooltip Not Displayed</td></tr>
+    <tr><td>2365</td><td>Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel</td></tr>
+    <tr><td>2366</td><td>Samvaadha → Message chatbox → Insert Code Block → Scroll Down Button Overlapping</td></tr>
+    <tr><td>2367</td><td>Samvaadha → Direct Message → Contact Info → Mute Notifications Button Not Working</td></tr>
     <tr><td>2369</td><td>Document Hub → User Manual → Version Field Accepts Alphabetic Characters</td></tr>
     <tr><td>2371</td><td>Documentation Hub → SOP Management → Status and Department Dropdown Overlap</td></tr>
   </tbody>
