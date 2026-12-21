@@ -53,8 +53,16 @@
       "subject": "Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required."
     },
     {
+      "id": 2214,
+      "subject": "Description is not saved or shown"
+    },
+    {
       "id": 2224,
       "subject": "Portal saved as draft is not listed; 403 on the list"
+    },
+    {
+      "id": 2230,
+      "subject": "Archive panel ends with the raw error \"timeout of 30000ms exceeded\""
     },
     {
       "id": 2236,
