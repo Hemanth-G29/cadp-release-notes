@@ -9,8 +9,40 @@
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
+      "id": 870,
+      "subject": "Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned."
+    },
+    {
+      "id": 1277,
+      "subject": "Workflow-->Before Expiry Reminder notification is not sent to the approver before the approval request expires.  "
+    },
+    {
+      "id": 1278,
+      "subject": "Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message."
+    },
+    {
+      "id": 1337,
+      "subject": "Components → Stepper View → Stepper Properties→ Selected Stepper icon is not displayed on the Create page."
+    },
+    {
+      "id": 1350,
+      "subject": "Components → Stepper View → Stepper Properties→ Newly added Step 3 overlaps with existing steps in Stepper View."
+    },
+    {
+      "id": 1403,
+      "subject": "Integration → Incorrect validation message displayed for missing or invalid payment input fields"
+    },
+    {
       "id": 1498,
       "subject": "Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component."
+    },
+    {
+      "id": 1533,
+      "subject": "workflow-->The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts."
+    },
+    {
+      "id": 1658,
+      "subject": "Workspace → Integrations→ Inbound Integration Test Returns Success, but Scheduler and Task Scheduler Do Not Execute or Retrieve Data"
     },
     {
       "id": 1752,
@@ -19,6 +51,14 @@
     {
       "id": 1755,
       "subject": "Feature-->The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name."
+    },
+    {
+      "id": 1774,
+      "subject": "Integration → Payment Gateways → Integration Name and Payment Private Key are automatically populated with user credentials"
+    },
+    {
+      "id": 1779,
+      "subject": "Integration → payment gateways-->Clone → Pay button remains disabled after modifying the cloned payment amount"
     },
     {
       "id": 1834,
@@ -41,6 +81,10 @@
       "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
     },
     {
+      "id": 2177,
+      "subject": "Approve and Reject shown on create screens"
+    },
+    {
       "id": 2179,
       "subject": "Components → Table → Date Range → Records Not Displayed Correctly"
     },
@@ -51,6 +95,14 @@
     {
       "id": 2187,
       "subject": "Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required."
+    },
+    {
+      "id": 2208,
+      "subject": "Workflow cannot be created; HTTP 500 \"Topology is closed\" "
+    },
+    {
+      "id": 2212,
+      "subject": "401, 403 and socket errors after sign-in"
     },
     {
       "id": 2214,
@@ -73,8 +125,24 @@
       "subject": "Type column does not match the template"
     },
     {
+      "id": 2242,
+      "subject": "Workspace Management → Integration → API Integration URL Not Updating"
+    },
+    {
+      "id": 2244,
+      "subject": "Workspace Management → Integration → API Integration Properties → Output Form Field → Incorrect Field Count Displayed"
+    },
+    {
+      "id": 2251,
+      "subject": "Workspace Management → Integration → Output Mapping Fields → Source Field Not Updating in API Integration Component"
+    },
+    {
       "id": 2252,
       "subject": " Integration → Google Drive-->Google Drive is still available as an integration type, although the requirement states that it should be removed."
+    },
+    {
+      "id": 2269,
+      "subject": "Workflow → Retry Node → Fields dropdown is overlapping."
     },
     {
       "id": 2270,
@@ -151,6 +219,10 @@
     {
       "id": 2322,
       "subject": "Components → HyperLink → Hyperlink Does Not Open When Clicked"
+    },
+    {
+      "id": 2324,
+      "subject": "Components → Hero Section → Icon Library → Empty Icon Spaces Displayed"
     },
     {
       "id": 2334,
@@ -239,6 +311,34 @@
     {
       "id": 2371,
       "subject": "Documentation Hub → SOP Management → Status and Department Dropdown Overlap"
+    },
+    {
+      "id": 2373,
+      "subject": "Components → Basic Properties → Find the Records By Fields → Dropdown Text Overlapping"
+    },
+    {
+      "id": 2374,
+      "subject": "Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing"
+    },
+    {
+      "id": 2376,
+      "subject": "Components → Tag Inputs → Tag Properties → Checkbox Clickable Outside Checkbox Area"
+    },
+    {
+      "id": 2377,
+      "subject": "Components → QR Scanner → Duplicate Options in Basic and Advanced Sections"
+    },
+    {
+      "id": 2378,
+      "subject": "Components → Navbar → Add More Button Overlapping the Screen"
+    },
+    {
+      "id": 2379,
+      "subject": "Components → Icon Symbol → Icon Overlaps with DISCOUNT Text"
+    },
+    {
+      "id": 2380,
+      "subject": "Components → API Integration & Device Integration → Duplicate Options in Basic and Advanced Sections"
     }
   ],
   "overview": {},

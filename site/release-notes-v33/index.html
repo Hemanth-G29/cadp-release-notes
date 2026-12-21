@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 59 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 84 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -140,23 +140,40 @@
   </thead>
   <tbody>
     <tr><td>623</td><td>Components --&gt; Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set.</td></tr>
+    <tr><td>870</td><td>Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned.</td></tr>
+    <tr><td>1277</td><td>Workflow--&gt;Before Expiry Reminder notification is not sent to the approver before the approval request expires.  </td></tr>
+    <tr><td>1278</td><td>Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message.</td></tr>
+    <tr><td>1337</td><td>Components → Stepper View → Stepper Properties→ Selected Stepper icon is not displayed on the Create page.</td></tr>
+    <tr><td>1350</td><td>Components → Stepper View → Stepper Properties→ Newly added Step 3 overlaps with existing steps in Stepper View.</td></tr>
+    <tr><td>1403</td><td>Integration → Incorrect validation message displayed for missing or invalid payment input fields</td></tr>
     <tr><td>1498</td><td>Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component.</td></tr>
+    <tr><td>1533</td><td>workflow--&gt;The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts.</td></tr>
+    <tr><td>1658</td><td>Workspace → Integrations→ Inbound Integration Test Returns Success, but Scheduler and Task Scheduler Do Not Execute or Retrieve Data</td></tr>
     <tr><td>1752</td><td>Feature--&gt;The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component.</td></tr>
     <tr><td>1755</td><td>Feature--&gt;The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name.</td></tr>
+    <tr><td>1774</td><td>Integration → Payment Gateways → Integration Name and Payment Private Key are automatically populated with user credentials</td></tr>
+    <tr><td>1779</td><td>Integration → payment gateways--&gt;Clone → Pay button remains disabled after modifying the cloned payment amount</td></tr>
     <tr><td>1834</td><td>Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel.</td></tr>
     <tr><td>2140</td><td>List component -&gt; Section Header -&gt; Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title.</td></tr>
     <tr><td>2151</td><td>Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically</td></tr>
     <tr><td>2153</td><td>Input Components → Visibility → Hidden Fields Still Visible in Design Page</td></tr>
     <tr><td>2156</td><td>Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling</td></tr>
+    <tr><td>2177</td><td>Approve and Reject shown on create screens</td></tr>
     <tr><td>2179</td><td>Components → Table → Date Range → Records Not Displayed Correctly</td></tr>
     <tr><td>2182</td><td>Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working</td></tr>
     <tr><td>2187</td><td>Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required.</td></tr>
+    <tr><td>2208</td><td>Workflow cannot be created; HTTP 500 &quot;Topology is closed&quot; </td></tr>
+    <tr><td>2212</td><td>401, 403 and socket errors after sign-in</td></tr>
     <tr><td>2214</td><td>Description is not saved or shown</td></tr>
     <tr><td>2224</td><td>Portal saved as draft is not listed; 403 on the list</td></tr>
     <tr><td>2230</td><td>Archive panel ends with the raw error &quot;timeout of 30000ms exceeded&quot;</td></tr>
     <tr><td>2236</td><td>Escape does not close dialogs</td></tr>
     <tr><td>2238</td><td>Type column does not match the template</td></tr>
+    <tr><td>2242</td><td>Workspace Management → Integration → API Integration URL Not Updating</td></tr>
+    <tr><td>2244</td><td>Workspace Management → Integration → API Integration Properties → Output Form Field → Incorrect Field Count Displayed</td></tr>
+    <tr><td>2251</td><td>Workspace Management → Integration → Output Mapping Fields → Source Field Not Updating in API Integration Component</td></tr>
     <tr><td>2252</td><td> Integration → Google Drive--&gt;Google Drive is still available as an integration type, although the requirement states that it should be removed.</td></tr>
+    <tr><td>2269</td><td>Workflow → Retry Node → Fields dropdown is overlapping.</td></tr>
     <tr><td>2270</td><td>Configuration → Notification &amp; Alerts → Email → Password/App Key</td></tr>
     <tr><td>2281</td><td>Event &amp; Bindings → Event Type → Email Trigger → Email Configuration</td></tr>
     <tr><td>2285</td><td>Reject Button → Event &amp; Bindings → Edit Option → Subject and Message Fields Disappear When Cleared</td></tr>
@@ -176,6 +193,7 @@
     <tr><td>2316</td><td>Notifications → View All Notifications</td></tr>
     <tr><td>2317</td><td>CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends</td></tr>
     <tr><td>2322</td><td>Components → HyperLink → Hyperlink Does Not Open When Clicked</td></tr>
+    <tr><td>2324</td><td>Components → Hero Section → Icon Library → Empty Icon Spaces Displayed</td></tr>
     <tr><td>2334</td><td>Notification &amp; Alerts → Task Scheduler → Error While Updating Task Name</td></tr>
     <tr><td>2337</td><td>Scheduled automatic backup does not run at its scheduled time</td></tr>
     <tr><td>2338</td><td>Copy button fails to copy the backup access token</td></tr>
@@ -198,6 +216,13 @@
     <tr><td>2367</td><td>Samvaadha → Direct Message → Contact Info → Mute Notifications Button Not Working</td></tr>
     <tr><td>2369</td><td>Document Hub → User Manual → Version Field Accepts Alphabetic Characters</td></tr>
     <tr><td>2371</td><td>Documentation Hub → SOP Management → Status and Department Dropdown Overlap</td></tr>
+    <tr><td>2373</td><td>Components → Basic Properties → Find the Records By Fields → Dropdown Text Overlapping</td></tr>
+    <tr><td>2374</td><td>Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing</td></tr>
+    <tr><td>2376</td><td>Components → Tag Inputs → Tag Properties → Checkbox Clickable Outside Checkbox Area</td></tr>
+    <tr><td>2377</td><td>Components → QR Scanner → Duplicate Options in Basic and Advanced Sections</td></tr>
+    <tr><td>2378</td><td>Components → Navbar → Add More Button Overlapping the Screen</td></tr>
+    <tr><td>2379</td><td>Components → Icon Symbol → Icon Overlaps with DISCOUNT Text</td></tr>
+    <tr><td>2380</td><td>Components → API Integration &amp; Device Integration → Duplicate Options in Basic and Advanced Sections</td></tr>
   </tbody>
 </table>
 
