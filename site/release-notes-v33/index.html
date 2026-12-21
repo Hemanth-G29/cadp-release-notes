@@ -94,7 +94,7 @@
   <tr><td>Field</td><td>Details</td></tr>
   <tr><td>Product Name</td><td>CADP Workspace</td></tr>
   <tr><td>Release Version</td><td>Release 1.0.0 (33)</td></tr>
-  <tr><td>Release Date</td><td>December 21, 2026</td></tr>
+  <tr><td>Release Date</td><td>December 22, 2026</td></tr>
   <tr><td>Release Type</td><td>Feature &amp; Bug Fix Release</td></tr>
   <tr><td>Prepared By</td><td>Development Team</td></tr>
   <tr><td>Approved By</td><td>Ganagavathy</td></tr>
@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 84 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 91 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -140,6 +140,8 @@
   </thead>
   <tbody>
     <tr><td>623</td><td>Components --&gt; Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set.</td></tr>
+    <tr><td>702</td><td>SMS Trigger / SMS Template → OnClick Event--&gt;SMS template variables are not populated in messages triggered through onClick SMS event.</td></tr>
+    <tr><td>859</td><td>Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image.</td></tr>
     <tr><td>870</td><td>Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned.</td></tr>
     <tr><td>1277</td><td>Workflow--&gt;Before Expiry Reminder notification is not sent to the approver before the approval request expires.  </td></tr>
     <tr><td>1278</td><td>Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message.</td></tr>
@@ -148,7 +150,9 @@
     <tr><td>1403</td><td>Integration → Incorrect validation message displayed for missing or invalid payment input fields</td></tr>
     <tr><td>1498</td><td>Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component.</td></tr>
     <tr><td>1533</td><td>workflow--&gt;The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts.</td></tr>
+    <tr><td>1537</td><td>Workflow--&gt;SMS is not delivered when the recipient phone number is mapped using a Feature Variable.  </td></tr>
     <tr><td>1658</td><td>Workspace → Integrations→ Inbound Integration Test Returns Success, but Scheduler and Task Scheduler Do Not Execute or Retrieve Data</td></tr>
+    <tr><td>1728</td><td>Task Scheduler--&gt;Email template rendering fails with a &quot;Missing helper: &#39;Emp&#39;&quot; error when the Submit (onClick) event triggers the email notification.</td></tr>
     <tr><td>1752</td><td>Feature--&gt;The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component.</td></tr>
     <tr><td>1755</td><td>Feature--&gt;The updated Feature Name is not reflected after saving and publishing from the Design page. The system continues to display the old Feature Name.</td></tr>
     <tr><td>1774</td><td>Integration → Payment Gateways → Integration Name and Payment Private Key are automatically populated with user credentials</td></tr>
@@ -165,6 +169,8 @@
     <tr><td>2208</td><td>Workflow cannot be created; HTTP 500 &quot;Topology is closed&quot; </td></tr>
     <tr><td>2212</td><td>401, 403 and socket errors after sign-in</td></tr>
     <tr><td>2214</td><td>Description is not saved or shown</td></tr>
+    <tr><td>2215</td><td>Push-notification toast covers dialog buttons</td></tr>
+    <tr><td>2220</td><td>Notification channel toggles are not saved</td></tr>
     <tr><td>2224</td><td>Portal saved as draft is not listed; 403 on the list</td></tr>
     <tr><td>2230</td><td>Archive panel ends with the raw error &quot;timeout of 30000ms exceeded&quot;</td></tr>
     <tr><td>2236</td><td>Escape does not close dialogs</td></tr>
@@ -174,7 +180,6 @@
     <tr><td>2251</td><td>Workspace Management → Integration → Output Mapping Fields → Source Field Not Updating in API Integration Component</td></tr>
     <tr><td>2252</td><td> Integration → Google Drive--&gt;Google Drive is still available as an integration type, although the requirement states that it should be removed.</td></tr>
     <tr><td>2269</td><td>Workflow → Retry Node → Fields dropdown is overlapping.</td></tr>
-    <tr><td>2270</td><td>Configuration → Notification &amp; Alerts → Email → Password/App Key</td></tr>
     <tr><td>2281</td><td>Event &amp; Bindings → Event Type → Email Trigger → Email Configuration</td></tr>
     <tr><td>2285</td><td>Reject Button → Event &amp; Bindings → Edit Option → Subject and Message Fields Disappear When Cleared</td></tr>
     <tr><td>2289</td><td>Workspace Management → Integrations → Add Integration → Leading Space Accepted in Integration Name</td></tr>
@@ -190,7 +195,6 @@
     <tr><td>2312</td><td>Language Mapping: the Target Language dropdown does not open</td></tr>
     <tr><td>2313</td><td>Workflow Management → Microsoft Teams Trigger → Configuration → Microsoft Credential Dropdown Text Overlapping</td></tr>
     <tr><td>2315</td><td>Integrations summary tiles do not match the integrations listed</td></tr>
-    <tr><td>2316</td><td>Notifications → View All Notifications</td></tr>
     <tr><td>2317</td><td>CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends</td></tr>
     <tr><td>2322</td><td>Components → HyperLink → Hyperlink Does Not Open When Clicked</td></tr>
     <tr><td>2324</td><td>Components → Hero Section → Icon Library → Empty Icon Spaces Displayed</td></tr>
@@ -200,8 +204,11 @@
     <tr><td>2339</td><td>Expired one-time schedule is pre-selected for Automatic Backup and past schedules stay Active</td></tr>
     <tr><td>2340</td><td>Backup and restore actions on 12/15 are missing from the Audit Log</td></tr>
     <tr><td>2341</td><td>Restore page for a non-admin user stays on &quot;Loading...&quot; and says &quot;No backups yet&quot;</td></tr>
+    <tr><td>2342</td><td>Notification and Alert Configuration → Schedule → Start Date and Time Fields Are Automatically Populated When Only One Field Is Selected</td></tr>
     <tr><td>2343</td><td>Restore as a new workspace does nothing and shows no message after the first restore</td></tr>
     <tr><td>2344</td><td>Editing a schedule time shows success but the time does not change, and the deactivate action does nothing</td></tr>
+    <tr><td>2346</td><td>Notification &amp; Alert → SMS Configure → Required Field Indicator Missing</td></tr>
+    <tr><td>2347</td><td>Notification &amp; Alert → SMS Configure → From Phone Number Field Accepts Alphabetic Characters</td></tr>
     <tr><td>2348</td><td>No notice when a backup is deleted by retention, and no in-app notification for new backups</td></tr>
     <tr><td>2351</td><td>Row action menu on the Backup page cannot be used with the keyboard</td></tr>
     <tr><td>2353</td><td>Samvaadha → Vacation Mode → Auto-Reply Message Sent When Vacation Mode Is Off</td></tr>

@@ -9,6 +9,14 @@
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
+      "id": 702,
+      "subject": "SMS Trigger / SMS Template → OnClick Event-->SMS template variables are not populated in messages triggered through onClick SMS event."
+    },
+    {
+      "id": 859,
+      "subject": "Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image."
+    },
+    {
       "id": 870,
       "subject": "Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned."
     },
@@ -41,8 +49,16 @@
       "subject": "workflow-->The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts."
     },
     {
+      "id": 1537,
+      "subject": "Workflow-->SMS is not delivered when the recipient phone number is mapped using a Feature Variable.  "
+    },
+    {
       "id": 1658,
       "subject": "Workspace → Integrations→ Inbound Integration Test Returns Success, but Scheduler and Task Scheduler Do Not Execute or Retrieve Data"
+    },
+    {
+      "id": 1728,
+      "subject": "Task Scheduler-->Email template rendering fails with a \"Missing helper: 'Emp'\" error when the Submit (onClick) event triggers the email notification."
     },
     {
       "id": 1752,
@@ -109,6 +125,14 @@
       "subject": "Description is not saved or shown"
     },
     {
+      "id": 2215,
+      "subject": "Push-notification toast covers dialog buttons"
+    },
+    {
+      "id": 2220,
+      "subject": "Notification channel toggles are not saved"
+    },
+    {
       "id": 2224,
       "subject": "Portal saved as draft is not listed; 403 on the list"
     },
@@ -143,10 +167,6 @@
     {
       "id": 2269,
       "subject": "Workflow → Retry Node → Fields dropdown is overlapping."
-    },
-    {
-      "id": 2270,
-      "subject": "Configuration → Notification & Alerts → Email → Password/App Key"
     },
     {
       "id": 2281,
@@ -209,10 +229,6 @@
       "subject": "Integrations summary tiles do not match the integrations listed"
     },
     {
-      "id": 2316,
-      "subject": "Notifications → View All Notifications"
-    },
-    {
       "id": 2317,
       "subject": "CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends"
     },
@@ -249,12 +265,24 @@
       "subject": "Restore page for a non-admin user stays on \"Loading...\" and says \"No backups yet\""
     },
     {
+      "id": 2342,
+      "subject": "Notification and Alert Configuration → Schedule → Start Date and Time Fields Are Automatically Populated When Only One Field Is Selected"
+    },
+    {
       "id": 2343,
       "subject": "Restore as a new workspace does nothing and shows no message after the first restore"
     },
     {
       "id": 2344,
       "subject": "Editing a schedule time shows success but the time does not change, and the deactivate action does nothing"
+    },
+    {
+      "id": 2346,
+      "subject": "Notification & Alert → SMS Configure → Required Field Indicator Missing"
+    },
+    {
+      "id": 2347,
+      "subject": "Notification & Alert → SMS Configure → From Phone Number Field Accepts Alphabetic Characters"
     },
     {
       "id": 2348,
