@@ -5,12 +5,20 @@
   "lastCutAt": "2026-12-10T04:49:19.693Z",
   "bugs": [
     {
+      "id": 576,
+      "subject": "Components -> When the user selects the position type as Absolute or Fixed, the elements overlap with the data entry fields on the form."
+    },
+    {
       "id": 623,
       "subject": "Components --> Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set."
     },
     {
       "id": 702,
       "subject": "SMS Trigger / SMS Template → OnClick Event-->SMS template variables are not populated in messages triggered through onClick SMS event."
+    },
+    {
+      "id": 711,
+      "subject": "Components-> After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display."
     },
     {
       "id": 859,
@@ -21,6 +29,18 @@
       "subject": "Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned."
     },
     {
+      "id": 1013,
+      "subject": "Task Scheduler-->In the Appointment and Delay Scheduler, the submitted form details are not displayed in the received email notification."
+    },
+    {
+      "id": 1233,
+      "subject": "Data Table → Third-Party Integration: Data is not fetched in the development environment. In the production environment, data is fetched, but it is not displayed after the record is submitted."
+    },
+    {
+      "id": 1255,
+      "subject": "Components → Table → Data Table Properties → Data Source → Platform Feature→ Rows Per Page count is incorrect on the Create page."
+    },
+    {
       "id": 1277,
       "subject": "Workflow-->Before Expiry Reminder notification is not sent to the approver before the approval request expires.  "
     },
@@ -29,12 +49,36 @@
       "subject": "Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message."
     },
     {
+      "id": 1320,
+      "subject": "Components → Data Table → Data Table Properties → Table Type → Pivot Table → Data Source→ Static Data (Manual) option does not allow data creation in Pivot Table."
+    },
+    {
+      "id": 1329,
+      "subject": "Component → Comment Thread → Reply limit restriction is not enforced"
+    },
+    {
       "id": 1337,
       "subject": "Components → Stepper View → Stepper Properties→ Selected Stepper icon is not displayed on the Create page."
     },
     {
+      "id": 1349,
+      "subject": "Component → Comment Thread → The maximum comment length is configured to 100 characters, but the system accepts comments exceeding the configured limit."
+    },
+    {
       "id": 1350,
       "subject": "Components → Stepper View → Stepper Properties→ Newly added Step 3 overlaps with existing steps in Stepper View."
+    },
+    {
+      "id": 1401,
+      "subject": "Changing a feature template from Page Template to Masters Template is not applied after saving."
+    },
+    {
+      "id": 1403,
+      "subject": "Integration → Incorrect validation message displayed for missing or invalid payment input fields"
+    },
+    {
+      "id": 1441,
+      "subject": " Formula field---> The formula field output is not displayed in the list data when the same feature variable is used. It only works when a different feature variable is mapped. This issue occurs only in the Aggregate field."
     },
     {
       "id": 1498,
@@ -45,12 +89,40 @@
       "subject": "Components → Text Block→ Submitted Text Block data is not displayed in the Table List."
     },
     {
+      "id": 1515,
+      "subject": "Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature."
+    },
+    {
       "id": 1533,
       "subject": "workflow-->The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts."
     },
     {
       "id": 1537,
       "subject": "Workflow-->SMS is not delivered when the recipient phone number is mapped using a Feature Variable.  "
+    },
+    {
+      "id": 1542,
+      "subject": "Components → Data Grid Config → Data Grid Config Properties→ Data is not displayed after clicking Generate in Data Grid Config."
+    },
+    {
+      "id": 1574,
+      "subject": "Components → Tagging System→ Tagging System Properties section is missing."
+    },
+    {
+      "id": 1595,
+      "subject": "Component → Drawer → Component properties are not working as expected"
+    },
+    {
+      "id": 1623,
+      "subject": "Formula-->The SUM_OF_RECORDS() formula field does not calculate or display the total sum of records when used with & without filter conditions. Instead, it displays 0.00 even though valid numeric records are available."
+    },
+    {
+      "id": 1636,
+      "subject": "Formula-->The MAX_OF_RECORDS() formula returns 0.00 instead of the correct maximum value, both with and without applying filter conditions, even when valid numeric records are available."
+    },
+    {
+      "id": 1654,
+      "subject": "Components → Address → Address Properties→ Address component allows form submission without validating required fields."
     },
     {
       "id": 1658,
@@ -77,8 +149,40 @@
       "subject": "Integration → payment gateways-->Clone → Pay button remains disabled after modifying the cloned payment amount"
     },
     {
+      "id": 1780,
+      "subject": "List Table-->Save Draft records are not displayed correctly in the exported table list; the \"Is Save Draft\" column shows \"No\" for all records even when draft records are present."
+    },
+    {
       "id": 1834,
       "subject": "Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel."
+    },
+    {
+      "id": 1841,
+      "subject": "Master Template – Table List page has overlapping elements and UI alignment issues."
+    },
+    {
+      "id": 1859,
+      "subject": "Components-->Button component, selecting a custom background and text color is reset to the previous colors when changing the font family."
+    },
+    {
+      "id": 1860,
+      "subject": "Components-->The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page."
+    },
+    {
+      "id": 1867,
+      "subject": "Components-->Event binding allows the form to submit with an empty Email field and shows the event as successful without triggering the configured validation condition."
+    },
+    {
+      "id": 1928,
+      "subject": "Components-->Form components are not displayed in Tablet and Mobile views in the Builder, while they are displayed correctly in Web view and Preview."
+    },
+    {
+      "id": 2052,
+      "subject": "Old Navigate row transfer replays on new Create pages and blocks page-load rows"
+    },
+    {
+      "id": 2058,
+      "subject": "Category and Previous Order dropdowns cannot be cleared"
     },
     {
       "id": 2140,
@@ -93,12 +197,24 @@
       "subject": "Input Components → Visibility → Hidden Fields Still Visible in Design Page"
     },
     {
+      "id": 2154,
+      "subject": "Components → Text Fields → Text Fields Accept Code as Text Without Proper Validation"
+    },
+    {
       "id": 2156,
       "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
     },
     {
+      "id": 2165,
+      "subject": "Minimum Tag Validation Is Not Working in Tags Input Component."
+    },
+    {
       "id": 2177,
       "subject": "Approve and Reject shown on create screens"
+    },
+    {
+      "id": 2178,
+      "subject": "Table Component → Data Table → Phone Numbers Incorrectly Included in Grand Total Calculation After Publishing"
     },
     {
       "id": 2179,
@@ -111,6 +227,18 @@
     {
       "id": 2182,
       "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
+    },
+    {
+      "id": 2183,
+      "subject": "Components → Table → Records Not Displayed After Republishing the Updated Design"
+    },
+    {
+      "id": 2184,
+      "subject": "Components → Table → Pivot Table → Values → Aggregation Functions Not Working"
+    },
+    {
+      "id": 2185,
+      "subject": "Table Component → Transaction Table Type → Qty Column Key → Input Field Not Accepting Text"
     },
     {
       "id": 2187,
@@ -145,6 +273,10 @@
       "subject": "Archive panel ends with the raw error \"timeout of 30000ms exceeded\""
     },
     {
+      "id": 2232,
+      "subject": "Direct page load hangs on a full-screen \"Loading...\" with no error"
+    },
+    {
       "id": 2236,
       "subject": "Escape does not close dialogs"
     },
@@ -153,12 +285,28 @@
       "subject": "Type column does not match the template"
     },
     {
+      "id": 2239,
+      "subject": "Typo \"Stepps\" in the component palette"
+    },
+    {
+      "id": 2241,
+      "subject": "Formula Builder --> CONCAT() Formula Returns Incorrect Output After Publishing the Feature."
+    },
+    {
       "id": 2242,
       "subject": "Workspace Management → Integration → API Integration URL Not Updating"
     },
     {
       "id": 2244,
       "subject": "Workspace Management → Integration → API Integration Properties → Output Form Field → Incorrect Field Count Displayed"
+    },
+    {
+      "id": 2245,
+      "subject": "JOIN() Formula Returns Incorrect Output After Publishing the Feature."
+    },
+    {
+      "id": 2247,
+      "subject": "Integration → API Integration → Dropdown Not Displaying All API Data"
     },
     {
       "id": 2251,
@@ -225,12 +373,20 @@
       "subject": "User Preference → Profile Information → Profile Picture Not Displayed Correctly After Saving"
     },
     {
+      "id": 2311,
+      "subject": "SUM_OF_RECORDS() Formula Not Producing the Expected Output"
+    },
+    {
       "id": 2312,
       "subject": "Language Mapping: the Target Language dropdown does not open"
     },
     {
       "id": 2313,
       "subject": "Workflow Management → Microsoft Teams Trigger → Configuration → Microsoft Credential Dropdown Text Overlapping"
+    },
+    {
+      "id": 2314,
+      "subject": "Link Component ---Icon Name and Icon Color Fields Text Overlapping"
     },
     {
       "id": 2315,
@@ -241,12 +397,24 @@
       "subject": "CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends"
     },
     {
+      "id": 2321,
+      "subject": "Components → Address → Address Properties → Form Submitted Without Entering Required Address Fields"
+    },
+    {
       "id": 2322,
       "subject": "Components → HyperLink → Hyperlink Does Not Open When Clicked"
     },
     {
+      "id": 2323,
+      "subject": " Components → Icon → Icon Button Not Clickable"
+    },
+    {
       "id": 2324,
       "subject": "Components → Hero Section → Icon Library → Empty Icon Spaces Displayed"
+    },
+    {
+      "id": 2325,
+      "subject": "Components → Column → Layout Breaks When Adding an Additional Column"
     },
     {
       "id": 2334,
@@ -283,6 +451,10 @@
     {
       "id": 2344,
       "subject": "Editing a schedule time shows success but the time does not change, and the deactivate action does nothing"
+    },
+    {
+      "id": 2345,
+      "subject": "Dashboard → Module Management → Cloned Module Not Displayed After Successful Cloning"
     },
     {
       "id": 2346,
@@ -329,6 +501,10 @@
       "subject": "Samvaadha → Chat Message Input Box → GIF Icon Displays Video Clip Symbol"
     },
     {
+      "id": 2363,
+      "subject": "Login → Temporary \"Something Went Wrong\" Error Message"
+    },
+    {
       "id": 2364,
       "subject": "Samvaadha → Conversation Chat Header → Search Icon Tooltip Not Displayed"
     },
@@ -347,6 +523,10 @@
     {
       "id": 2369,
       "subject": "Document Hub → User Manual → Version Field Accepts Alphabetic Characters"
+    },
+    {
+      "id": 2370,
+      "subject": "Notification & Alerts Configuration → Scheduler → Scheduler Title – Missing Required Field Indicator and Validation Message"
     },
     {
       "id": 2371,
@@ -379,6 +559,14 @@
     {
       "id": 2380,
       "subject": "Components → API Integration & Device Integration → Duplicate Options in Basic and Advanced Sections"
+    },
+    {
+      "id": 2381,
+      "subject": "CADP → Login Page → Application Performance Decreases with Multiple Concurrent Users"
+    },
+    {
+      "id": 2382,
+      "subject": "Login / Logout → \"Too Many Requests\" Error with Valid Credentials"
     }
   ],
   "overview": {},
