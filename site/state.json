@@ -153,6 +153,10 @@
       "subject": "List Table-->Save Draft records are not displayed correctly in the exported table list; the \"Is Save Draft\" column shows \"No\" for all records even when draft records are present."
     },
     {
+      "id": 1826,
+      "subject": "Form Builder-->Transaction Template buttons overlap when mapped to the Add Cart address-filling option."
+    },
+    {
       "id": 1834,
       "subject": "Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel."
     },
