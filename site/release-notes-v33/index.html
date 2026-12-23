@@ -87,7 +87,7 @@
 <h1>Release Notes</h1>
 <p class="doc-kind">CADP internal QA build release notes — generated from OpenProject. Not the in-app Release Notes feature used by tenants.</p>
 <p class="dl"><a href="./index.pdf">⬇ Download PDF</a></p>
-<div class="draft-banner">DRAFT — live release notes for BUILD 33. Bug fixes update automatically; New Features / Enhancements / Known Issues are pending review before this build is cut.</div>
+
 <!-- ═══════════════════════════════════════════════ -->
 <h2>1. Release Overview</h2>
 <table class="kv-table">
@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (33) delivers 142 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (33) delivers 35 bug fixes, 1 new feature, and 6 enhancements across the platform. Highlights include Branding moved to Workspace Settings; workspace form trimmed. It also includes a required configuration change (see Configuration Changes) and API changes (see API Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -139,36 +139,15 @@
     <tr><th>Bug ID</th><th>Description</th></tr>
   </thead>
   <tbody>
-    <tr><td>576</td><td>Components -&gt; When the user selects the position type as Absolute or Fixed, the elements overlap with the data entry fields on the form.</td></tr>
-    <tr><td>623</td><td>Components --&gt; Quantity→ Number Stepper properties (value, min, max, and step) are not reflected in the form field when custom values are set.</td></tr>
+    <tr><td>700</td><td>In-App Notification → OnClick Trigger--&gt;In-app notifications are not received when triggered via onClick event.</td></tr>
     <tr><td>702</td><td>SMS Trigger / SMS Template → OnClick Event--&gt;SMS template variables are not populated in messages triggered through onClick SMS event.</td></tr>
-    <tr><td>711</td><td>Components-&gt; After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display.</td></tr>
     <tr><td>859</td><td>Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image.</td></tr>
-    <tr><td>870</td><td>Component → Stepper View → When trying to add a stepper, the stepper properties overlap with each other and become misaligned.</td></tr>
     <tr><td>1013</td><td>Task Scheduler--&gt;In the Appointment and Delay Scheduler, the submitted form details are not displayed in the received email notification.</td></tr>
-    <tr><td>1233</td><td>Data Table → Third-Party Integration: Data is not fetched in the development environment. In the production environment, data is fetched, but it is not displayed after the record is submitted.</td></tr>
-    <tr><td>1255</td><td>Components → Table → Data Table Properties → Data Source → Platform Feature→ Rows Per Page count is incorrect on the Create page.</td></tr>
-    <tr><td>1277</td><td>Workflow--&gt;Before Expiry Reminder notification is not sent to the approver before the approval request expires.  </td></tr>
     <tr><td>1278</td><td>Workflow → OCR Extract Node → When the user uploads an image containing special characters to the OCR Extract node, the extracted special characters are not included in the Slack message.</td></tr>
-    <tr><td>1320</td><td>Components → Data Table → Data Table Properties → Table Type → Pivot Table → Data Source→ Static Data (Manual) option does not allow data creation in Pivot Table.</td></tr>
-    <tr><td>1329</td><td>Component → Comment Thread → Reply limit restriction is not enforced</td></tr>
-    <tr><td>1337</td><td>Components → Stepper View → Stepper Properties→ Selected Stepper icon is not displayed on the Create page.</td></tr>
-    <tr><td>1349</td><td>Component → Comment Thread → The maximum comment length is configured to 100 characters, but the system accepts comments exceeding the configured limit.</td></tr>
-    <tr><td>1350</td><td>Components → Stepper View → Stepper Properties→ Newly added Step 3 overlaps with existing steps in Stepper View.</td></tr>
     <tr><td>1401</td><td>Changing a feature template from Page Template to Masters Template is not applied after saving.</td></tr>
     <tr><td>1403</td><td>Integration → Incorrect validation message displayed for missing or invalid payment input fields</td></tr>
-    <tr><td>1441</td><td> Formula field---&gt; The formula field output is not displayed in the list data when the same feature variable is used. It only works when a different feature variable is mapped. This issue occurs only in the Aggregate field.</td></tr>
-    <tr><td>1498</td><td>Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component.</td></tr>
-    <tr><td>1500</td><td>Components → Text Block→ Submitted Text Block data is not displayed in the Table List.</td></tr>
-    <tr><td>1515</td><td>Metadata → Archive/Unarchive→ Configured data loads slowly after selecting Workspace, Module, and Feature.</td></tr>
     <tr><td>1533</td><td>workflow--&gt;The Retry Logic node continues sending push notifications even after reaching the configured maximum retry limit of 3, instead of stopping further retry attempts.</td></tr>
     <tr><td>1537</td><td>Workflow--&gt;SMS is not delivered when the recipient phone number is mapped using a Feature Variable.  </td></tr>
-    <tr><td>1542</td><td>Components → Data Grid Config → Data Grid Config Properties→ Data is not displayed after clicking Generate in Data Grid Config.</td></tr>
-    <tr><td>1574</td><td>Components → Tagging System→ Tagging System Properties section is missing.</td></tr>
-    <tr><td>1595</td><td>Component → Drawer → Component properties are not working as expected</td></tr>
-    <tr><td>1623</td><td>Formula--&gt;The SUM_OF_RECORDS() formula field does not calculate or display the total sum of records when used with &amp; without filter conditions. Instead, it displays 0.00 even though valid numeric records are available.</td></tr>
-    <tr><td>1636</td><td>Formula--&gt;The MAX_OF_RECORDS() formula returns 0.00 instead of the correct maximum value, both with and without applying filter conditions, even when valid numeric records are available.</td></tr>
-    <tr><td>1654</td><td>Components → Address → Address Properties→ Address component allows form submission without validating required fields.</td></tr>
     <tr><td>1658</td><td>Workspace → Integrations→ Inbound Integration Test Returns Success, but Scheduler and Task Scheduler Do Not Execute or Retrieve Data</td></tr>
     <tr><td>1728</td><td>Task Scheduler--&gt;Email template rendering fails with a &quot;Missing helper: &#39;Emp&#39;&quot; error when the Submit (onClick) event triggers the email notification.</td></tr>
     <tr><td>1752</td><td>Feature--&gt;The Save button remains disabled after changing the Feature Name on the Design page. It is enabled only after modifying another component.</td></tr>
@@ -176,111 +155,25 @@
     <tr><td>1774</td><td>Integration → Payment Gateways → Integration Name and Payment Private Key are automatically populated with user credentials</td></tr>
     <tr><td>1779</td><td>Integration → payment gateways--&gt;Clone → Pay button remains disabled after modifying the cloned payment amount</td></tr>
     <tr><td>1780</td><td>List Table--&gt;Save Draft records are not displayed correctly in the exported table list; the &quot;Is Save Draft&quot; column shows &quot;No&quot; for all records even when draft records are present.</td></tr>
-    <tr><td>1826</td><td>Form Builder--&gt;Transaction Template buttons overlap when mapped to the Add Cart address-filling option.</td></tr>
-    <tr><td>1834</td><td>Components → Carousel → Carousel Properties → Source Type → Feature Data → Card Design → Title→ Selected title field is not displayed in the Carousel.</td></tr>
     <tr><td>1841</td><td>Master Template – Table List page has overlapping elements and UI alignment issues.</td></tr>
-    <tr><td>1859</td><td>Components--&gt;Button component, selecting a custom background and text color is reset to the previous colors when changing the font family.</td></tr>
     <tr><td>1860</td><td>Components--&gt;The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page.</td></tr>
-    <tr><td>1867</td><td>Components--&gt;Event binding allows the form to submit with an empty Email field and shows the event as successful without triggering the configured validation condition.</td></tr>
-    <tr><td>1928</td><td>Components--&gt;Form components are not displayed in Tablet and Mobile views in the Builder, while they are displayed correctly in Web view and Preview.</td></tr>
-    <tr><td>2052</td><td>Old Navigate row transfer replays on new Create pages and blocks page-load rows</td></tr>
-    <tr><td>2058</td><td>Category and Previous Order dropdowns cannot be cleared</td></tr>
-    <tr><td>2140</td><td>List component -&gt; Section Header -&gt; Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title.</td></tr>
-    <tr><td>2151</td><td>Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically</td></tr>
-    <tr><td>2153</td><td>Input Components → Visibility → Hidden Fields Still Visible in Design Page</td></tr>
-    <tr><td>2154</td><td>Components → Text Fields → Text Fields Accept Code as Text Without Proper Validation</td></tr>
-    <tr><td>2156</td><td>Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling</td></tr>
-    <tr><td>2165</td><td>Minimum Tag Validation Is Not Working in Tags Input Component.</td></tr>
-    <tr><td>2177</td><td>Approve and Reject shown on create screens</td></tr>
-    <tr><td>2178</td><td>Table Component → Data Table → Phone Numbers Incorrectly Included in Grand Total Calculation After Publishing</td></tr>
     <tr><td>2179</td><td>Components → Table → Date Range → Records Not Displayed Correctly</td></tr>
     <tr><td>2180</td><td>Table Component→ Column Settings → Cell Display → Dropdown Text Overlapping and Clipping</td></tr>
     <tr><td>2182</td><td>Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working</td></tr>
-    <tr><td>2183</td><td>Components → Table → Records Not Displayed After Republishing the Updated Design</td></tr>
-    <tr><td>2184</td><td>Components → Table → Pivot Table → Values → Aggregation Functions Not Working</td></tr>
-    <tr><td>2185</td><td>Table Component → Transaction Table Type → Qty Column Key → Input Field Not Accepting Text</td></tr>
-    <tr><td>2187</td><td>Components → Navbar → Navbar component allows users to add only one button, preventing them from adding multiple buttons as required.</td></tr>
-    <tr><td>2208</td><td>Workflow cannot be created; HTTP 500 &quot;Topology is closed&quot; </td></tr>
-    <tr><td>2212</td><td>401, 403 and socket errors after sign-in</td></tr>
-    <tr><td>2214</td><td>Description is not saved or shown</td></tr>
     <tr><td>2215</td><td>Push-notification toast covers dialog buttons</td></tr>
     <tr><td>2220</td><td>Notification channel toggles are not saved</td></tr>
-    <tr><td>2224</td><td>Portal saved as draft is not listed; 403 on the list</td></tr>
-    <tr><td>2230</td><td>Archive panel ends with the raw error &quot;timeout of 30000ms exceeded&quot;</td></tr>
-    <tr><td>2232</td><td>Direct page load hangs on a full-screen &quot;Loading...&quot; with no error</td></tr>
-    <tr><td>2236</td><td>Escape does not close dialogs</td></tr>
-    <tr><td>2238</td><td>Type column does not match the template</td></tr>
     <tr><td>2239</td><td>Typo &quot;Stepps&quot; in the component palette</td></tr>
-    <tr><td>2241</td><td>Formula Builder --&gt; CONCAT() Formula Returns Incorrect Output After Publishing the Feature.</td></tr>
     <tr><td>2242</td><td>Workspace Management → Integration → API Integration URL Not Updating</td></tr>
-    <tr><td>2244</td><td>Workspace Management → Integration → API Integration Properties → Output Form Field → Incorrect Field Count Displayed</td></tr>
-    <tr><td>2245</td><td>JOIN() Formula Returns Incorrect Output After Publishing the Feature.</td></tr>
-    <tr><td>2247</td><td>Integration → API Integration → Dropdown Not Displaying All API Data</td></tr>
     <tr><td>2251</td><td>Workspace Management → Integration → Output Mapping Fields → Source Field Not Updating in API Integration Component</td></tr>
-    <tr><td>2252</td><td> Integration → Google Drive--&gt;Google Drive is still available as an integration type, although the requirement states that it should be removed.</td></tr>
     <tr><td>2269</td><td>Workflow → Retry Node → Fields dropdown is overlapping.</td></tr>
-    <tr><td>2281</td><td>Event &amp; Bindings → Event Type → Email Trigger → Email Configuration</td></tr>
-    <tr><td>2285</td><td>Reject Button → Event &amp; Bindings → Edit Option → Subject and Message Fields Disappear When Cleared</td></tr>
-    <tr><td>2289</td><td>Workspace Management → Integrations → Add Integration → Leading Space Accepted in Integration Name</td></tr>
-    <tr><td>2290</td><td>Workflow → Routing → Text Overlapping</td></tr>
-    <tr><td>2296</td><td>Workflow → Approval Request → Reporting Hierarchy → Text Overlapping</td></tr>
-    <tr><td>2297</td><td>Workflow Management → Approval Request → Hierarchy Template → Dropdown Text Overlapping</td></tr>
-    <tr><td>2299</td><td>Login Page → Unwanted “Company Log” Text Blinking on Screen</td></tr>
-    <tr><td>2302</td><td>Component → Tags Input → Tag Input Accepts Values Exceeding Maximum Character Length</td></tr>
-    <tr><td>2304</td><td>Workflow Management → Approval Request → Reject the Request → Dropdown Text Overlapping</td></tr>
-    <tr><td>2305</td><td>Workflow → Approver Reference → Placeholder Text Is Truncated in Input Field</td></tr>
-    <tr><td>2306</td><td>Workflow → In-App Template → Dropdown Text Overlapping</td></tr>
-    <tr><td>2307</td><td>Workflow → Approval Type → Dropdown Text Overlapping</td></tr>
-    <tr><td>2308</td><td>User Preference → Profile Information → Profile Picture Not Displayed Correctly After Saving</td></tr>
-    <tr><td>2311</td><td>SUM_OF_RECORDS() Formula Not Producing the Expected Output</td></tr>
-    <tr><td>2312</td><td>Language Mapping: the Target Language dropdown does not open</td></tr>
-    <tr><td>2313</td><td>Workflow Management → Microsoft Teams Trigger → Configuration → Microsoft Credential Dropdown Text Overlapping</td></tr>
-    <tr><td>2314</td><td>Link Component ---Icon Name and Icon Color Fields Text Overlapping</td></tr>
-    <tr><td>2315</td><td>Integrations summary tiles do not match the integrations listed</td></tr>
-    <tr><td>2317</td><td>CADP Platform → Session Timeout → Application Logs Out Before the Timer Ends</td></tr>
-    <tr><td>2321</td><td>Components → Address → Address Properties → Form Submitted Without Entering Required Address Fields</td></tr>
     <tr><td>2322</td><td>Components → HyperLink → Hyperlink Does Not Open When Clicked</td></tr>
-    <tr><td>2323</td><td> Components → Icon → Icon Button Not Clickable</td></tr>
     <tr><td>2324</td><td>Components → Hero Section → Icon Library → Empty Icon Spaces Displayed</td></tr>
-    <tr><td>2325</td><td>Components → Column → Layout Breaks When Adding an Additional Column</td></tr>
-    <tr><td>2334</td><td>Notification &amp; Alerts → Task Scheduler → Error While Updating Task Name</td></tr>
-    <tr><td>2337</td><td>Scheduled automatic backup does not run at its scheduled time</td></tr>
-    <tr><td>2338</td><td>Copy button fails to copy the backup access token</td></tr>
-    <tr><td>2339</td><td>Expired one-time schedule is pre-selected for Automatic Backup and past schedules stay Active</td></tr>
-    <tr><td>2340</td><td>Backup and restore actions on 12/15 are missing from the Audit Log</td></tr>
-    <tr><td>2341</td><td>Restore page for a non-admin user stays on &quot;Loading...&quot; and says &quot;No backups yet&quot;</td></tr>
     <tr><td>2342</td><td>Notification and Alert Configuration → Schedule → Start Date and Time Fields Are Automatically Populated When Only One Field Is Selected</td></tr>
-    <tr><td>2343</td><td>Restore as a new workspace does nothing and shows no message after the first restore</td></tr>
-    <tr><td>2344</td><td>Editing a schedule time shows success but the time does not change, and the deactivate action does nothing</td></tr>
-    <tr><td>2345</td><td>Dashboard → Module Management → Cloned Module Not Displayed After Successful Cloning</td></tr>
     <tr><td>2346</td><td>Notification &amp; Alert → SMS Configure → Required Field Indicator Missing</td></tr>
     <tr><td>2347</td><td>Notification &amp; Alert → SMS Configure → From Phone Number Field Accepts Alphabetic Characters</td></tr>
-    <tr><td>2348</td><td>No notice when a backup is deleted by retention, and no in-app notification for new backups</td></tr>
-    <tr><td>2351</td><td>Row action menu on the Backup page cannot be used with the keyboard</td></tr>
-    <tr><td>2352</td><td>A backup token cannot be revoked or expired, and View Keys shows it again at any time</td></tr>
-    <tr><td>2353</td><td>Samvaadha → Vacation Mode → Auto-Reply Message Sent When Vacation Mode Is Off</td></tr>
-    <tr><td>2354</td><td>Samvaadha → Group Details → Search Bar Missing for Group Members</td></tr>
-    <tr><td>2355</td><td>Samvaadha → Chat Message Input Box → Emoji Icon Tooltip Not Displayed</td></tr>
-    <tr><td>2356</td><td>Samvaadha → Chat Message Input Box → Voice Recorder Icon Tooltip Not Displayed</td></tr>
-    <tr><td>2357</td><td>In Template Library → New Template Creation -&gt; Required (*) Indicator Is Missing for the Template Name Field.</td></tr>
-    <tr><td>2360</td><td>Samvaadha → Chat Message Input Box → GIF Icon Displays Video Clip Symbol</td></tr>
-    <tr><td>2363</td><td>Login → Temporary &quot;Something Went Wrong&quot; Error Message</td></tr>
-    <tr><td>2364</td><td>Samvaadha → Conversation Chat Header → Search Icon Tooltip Not Displayed</td></tr>
-    <tr><td>2365</td><td>Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel</td></tr>
-    <tr><td>2366</td><td>Samvaadha → Message chatbox → Insert Code Block → Scroll Down Button Overlapping</td></tr>
-    <tr><td>2367</td><td>Samvaadha → Direct Message → Contact Info → Mute Notifications Button Not Working</td></tr>
-    <tr><td>2369</td><td>Document Hub → User Manual → Version Field Accepts Alphabetic Characters</td></tr>
-    <tr><td>2370</td><td>Notification &amp; Alerts Configuration → Scheduler → Scheduler Title – Missing Required Field Indicator and Validation Message</td></tr>
-    <tr><td>2371</td><td>Documentation Hub → SOP Management → Status and Department Dropdown Overlap</td></tr>
     <tr><td>2373</td><td>Components → Basic Properties → Find the Records By Fields → Dropdown Text Overlapping</td></tr>
     <tr><td>2374</td><td>Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing</td></tr>
     <tr><td>2376</td><td>Components → Tag Inputs → Tag Properties → Checkbox Clickable Outside Checkbox Area</td></tr>
-    <tr><td>2377</td><td>Components → QR Scanner → Duplicate Options in Basic and Advanced Sections</td></tr>
-    <tr><td>2378</td><td>Components → Navbar → Add More Button Overlapping the Screen</td></tr>
-    <tr><td>2379</td><td>Components → Icon Symbol → Icon Overlaps with DISCOUNT Text</td></tr>
-    <tr><td>2380</td><td>Components → API Integration &amp; Device Integration → Duplicate Options in Basic and Advanced Sections</td></tr>
-    <tr><td>2381</td><td>CADP → Login Page → Application Performance Decreases with Multiple Concurrent Users</td></tr>
-    <tr><td>2382</td><td>Login / Logout → &quot;Too Many Requests&quot; Error with Valid Credentials</td></tr>
   </tbody>
 </table>
 
