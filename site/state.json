@@ -3,7 +3,12 @@
   "latestAnnouncedVersion": 33,
   "lastProcessedMailId": null,
   "lastCutAt": "2026-12-23T05:58:33.714Z",
-  "bugs": [],
+  "bugs": [
+    {
+      "id": 2156,
+      "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
+    }
+  ],
   "overview": {},
   "narrative": {
     "features": [],
