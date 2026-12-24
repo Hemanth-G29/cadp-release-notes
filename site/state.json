@@ -5,16 +5,24 @@
   "lastCutAt": "2026-12-23T05:58:33.714Z",
   "bugs": [
     {
-      "id": 2156,
-      "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
-    },
-    {
       "id": 2216,
       "subject": "Container cannot be dropped"
     },
     {
-      "id": 2385,
-      "subject": "Workspace Management → Workspace Settings → Environment Type → Dropdown Should Not Be Displayed"
+      "id": 2237,
+      "subject": "Website Design template is a dead end"
+    },
+    {
+      "id": 2389,
+      "subject": "Chart Component → Data Source Type → Feature Table → Dropdown Font Size"
+    },
+    {
+      "id": 2390,
+      "subject": "Chart Component → Data Source Type → Excel Workbook → Dropdown Font Size"
+    },
+    {
+      "id": 2395,
+      "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
     }
   ],
   "overview": {},
