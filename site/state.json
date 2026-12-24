@@ -7,6 +7,14 @@
     {
       "id": 2156,
       "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
+    },
+    {
+      "id": 2216,
+      "subject": "Container cannot be dropped"
+    },
+    {
+      "id": 2385,
+      "subject": "Workspace Management → Workspace Settings → Environment Type → Dropdown Should Not Be Displayed"
     }
   ],
   "overview": {},
