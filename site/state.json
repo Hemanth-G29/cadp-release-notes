@@ -5,6 +5,22 @@
   "lastCutAt": "2026-12-23T05:58:33.714Z",
   "bugs": [
     {
+      "id": 576,
+      "subject": "Components -> When the user selects the position type as Absolute or Fixed, the elements overlap with the data entry fields on the form."
+    },
+    {
+      "id": 711,
+      "subject": "Components-> After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display."
+    },
+    {
+      "id": 2206,
+      "subject": "HTTP 500 \"Topology is closed\" and 403 errors (BUG-15, High)- (PlatformBUg)"
+    },
+    {
+      "id": 2213,
+      "subject": "Pages show \"Loading...\" for 8 to 25 seconds"
+    },
+    {
       "id": 2216,
       "subject": "Container cannot be dropped"
     },
@@ -21,8 +37,20 @@
       "subject": "Chart Component → Data Source Type → Excel Workbook → Dropdown Font Size"
     },
     {
+      "id": 2393,
+      "subject": "Templates Library→ Template Name → No Maximum Character Limit Validation"
+    },
+    {
       "id": 2395,
       "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
+    },
+    {
+      "id": 2407,
+      "subject": "Chart Component → Lookup Filter → Filter → Select Value"
+    },
+    {
+      "id": 2409,
+      "subject": "Chart Component → Show Label Name → Icon OFF"
     }
   ],
   "overview": {},
