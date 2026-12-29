@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (34) delivers 17 bug fixes, and 7 new features across the platform. Highlights include List filters on a price or offer from Transaction Settings, Additional screenshots for SOP generation (captions, appendix fallback), and Knowledge Sources: Additional Instructions included in generation. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (34) delivers 27 bug fixes, 7 new features, and 10 enhancements across the platform. Highlights include List filters on a price or offer from Transaction Settings, Additional screenshots for SOP generation (captions, appendix fallback), and Knowledge Sources: Additional Instructions included in generation. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -129,7 +129,16 @@
     <tr><th>Enhancement ID</th><th>Module</th><th>Description</th><th>Benefit</th></tr>
   </thead>
   <tbody>
-    <tr><td></td><td>None</td><td>No enhancements recorded yet for this release.</td><td>N/A</td></tr>
+    <tr><td></td><td>release-notes</td><td>`createReleaseSchema` in `src/dto/release.dto.js` now requires `templateId`, and `release.service.js#createRelease` guards it with &quot;Release Template is required&quot;. `updateReleaseSchema` keeps `templateId` optional so partial updates (manual notes, preview template switch) still work. Tests updated in `src/test/releaseVersion.test.js`.</td><td></td></tr>
+    <tr><td></td><td>user-manual</td><td>`createUserManualSchema` in `src/dto/userManual.dto.js` now uses `requiredUnlessDraft` for `templateId` — required for `in_progress` creates, optional/empty for `draft` (same rule as the other Basic Information fields). `updateUserManualSchema` keeps `templateId` optional so partial updates (screenshots, preview template switch) still work. Tests added in `src/test/userManualVersion.test.js`.</td><td></td></tr>
+    <tr><td></td><td>system-notifications</td><td>The kit can hold in-app templates (`channel: &#39;INAPP&#39;`, `header` + plain-text `message`). First one: **System: Workspace restore planned (in-app)**, template only, published. In-app templates and versions installed from the kit carry `systemKey`; one copy per workspace. Email items install as before.</td><td>Template Library › In-App of a new workspace lists the template; Plan Restore can select it.</td></tr>
+    <tr><td></td><td>system-notifications</td><td>The kit has one more item, template **System: Workspace restore planned**. It is a template only: no task is created, because the person sets up the task with the date and time. A kit item without a `taskName` now installs just its template (`task: &#39;none&#39;`). `migrations/004_install_membership_emails.js` takes `--keys` to install other kit items; without it, it does what it did before.</td><td></td></tr>
+    <tr><td></td><td>documentation-hub</td><td>`BasicInformationTab.tsx` now lays out all Basic Information fields in a 3-column grid; (`grid-cols-1 sm:grid-cols-3`) filling the available width (`w-full`), with Description spanning; all three columns inside the same grid, and marks Manual Template as required.; `CreateUserManualPage.tsx` validates `templateId` on Save &amp; Next / Generate (&quot;Manual Name,; Version, Target Audience, Base Module, Feature, Manual Template, AI Integration, AI Model, and; Description are required.&quot;) and sends the trimmed value. Backend `createUserManualSchema`; requires `templateId` unless the manual is a draft.</td><td></td></tr>
+    <tr><td></td><td>keyboard-shortcuts</td><td>Key Mapping › Platform no longer shows the &quot;Key tips&quot; group or &quot;Add key tip&quot; on any page or tab.; The key tips themselves (default Ctrl/⌘+;) still work. Each control&#39;s letter comes from its name.</td><td></td></tr>
+    <tr><td></td><td>keyboard-shortcuts</td><td>Key Mapping › Platform no longer shows the &quot;Buttons › All fields&quot; group on any page or tab.; Still listed: Open page, Sections / Headers, Template list, Builder toolbar, and the Fields tab. Cavin Admin keeps its button groups, which are named per section.</td><td></td></tr>
+    <tr><td></td><td>release-notes</td><td>`ReleaseInfoTab.tsx` now lays out all Release Info fields in a 3-column grid; (`grid-cols-1 sm:grid-cols-3`), with Release Description spanning all three columns inside the; same grid, and marks Release Template as required. The form also fills the available content; width (`w-full`, replacing `max-w-4xl`) so the 3-column layout uses the full page instead of; leaving empty space on the right. Scan Workspace and Business Notes tabs similarly drop their; `max-w-5xl` / `max-w-4xl` caps so the module/workflow picker grid and notes fill the full; screen width. `CreateReleaseNotePage.tsx` validates `templateId` on Save &amp;; Next (&quot;Release Version, Release Name, Release Template, AI Integration, AI Model, and; Description are required.&quot;) and sends the trimmed value on create/update.</td><td></td></tr>
+    <tr><td></td><td>task-scheduler</td><td>A task made by Plan Restore (docs/changes/data-management-backup.md) is listed like any other. Its View and Edit open the plan on the Restore page instead of the task popup. Switching it on or off, its logs and Delete work as usual.</td><td>Notification &amp; Alerts › Task Scheduler: Edit on a planned restore opens it on the Restore page; other tasks open as before.</td></tr>
+    <tr><td></td><td>template-library</td><td>The **General** tab of the Email, SMS, WhatsApp, Push and In-App editors lists Recipient name, Workspace name, Restore time, Restore reason, Backup name, Backup date, Recipient email and Recipient mobile number. They no longer have to be added as custom variables, and the email editor accepts them on save. If the editor already has a value with the same key (user, organization, feature or custom), that one is kept.</td><td>Template Library › any notification channel, any workspace: the values are in the General tab; insert them, Save &amp; Publish, reopen: they are still under General. Templates with their own custom variable called `name` are unchanged.</td></tr>
   </tbody>
 </table>
 
@@ -143,19 +152,29 @@
     <tr><td>576</td><td>Components -&gt; When the user selects the position type as Absolute or Fixed, the elements overlap with the data entry fields on the form.</td></tr>
     <tr><td>711</td><td>Components-&gt; After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display.</td></tr>
     <tr><td>1599</td><td>Erudite Management → Documentation→ Clicking a DOCX document downloads the file automatically instead of opening or previewing the document.</td></tr>
+    <tr><td>1860</td><td>Components--&gt;The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page.</td></tr>
+    <tr><td>2156</td><td>Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling</td></tr>
+    <tr><td>2182</td><td>Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working</td></tr>
     <tr><td>2206</td><td>HTTP 500 &quot;Topology is closed&quot; and 403 errors (BUG-15, High)- (PlatformBUg)</td></tr>
     <tr><td>2213</td><td>Pages show &quot;Loading...&quot; for 8 to 25 seconds</td></tr>
     <tr><td>2216</td><td>Container cannot be dropped</td></tr>
     <tr><td>2237</td><td>Website Design template is a dead end</td></tr>
+    <tr><td>2239</td><td>Typo &quot;Stepps&quot; in the component palette</td></tr>
+    <tr><td>2324</td><td>Components → Hero Section → Icon Library → Empty Icon Spaces Displayed</td></tr>
     <tr><td>2358</td><td>Erudite Management → Documentation → Created Documentation Redirects to Dashboard</td></tr>
     <tr><td>2359</td><td>Erudite Management → Tutorial Videos → Existing Video Not Opening</td></tr>
     <tr><td>2361</td><td>Erudite Management → Documentation → Special Characters Accepted in Documentation Name</td></tr>
+    <tr><td>2374</td><td>Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing</td></tr>
+    <tr><td>2387</td><td>In Component-&gt; Chart -&gt;Duplicate and Delete Buttons Overlap with Text in Scatter Chart Component.</td></tr>
     <tr><td>2389</td><td>Chart Component → Data Source Type → Feature Table → Dropdown Font Size</td></tr>
     <tr><td>2390</td><td>Chart Component → Data Source Type → Excel Workbook → Dropdown Font Size</td></tr>
     <tr><td>2393</td><td>Templates Library→ Template Name → No Maximum Character Limit Validation</td></tr>
     <tr><td>2395</td><td>Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option</td></tr>
+    <tr><td>2400</td><td>Samvaadha → Direct Message &amp; Group Chat → Attachment Sent Automatically Without Clicking Send</td></tr>
+    <tr><td>2401</td><td>Samvaadha → Chat → Row and Column → Context Menu Overlapping Row and Column Boxes</td></tr>
     <tr><td>2407</td><td>Chart Component → Lookup Filter → Filter → Select Value</td></tr>
     <tr><td>2409</td><td>Chart Component → Show Label Name → Icon OFF</td></tr>
+    <tr><td>2412</td><td>Formula Component → Comparison Operator → Not Equal (!=)</td></tr>
     <tr><td>2414</td><td>Components → Charts → Open Studio → Layout Properties Missing</td></tr>
   </tbody>
 </table>

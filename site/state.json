@@ -17,6 +17,18 @@
       "subject": "Erudite Management → Documentation→ Clicking a DOCX document downloads the file automatically instead of opening or previewing the document."
     },
     {
+      "id": 1860,
+      "subject": "Components-->The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page."
+    },
+    {
+      "id": 2156,
+      "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
+    },
+    {
+      "id": 2182,
+      "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
+    },
+    {
       "id": 2206,
       "subject": "HTTP 500 \"Topology is closed\" and 403 errors (BUG-15, High)- (PlatformBUg)"
     },
@@ -33,6 +45,14 @@
       "subject": "Website Design template is a dead end"
     },
     {
+      "id": 2239,
+      "subject": "Typo \"Stepps\" in the component palette"
+    },
+    {
+      "id": 2324,
+      "subject": "Components → Hero Section → Icon Library → Empty Icon Spaces Displayed"
+    },
+    {
       "id": 2358,
       "subject": "Erudite Management → Documentation → Created Documentation Redirects to Dashboard"
     },
@@ -43,6 +63,14 @@
     {
       "id": 2361,
       "subject": "Erudite Management → Documentation → Special Characters Accepted in Documentation Name"
+    },
+    {
+      "id": 2374,
+      "subject": "Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing"
+    },
+    {
+      "id": 2387,
+      "subject": "In Component-> Chart ->Duplicate and Delete Buttons Overlap with Text in Scatter Chart Component."
     },
     {
       "id": 2389,
@@ -61,12 +89,24 @@
       "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
     },
     {
+      "id": 2400,
+      "subject": "Samvaadha → Direct Message & Group Chat → Attachment Sent Automatically Without Clicking Send"
+    },
+    {
+      "id": 2401,
+      "subject": "Samvaadha → Chat → Row and Column → Context Menu Overlapping Row and Column Boxes"
+    },
+    {
       "id": 2407,
       "subject": "Chart Component → Lookup Filter → Filter → Select Value"
     },
     {
       "id": 2409,
       "subject": "Chart Component → Show Label Name → Icon OFF"
+    },
+    {
+      "id": 2412,
+      "subject": "Formula Component → Comparison Operator → Not Equal (!=)"
     },
     {
       "id": 2414,
@@ -119,7 +159,68 @@
         "impact": ""
       }
     ],
-    "enhancements": [],
+    "enhancements": [
+      {
+        "id": "",
+        "module": "release-notes",
+        "description": "`createReleaseSchema` in `src/dto/release.dto.js` now requires `templateId`, and `release.service.js#createRelease` guards it with \"Release Template is required\". `updateReleaseSchema` keeps `templateId` optional so partial updates (manual notes, preview template switch) still work. Tests updated in `src/test/releaseVersion.test.js`.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "user-manual",
+        "description": "`createUserManualSchema` in `src/dto/userManual.dto.js` now uses `requiredUnlessDraft` for `templateId` — required for `in_progress` creates, optional/empty for `draft` (same rule as the other Basic Information fields). `updateUserManualSchema` keeps `templateId` optional so partial updates (screenshots, preview template switch) still work. Tests added in `src/test/userManualVersion.test.js`.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "system-notifications",
+        "description": "The kit can hold in-app templates (`channel: 'INAPP'`, `header` + plain-text `message`). First one: **System: Workspace restore planned (in-app)**, template only, published. In-app templates and versions installed from the kit carry `systemKey`; one copy per workspace. Email items install as before.",
+        "benefit": "Template Library › In-App of a new workspace lists the template; Plan Restore can select it."
+      },
+      {
+        "id": "",
+        "module": "system-notifications",
+        "description": "The kit has one more item, template **System: Workspace restore planned**. It is a template only: no task is created, because the person sets up the task with the date and time. A kit item without a `taskName` now installs just its template (`task: 'none'`). `migrations/004_install_membership_emails.js` takes `--keys` to install other kit items; without it, it does what it did before.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "documentation-hub",
+        "description": "`BasicInformationTab.tsx` now lays out all Basic Information fields in a 3-column grid; (`grid-cols-1 sm:grid-cols-3`) filling the available width (`w-full`), with Description spanning; all three columns inside the same grid, and marks Manual Template as required.; `CreateUserManualPage.tsx` validates `templateId` on Save & Next / Generate (\"Manual Name,; Version, Target Audience, Base Module, Feature, Manual Template, AI Integration, AI Model, and; Description are required.\") and sends the trimmed value. Backend `createUserManualSchema`; requires `templateId` unless the manual is a draft.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "keyboard-shortcuts",
+        "description": "Key Mapping › Platform no longer shows the \"Key tips\" group or \"Add key tip\" on any page or tab.; The key tips themselves (default Ctrl/⌘+;) still work. Each control's letter comes from its name.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "keyboard-shortcuts",
+        "description": "Key Mapping › Platform no longer shows the \"Buttons › All fields\" group on any page or tab.; Still listed: Open page, Sections / Headers, Template list, Builder toolbar, and the Fields tab. Cavin Admin keeps its button groups, which are named per section.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "release-notes",
+        "description": "`ReleaseInfoTab.tsx` now lays out all Release Info fields in a 3-column grid; (`grid-cols-1 sm:grid-cols-3`), with Release Description spanning all three columns inside the; same grid, and marks Release Template as required. The form also fills the available content; width (`w-full`, replacing `max-w-4xl`) so the 3-column layout uses the full page instead of; leaving empty space on the right. Scan Workspace and Business Notes tabs similarly drop their; `max-w-5xl` / `max-w-4xl` caps so the module/workflow picker grid and notes fill the full; screen width. `CreateReleaseNotePage.tsx` validates `templateId` on Save &; Next (\"Release Version, Release Name, Release Template, AI Integration, AI Model, and; Description are required.\") and sends the trimmed value on create/update.",
+        "benefit": ""
+      },
+      {
+        "id": "",
+        "module": "task-scheduler",
+        "description": "A task made by Plan Restore (docs/changes/data-management-backup.md) is listed like any other. Its View and Edit open the plan on the Restore page instead of the task popup. Switching it on or off, its logs and Delete work as usual.",
+        "benefit": "Notification & Alerts › Task Scheduler: Edit on a planned restore opens it on the Restore page; other tasks open as before."
+      },
+      {
+        "id": "",
+        "module": "template-library",
+        "description": "The **General** tab of the Email, SMS, WhatsApp, Push and In-App editors lists Recipient name, Workspace name, Restore time, Restore reason, Backup name, Backup date, Recipient email and Recipient mobile number. They no longer have to be added as custom variables, and the email editor accepts them on save. If the editor already has a value with the same key (user, organization, feature or custom), that one is kept.",
+        "benefit": "Template Library › any notification channel, any workspace: the values are in the General tab; insert them, Save & Publish, reopen: they are still under General. Templates with their own custom variable called `name` are unchanged."
+      }
+    ],
     "whatToTest": [],
     "knownIssues": [
       [
