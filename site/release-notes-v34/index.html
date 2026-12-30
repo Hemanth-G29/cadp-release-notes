@@ -103,7 +103,7 @@
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>2. Release Summary</h2>
-<p>This release of CADP Workspace Version 1.0.0 (34) delivers 27 bug fixes, 7 new features, and 10 enhancements across the platform. Highlights include List filters on a price or offer from Transaction Settings, Additional screenshots for SOP generation (captions, appendix fallback), and Knowledge Sources: Additional Instructions included in generation. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
+<p>This release of CADP Workspace Version 1.0.0 (34) delivers 35 bug fixes, 7 new features, and 10 enhancements across the platform. Highlights include List filters on a price or offer from Transaction Settings, Additional screenshots for SOP generation (captions, appendix fallback), and Knowledge Sources: Additional Instructions included in generation. It also includes a required configuration change (see Configuration Changes). Refer to the Known Issues section for current limitations.</p>
 
 <!-- ═══════════════════════════════════════════════ -->
 <h2>3. New Features</h2>
@@ -151,8 +151,13 @@
   <tbody>
     <tr><td>576</td><td>Components -&gt; When the user selects the position type as Absolute or Fixed, the elements overlap with the data entry fields on the form.</td></tr>
     <tr><td>711</td><td>Components-&gt; After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display.</td></tr>
+    <tr><td>859</td><td>Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image.</td></tr>
+    <tr><td>1399</td><td>Integration → Payment Gateway → When the user configures and initiates a payment using PayPal, the payment transaction fails and the application displays the error message: “Request failed with status code 500.”</td></tr>
+    <tr><td>1498</td><td>Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component.</td></tr>
     <tr><td>1599</td><td>Erudite Management → Documentation→ Clicking a DOCX document downloads the file automatically instead of opening or previewing the document.</td></tr>
     <tr><td>1860</td><td>Components--&gt;The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page.</td></tr>
+    <tr><td>2127</td><td>Samvaadha → Group Settings → Unable to Upload or Update Group Profile Picture</td></tr>
+    <tr><td>2140</td><td>List component -&gt; Section Header -&gt; Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title.</td></tr>
     <tr><td>2156</td><td>Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling</td></tr>
     <tr><td>2182</td><td>Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working</td></tr>
     <tr><td>2206</td><td>HTTP 500 &quot;Topology is closed&quot; and 403 errors (BUG-15, High)- (PlatformBUg)</td></tr>
@@ -161,15 +166,18 @@
     <tr><td>2237</td><td>Website Design template is a dead end</td></tr>
     <tr><td>2239</td><td>Typo &quot;Stepps&quot; in the component palette</td></tr>
     <tr><td>2324</td><td>Components → Hero Section → Icon Library → Empty Icon Spaces Displayed</td></tr>
+    <tr><td>2337</td><td>Scheduled automatic backup does not run at its scheduled time</td></tr>
     <tr><td>2358</td><td>Erudite Management → Documentation → Created Documentation Redirects to Dashboard</td></tr>
     <tr><td>2359</td><td>Erudite Management → Tutorial Videos → Existing Video Not Opening</td></tr>
     <tr><td>2361</td><td>Erudite Management → Documentation → Special Characters Accepted in Documentation Name</td></tr>
+    <tr><td>2365</td><td>Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel</td></tr>
     <tr><td>2374</td><td>Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing</td></tr>
     <tr><td>2387</td><td>In Component-&gt; Chart -&gt;Duplicate and Delete Buttons Overlap with Text in Scatter Chart Component.</td></tr>
     <tr><td>2389</td><td>Chart Component → Data Source Type → Feature Table → Dropdown Font Size</td></tr>
     <tr><td>2390</td><td>Chart Component → Data Source Type → Excel Workbook → Dropdown Font Size</td></tr>
     <tr><td>2393</td><td>Templates Library→ Template Name → No Maximum Character Limit Validation</td></tr>
     <tr><td>2395</td><td>Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option</td></tr>
+    <tr><td>2399</td><td>Samvaadha → Chat → Python Code Accepted When Java Is Selected</td></tr>
     <tr><td>2400</td><td>Samvaadha → Direct Message &amp; Group Chat → Attachment Sent Automatically Without Clicking Send</td></tr>
     <tr><td>2401</td><td>Samvaadha → Chat → Row and Column → Context Menu Overlapping Row and Column Boxes</td></tr>
     <tr><td>2407</td><td>Chart Component → Lookup Filter → Filter → Select Value</td></tr>

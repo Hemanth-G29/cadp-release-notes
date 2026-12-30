@@ -13,12 +13,32 @@
       "subject": "Components-> After customizing and saving the text box or number input box position type, reverting to the old constant values does not restore the original box position display."
     },
     {
+      "id": 859,
+      "subject": "Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image."
+    },
+    {
+      "id": 1399,
+      "subject": "Integration → Payment Gateway → When the user configures and initiates a payment using PayPal, the payment transaction fails and the application displays the error message: “Request failed with status code 500.”"
+    },
+    {
+      "id": 1498,
+      "subject": "Components → Text Block → Text Block Properties → Content Format→ Content Format changes are not applied in the Text Block component."
+    },
+    {
       "id": 1599,
       "subject": "Erudite Management → Documentation→ Clicking a DOCX document downloads the file automatically instead of opening or previewing the document."
     },
     {
       "id": 1860,
       "subject": "Components-->The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page."
+    },
+    {
+      "id": 2127,
+      "subject": "Samvaadha → Group Settings → Unable to Upload or Update Group Profile Picture"
+    },
+    {
+      "id": 2140,
+      "subject": "List component -> Section Header -> Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title."
     },
     {
       "id": 2156,
@@ -53,6 +73,10 @@
       "subject": "Components → Hero Section → Icon Library → Empty Icon Spaces Displayed"
     },
     {
+      "id": 2337,
+      "subject": "Scheduled automatic backup does not run at its scheduled time"
+    },
+    {
       "id": 2358,
       "subject": "Erudite Management → Documentation → Created Documentation Redirects to Dashboard"
     },
@@ -63,6 +87,10 @@
     {
       "id": 2361,
       "subject": "Erudite Management → Documentation → Special Characters Accepted in Documentation Name"
+    },
+    {
+      "id": 2365,
+      "subject": "Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel"
     },
     {
       "id": 2374,
@@ -87,6 +115,10 @@
     {
       "id": 2395,
       "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
+    },
+    {
+      "id": 2399,
+      "subject": "Samvaadha → Chat → Python Code Accepted When Java Is Selected"
     },
     {
       "id": 2400,
