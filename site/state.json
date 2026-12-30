@@ -17,6 +17,10 @@
       "subject": "Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image."
     },
     {
+      "id": 1285,
+      "subject": "workflow-->File Uploade Node- uploaded file is not displayed when opening the output URL after the file upload."
+    },
+    {
       "id": 1399,
       "subject": "Integration → Payment Gateway → When the user configures and initiates a payment using PayPal, the payment transaction fails and the application displays the error message: “Request failed with status code 500.”"
     },
@@ -33,6 +37,10 @@
       "subject": "Components-->The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page."
     },
     {
+      "id": 2058,
+      "subject": "Category and Previous Order dropdowns cannot be cleared"
+    },
+    {
       "id": 2127,
       "subject": "Samvaadha → Group Settings → Unable to Upload or Update Group Profile Picture"
     },
@@ -41,12 +49,24 @@
       "subject": "List component -> Section Header -> Font Weight and Font Style Dropdown Options Do Not Apply Changes to the Title."
     },
     {
+      "id": 2151,
+      "subject": "Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically"
+    },
+    {
       "id": 2156,
       "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
     },
     {
+      "id": 2178,
+      "subject": "Table Component → Data Table → Phone Numbers Incorrectly Included in Grand Total Calculation After Publishing"
+    },
+    {
       "id": 2182,
       "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
+    },
+    {
+      "id": 2183,
+      "subject": "Components → Table → Records Not Displayed After Republishing the Updated Design"
     },
     {
       "id": 2206,
@@ -59,6 +79,10 @@
     {
       "id": 2216,
       "subject": "Container cannot be dropped"
+    },
+    {
+      "id": 2217,
+      "subject": "No unsaved-changes prompt"
     },
     {
       "id": 2237,
@@ -101,6 +125,10 @@
       "subject": "In Component-> Chart ->Duplicate and Delete Buttons Overlap with Text in Scatter Chart Component."
     },
     {
+      "id": 2388,
+      "subject": "Components → Icon → Icons Not Displayed Properly and Refresh Button Not Working"
+    },
+    {
       "id": 2389,
       "subject": "Chart Component → Data Source Type → Feature Table → Dropdown Font Size"
     },
@@ -113,8 +141,16 @@
       "subject": "Templates Library→ Template Name → No Maximum Character Limit Validation"
     },
     {
+      "id": 2394,
+      "subject": "Components → Modal → Table Row Binding → Dropdown Text Partially Hidden"
+    },
+    {
       "id": 2395,
       "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
+    },
+    {
+      "id": 2397,
+      "subject": "Components → Drawer → Screen Limit Validation Not Working"
     },
     {
       "id": 2399,
@@ -143,6 +179,14 @@
     {
       "id": 2414,
       "subject": "Components → Charts → Open Studio → Layout Properties Missing"
+    },
+    {
+      "id": 2421,
+      "subject": "Components → Charts → Rich Text → Text Is Displayed in Reverse Order"
+    },
+    {
+      "id": 2422,
+      "subject": "Dashboards → Design Page → Header Icons Overlapping"
     }
   ],
   "overview": {},
