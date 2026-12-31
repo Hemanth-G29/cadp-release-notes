@@ -17,6 +17,10 @@
       "subject": "Signature field is received as encrypted/base64 text in email instead of displaying the actual signature image."
     },
     {
+      "id": 1283,
+      "subject": "Components-->Users Can Proceed to Payment Without Filling the Product Name Field. The payment gateway without displaying any validation message."
+    },
+    {
       "id": 1285,
       "subject": "workflow-->File Uploade Node- uploaded file is not displayed when opening the output URL after the file upload."
     },
@@ -33,8 +37,8 @@
       "subject": "Erudite Management → Documentation→ Clicking a DOCX document downloads the file automatically instead of opening or previewing the document."
     },
     {
-      "id": 1860,
-      "subject": "Components-->The button added in the Form Design page is not displayed in the Preview page; it appears only on the Form Filling page."
+      "id": 1778,
+      "subject": "List Table-->Created At time is displayed incorrectly in the exported file compared to the list table."
     },
     {
       "id": 2058,
@@ -53,16 +57,12 @@
       "subject": "Selection Components → Required Fields → Multi-Selection Dropdown Displayed Automatically"
     },
     {
-      "id": 2156,
-      "subject": "Components → Rich Text → Missing Placeholder Option and Incorrect Placeholder Styling"
+      "id": 2153,
+      "subject": "Input Components → Visibility → Hidden Fields Still Visible in Design Page"
     },
     {
       "id": 2178,
       "subject": "Table Component → Data Table → Phone Numbers Incorrectly Included in Grand Total Calculation After Publishing"
-    },
-    {
-      "id": 2182,
-      "subject": "Table Component → Basic Options → Data Table Properties → Settings Option Add Button Not Working"
     },
     {
       "id": 2183,
@@ -89,14 +89,6 @@
       "subject": "Website Design template is a dead end"
     },
     {
-      "id": 2239,
-      "subject": "Typo \"Stepps\" in the component palette"
-    },
-    {
-      "id": 2324,
-      "subject": "Components → Hero Section → Icon Library → Empty Icon Spaces Displayed"
-    },
-    {
       "id": 2337,
       "subject": "Scheduled automatic backup does not run at its scheduled time"
     },
@@ -117,36 +109,12 @@
       "subject": "Samvaadha → Chat → Emoji Picker → Search Button Overlapping the Emoji Panel"
     },
     {
-      "id": 2374,
-      "subject": "Template Library → Dashboard → Rich Text Editor → Placeholder Not Displayed and Removed After Publishing"
-    },
-    {
-      "id": 2387,
-      "subject": "In Component-> Chart ->Duplicate and Delete Buttons Overlap with Text in Scatter Chart Component."
-    },
-    {
       "id": 2388,
       "subject": "Components → Icon → Icons Not Displayed Properly and Refresh Button Not Working"
     },
     {
-      "id": 2389,
-      "subject": "Chart Component → Data Source Type → Feature Table → Dropdown Font Size"
-    },
-    {
-      "id": 2390,
-      "subject": "Chart Component → Data Source Type → Excel Workbook → Dropdown Font Size"
-    },
-    {
-      "id": 2393,
-      "subject": "Templates Library→ Template Name → No Maximum Character Limit Validation"
-    },
-    {
       "id": 2394,
       "subject": "Components → Modal → Table Row Binding → Dropdown Text Partially Hidden"
-    },
-    {
-      "id": 2395,
-      "subject": "Chart Component → Chart → Title on the Chart → Duplicate Center Dropdown Option"
     },
     {
       "id": 2397,
@@ -165,24 +133,12 @@
       "subject": "Samvaadha → Chat → Row and Column → Context Menu Overlapping Row and Column Boxes"
     },
     {
-      "id": 2407,
-      "subject": "Chart Component → Lookup Filter → Filter → Select Value"
-    },
-    {
-      "id": 2409,
-      "subject": "Chart Component → Show Label Name → Icon OFF"
+      "id": 2411,
+      "subject": " Components → Button → Payment Selection Properties → Duplicate Basic and Advanced Sections"
     },
     {
       "id": 2412,
       "subject": "Formula Component → Comparison Operator → Not Equal (!=)"
-    },
-    {
-      "id": 2414,
-      "subject": "Components → Charts → Open Studio → Layout Properties Missing"
-    },
-    {
-      "id": 2421,
-      "subject": "Components → Charts → Rich Text → Text Is Displayed in Reverse Order"
     },
     {
       "id": 2422,
